@@ -1,0 +1,19 @@
+{
+  "name": "CFA Quest — CFA Level 1 & Studio Insta",
+  "short_name": "CFA Quest",
+  "description": "Révise le CFA Level 1 façon Duolingo et génère tes scripts Reels & Carrousels Instagram.",
+  "start_url": "/cfa-quest/",
+  "scope": "/cfa-quest/",
+  "display": "standalone",
+  "background_color": "#0D1117",
+  "theme_color": "#0D1117",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/cfa-quest/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

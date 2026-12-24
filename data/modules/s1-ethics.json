@@ -1,0 +1,597 @@
+{
+  "module_id": "s1-ethics",
+  "module": "Ethical & Professional Standards",
+  "module_fr": "Éthique & Normes Professionnelles",
+  "ordre": 1,
+  "icone": "shield",
+  "couleur": "#3B82F6",
+  "poids_cfa": "15–20 %",
+  "dossier_source": "S1",
+  "concepts": [
+    {
+      "id": "s1-lm1-code-standards",
+      "titre": "Code of Ethics & Les 7 Standards CFA",
+      "sous_titre": "LM 1 • Les règles d'or de la déontologie financière",
+      "niveau": 1,
+      "xp_reward": 50,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S1/Notes séance 1 20218 H2025 250109.pdf",
+        "S1/Ethics Q _ A CFA1 20218 220407.docx"
+      ],
+      "lexique": [
+        {
+          "terme": "Code of Ethics",
+          "definition": "Les 6 grands principes moraux de base que tout candidat ou détenteur CFA doit respecter (intégrité, compétence, primauté du client)."
+        },
+        {
+          "terme": "Standards of Professional Conduct",
+          "definition": "Les 7 règles concrètes (I à VII) qui traduisent l'éthique en obligations précises au quotidien."
+        },
+        {
+          "terme": "Règle du plus strict",
+          "definition": "Si la loi locale et le Code CFA se contredisent, tu dois TOUJOURS appliquer la règle la plus stricte des deux."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Pourquoi c'est crucial",
+          "titre": "L'Éthique = 15 à 20 % de l'examen (et le joker secret !)",
+          "type": "intuition",
+          "explication": "L'éthique est le module le PLUS lourd du CFA Level 1. En plus, si tu es juste à la limite de la note de passage, le CFA Institute regarde ton score en Éthique pour décider s'il te fait passer ou non (« Ethics Adjustment ») !",
+          "analogie": "En finance, tu gères l'argent durement gagné d'autres personnes (retraites, épargne). Sans confiance, tout le système s'effondre. Les 7 Standards sont le « code de la route » qui protège cette confiance.",
+          "a_retenir": "Règle absolue : l'intérêt du CLIENT passe toujours avant ton employeur, et ton employeur passe avant TOI."
+        },
+        {
+          "badge": "Slide 2 • Loi locale vs Code CFA",
+          "titre": "Quelle règle suivre quand la loi est moins sévère ?",
+          "type": "piege",
+          "explication": "Tu travailles dans un pays où la loi autorise un comportement que le Code CFA interdit (ou l'inverse). Que dois-tu faire ? C'est la question la plus posée du module S1 :",
+          "etapes": [
+            "Cas 1 — La loi locale est PLUS stricte que le CFA → tu suis la loi locale.",
+            "Cas 2 — Le Code CFA est PLUS strict que la loi locale → tu suis le Code CFA.",
+            "Cas 3 — Aucune loi n'existe sur le sujet → tu suis le Code CFA."
+          ],
+          "mini_defi": {
+            "question": "Dans ton pays, la loi autorise d'accepter un voyage de luxe offert par un client sans prévenir ton patron. Le Code CFA exige un accord écrit préalable de l'employeur. Que fais-tu ?",
+            "options": [
+              "Tu appliques la règle la plus stricte : tu demandes l'accord écrit de ton employeur (Code CFA).",
+              "Tu acceptes car c'est légal dans ton pays."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Toujours la règle la plus stricte entre la loi applicable et le Code CFA."
+          }
+        },
+        {
+          "badge": "Slide 3 • Les 7 Standards en 1 clin d'œil",
+          "titre": "La carte mentale des 7 piliers (I à VII)",
+          "type": "recap",
+          "explication": "Voici les 7 familles de règles que tu dois reconnaître instantanément en QCM :",
+          "etapes": [
+            "I. Professionnalisme : respecter la loi, rester indépendant, zéro mensonge, zéro fraude.",
+            "II. Intégrité des marchés : pas de délit d'initié, pas de manipulation de cours.",
+            "III. Devoirs envers les clients : loyauté, traitement équitable (Fair Dealing), adéquation (Suitability), confidentialité.",
+            "IV. Devoirs envers l'employeur : loyauté, accords de rémunération additionnelle écrits, supervision.",
+            "V. Analyse & Recommandations : diligence raisonnable, distinguer FAITS vs OPINIONS, garder les archives (7 ans).",
+            "VI. Conflits d'intérêts : tout divulguer clairement, priorité aux ordres clients avant tes ordres perso.",
+            "VII. Responsabilités CFA : ne jamais garantir une performance, ne pas mal écrire le titre « CFA » (toujours un adjectif, jamais un nom !)."
+          ],
+          "a_retenir": "On dit « John Doe, CFA » ou « un détenteur CFA », JAMAIS « un CFA » ni « CFA Level 1 passed » en titre officiel !"
+        }
+      ],
+      "fiche_technique": {
+        "resume": "L'éthique pèse 15–20 % du CFA L1. Règle cardinale : toujours appliquer la norme la plus stricte entre la loi locale et le Code CFA, et faire passer le client en premier.",
+        "points_cles": [
+          "Hiérarchie de loyauté : Client > Employeur > Intérêt personnel.",
+          "Règle du plus strict : toujours suivre la norme la plus exigeante.",
+          "Standard V(C) : conserver les dossiers de recherche au moins 7 ans.",
+          "Standard VII(B) : CFA s'utilise uniquement comme adjectif après le nom, jamais en nom commun."
+        ],
+        "formules_latex": [
+          {
+            "label": "Hiérarchie éthique CFA",
+            "latex": "\\text{Client} \\;>\\; \\text{Employeur} \\;>\\; \\text{Intérêt personnel}"
+          }
+        ],
+        "piege_cfa": "Dire « J'ai réussi les 3 niveaux du CFA du premier coup donc je suis meilleur gérant » viole le Standard VII(B) (on peut mentionner le fait factuel, jamais prétendre que ça garantit de meilleures performances)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s1-lm1-q1",
+          "difficulte": "easy",
+          "enonce": "Un analyste CFA travaille dans un pays où la loi n'interdit pas de partager des commissions sans le dire au client. Que doit-il faire selon le Standard I(A) ?",
+          "choix": [
+            "Suivre la loi locale car elle prime toujours",
+            "Appliquer le Code CFA qui est plus strict et divulguer l'arrangement",
+            "Demander l'avis de ses collègues avant de décider"
+          ],
+          "reponse_index": 1,
+          "explication": "En cas de divergence entre la loi locale et les Standards CFA, il faut toujours respecter la norme la plus stricte."
+        },
+        {
+          "id": "s1-lm1-q2",
+          "difficulte": "medium",
+          "enonce": "Quelle mention sur une carte de visite respecte le Standard VII(B) sur la référence au CFA Institute ?",
+          "choix": [
+            "« Marc Tremblay, un CFA certifié »",
+            "« Marc Tremblay, CFA Level 2 »",
+            "« Marc Tremblay, CFA » (s'il est charterholder actif)"
+          ],
+          "reponse_index": 2,
+          "explication": "Il n'existe aucune désignation partielle (« CFA Level 2 ») et CFA ne s'utilise jamais comme nom commun (« un CFA »)."
+        },
+        {
+          "id": "s1-lm1-q3",
+          "difficulte": "medium",
+          "enonce": "Selon le Standard V(C), pendant combien d'années le CFA Institute recommande-t-il de conserver les dossiers justifiant une recommandation d'investissement (en l'absence de loi locale) ?",
+          "choix": [
+            "3 ans",
+            "7 ans",
+            "15 ans"
+          ],
+          "reponse_index": 1,
+          "explication": "En l'absence d'exigence réglementaire locale, la norme recommandée par le CFA Institute est de 7 ans."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "La règle n°1 qui peut faire ÉCHOUER ton examen CFA même si tu es bon en maths ⚖️",
+        "script_reel_30s": "0-4s (Hook) : Tu peux cartonner en maths au CFA et quand même rater si tu négliges l'Éthique.\n4-14s (Règle) : L'Éthique pèse jusqu'à 20 % de l'examen. Sa règle d'or ? Si la loi de ton pays est moins sévère que le Code CFA, tu dois TOUJOURS suivre la règle la plus stricte.\n14-24s (Piège) : Et l'ordre de priorité ne change jamais : d'abord le client, ensuite ton employeur, et toi en dernier.\n24-30s (CTA) : En finance, la confiance vaut plus que le talent. Enregistre ce post pour tes révisions !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "L'Éthique au CFA (15–20 %) ⚖️",
+            "texte": "Pourquoi c'est le module le plus stratégique de tout le Level 1."
+          },
+          {
+            "slide": 2,
+            "titre": "La règle du plus strict",
+            "texte": "Loi locale vs Code CFA ? Tu appliques TOUJOURS la règle la plus exigeante."
+          },
+          {
+            "slide": 3,
+            "titre": "L'ordre de priorité absolu",
+            "texte": "1. Le Client → 2. Ton Employeur → 3. Toi-même."
+          },
+          {
+            "slide": 4,
+            "titre": "Piège bonus sur LinkedIn",
+            "texte": "N'écris jamais « CFA Level 1 » après ton nom : écris « Candidat au Niveau II du programme CFA »."
+          }
+        ],
+        "caption_hashtags": "#cfa #ethique #finance #hecmontreal #carrierefinance"
+      }
+    },
+    {
+      "id": "s1-lm2-mnpi-mosaic",
+      "titre": "Délit d'Initié (MNPI) & Théorie de la Mosaïque",
+      "sous_titre": "LM 2 • Standard II(A) : ce qui est interdit vs autorisé",
+      "niveau": 2,
+      "xp_reward": 60,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S1/20218 éthique 99 Q Hard 230414.docx",
+        "S1/Ethics Q _ A CFA1 20218 220407.docx"
+      ],
+      "lexique": [
+        {
+          "terme": "MNPI (Material Nonpublic Information)",
+          "definition": "Une info IMPORTANTE (qui ferait bouger le cours de l'action) ET PAS ENCORE PUBLIQUE."
+        },
+        {
+          "terme": "Théorie de la Mosaïque (Mosaic Theory)",
+          "definition": "Assembler plein d'infos publiques + des petits détails non-importants non publics pour arriver à une conclusion brillante : 100 % LÉGAL !"
+        },
+        {
+          "terme": "Manipulation de marché",
+          "definition": "Créer de faux volumes ou répandre des rumeurs pour faire monter/baisser artificiellement une action (strictement interdit)."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Quand une info devient-elle un délit d'initié ?",
+          "type": "intuition",
+          "explication": "Pour qu'une information soit interdite d'utilisation en bourse (MNPI), DEUX conditions doivent être réunies en même temps :",
+          "etapes": [
+            "1. Matérielle (Material) : un investisseur raisonnable voudrait la connaître avant d'acheter/vendre (ex: rachat surprise, perte majeure, démission du PDG).",
+            "2. Non publique (Nonpublic) : elle n'a pas encore été diffusée au grand public (communiqué officiel, presse financière)."
+          ],
+          "a_retenir": "Si tu possèdes une MNPI : interdiction d'acheter/vendre ET interdiction de souffler l'info à quelqu'un d'autre (« tipping ») !"
+        },
+        {
+          "badge": "Slide 2 • L'arme légale des analystes",
+          "titre": "La Théorie de la Mosaïque (100 % autorisée !)",
+          "type": "analogie",
+          "explication": "Comment un analyste brillant peut-il avoir un coup d'avance sans tricher ? En construisant un puzzle !",
+          "analogie": "Tu vas compter les camions devant un entrepôt Amazon (public), tu parles à un fournisseur qui te dit que son planning est bien rempli (info non publique mais NON matérielle seule), et tu croises avec les rapports publics. Même si ta conclusion finale est géniale, c'est de la recherche légitime : la Mosaic Theory !",
+          "mini_defi": {
+            "question": "Au restaurant, tu entends par hasard le PDG d'une boîte cotée dire au téléphone : « On annonce notre rachat à +40 % demain matin ! ». Peux-tu acheter l'action ce soir ?",
+            "options": [
+              "Non ! C'est une MNPI (même entendue par hasard, tu ne peux pas trader dessus).",
+              "Oui, car je ne lui ai rien volé, c'est lui qui parlait trop fort."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Peu importe COMMENT tu obtiens une MNPI (même par hasard dans un ascenseur), il est strictement interdit d'agir dessus."
+          }
+        },
+        {
+          "badge": "Slide 3 • Le réflexe d'examen",
+          "titre": "Que faire si tu reçois une MNPI par erreur ?",
+          "type": "exemple",
+          "explication": "Si un initié t'envoie accidentellement une info confidentielle importante, voici exactement ce que le CFA attend de toi :",
+          "etapes": [
+            "1. NE PAS trader (ni pour toi, ni pour tes clients, ni pour ta famille).",
+            "2. Encourager l'entreprise à publier l'information officiellement.",
+            "3. Prévenir ton responsable conformité (Compliance) pour placer l'action sur la « liste restreinte ».",
+            "4. Attendre que l'info soit réellement publique avant toute action."
+          ],
+          "a_retenir": "Ne jamais confondre : Info publique + Info non-matérielle = Mosaïque (OK). Info non-publique MATÉRIELLE = MNPI (STOP)."
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Le Standard II(A) interdit d'agir ou de faire agir quelqu'un sur une information matérielle non publique (MNPI). En revanche, la Théorie de la Mosaïque autorise de combiner infos publiques et détails non matériels.",
+        "points_cles": [
+          "MNPI = Matérielle ET Non publique (les deux conditions requises).",
+          "Interdiction même si l'info a été entendue par hasard (ascenseur, restaurant).",
+          "Mosaic Theory = infos publiques + infos non publiques NON matérielles → 100 % autorisé.",
+          "Standard II(B) : interdit le pump-and-dump, les faux volumes et les rumeurs."
+        ],
+        "formules_latex": [
+          {
+            "label": "Équation de la Mosaïque (autorisée)",
+            "latex": "\\text{Infos Publiques} + \\text{Détails Non-Matériels} = \\text{Mosaic Theory } (\\checkmark)"
+          }
+        ],
+        "piege_cfa": "Une info donnée uniquement à un groupe de 50 analystes lors d'une conférence privée n'est PAS encore publique tant qu'elle n'est pas diffusée au marché général."
+      },
+      "questions_qcm": [
+        {
+          "id": "s1-lm2-q1",
+          "difficulte": "medium",
+          "enonce": "Un analyste visite 20 magasins d'une chaîne cotée, interroge des clients et croise ses notes avec les rapports annuels pour conclure que les ventes vont exploser. Cette pratique relève de :",
+          "choix": [
+            "Un délit d'initié (violation II-A)",
+            "La Théorie de la Mosaïque (100 % autorisée)",
+            "Une manipulation de marché (violation II-B)"
+          ],
+          "reponse_index": 1,
+          "explication": "Combiner des observations publiques et des indices non matériels pour bâtir une thèse originale est l'exemple type de la Mosaic Theory."
+        },
+        {
+          "id": "s1-lm2-q2",
+          "difficulte": "hard",
+          "enonce": "Dans un avion, tu entends le directeur financier d'une banque parler d'une perte surprise massive qui sera annoncée demain. Que dois-tu faire ?",
+          "choix": [
+            "Vendre immédiatement les actions de tes clients pour les protéger",
+            "Ne rien faire sur le titre tant que l'info n'est pas rendue publique",
+            "Vendre uniquement pour tes clients, pas pour ton compte perso"
+          ],
+          "reponse_index": 1,
+          "explication": "L'intégrité des marchés passe avant tout : tu ne peux pas utiliser une MNPI, même dans l'intérêt de tes clients."
+        },
+        {
+          "id": "s1-lm2-q3",
+          "difficulte": "easy",
+          "enonce": "Quels sont les deux critères cumulatifs qui définissent une MNPI ?",
+          "choix": [
+            "Écrite et vérifiée",
+            "Matérielle et non publique",
+            "Négative et confidentielle"
+          ],
+          "reponse_index": 1,
+          "explication": "Une MNPI doit être à la fois matérielle (susceptible d'influencer le prix) et non encore diffusée au public."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Comment les fonds d'investissement devinent les résultats d'une boîte SANS faire de délit d'initié 🕵️‍♂️",
+        "script_reel_30s": "0-4s (Hook) : Compter les voitures sur les parkings de Walmart avec des satellites : illégal ou génie ? 100 % légal !\n4-14s (Explication) : Au CFA, ça s'appelle la Théorie de la Mosaïque. Tu n'as pas le droit d'utiliser un secret confidentiel d'un dirigeant, mais tu as le droit d'assembler plein d'indices publics.\n14-24s (Exemple) : Visiter des magasins, parler aux clients, croiser avec les rapports : même si ta conclusion bat Wall Street, c'est légal !\n24-30s (CTA) : C'est comme ça que les vrais analystes créent leur avantage. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Délit d'initié vs Génie légal 🕵️‍♂️",
+            "texte": "La frontière exacte enseignée au CFA Level 1."
+          },
+          {
+            "slide": 2,
+            "titre": "Ce qui est INTERDIT (MNPI)",
+            "texte": "Info confidentielle + importante (ex: rachat secret soufflé par un PDG)."
+          },
+          {
+            "slide": 3,
+            "titre": "Ce qui est AUTORISÉ (Mosaïque)",
+            "texte": "Assembler infos publiques + observations terrain + détails non matériels."
+          },
+          {
+            "slide": 4,
+            "titre": "Retiens le réflexe",
+            "texte": "Même entendue par hasard dans un café, une MNPI t'interdit de toucher à l'action."
+          }
+        ],
+        "caption_hashtags": "#bourse #cfa #delitdinitie #finance #analysefinanciere"
+      }
+    },
+    {
+      "id": "s1-lm3-clients-conflicts",
+      "titre": "Traitement Équitable, Conflits & Priorité des Ordres",
+      "sous_titre": "LM 3 • Standards III & VI : protéger les clients sans favoritisme",
+      "niveau": 3,
+      "xp_reward": 60,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S1/Ethics Q _ A CFA1 20218 220407.docx",
+        "S1/20218 éthique 99 Q Hard 230414.docx"
+      ],
+      "lexique": [
+        {
+          "terme": "Fair Dealing (Traitement équitable)",
+          "definition": "Traiter tous les clients de façon juste — attention : « équitable » ne veut pas dire « identique » si certains paient pour un service premium annoncé à l'avance."
+        },
+        {
+          "terme": "Front-running",
+          "definition": "Acheter une action pour TOI juste avant de passer un gros ordre d'achat pour tes clients (qui va faire monter le prix) : fraude grave !"
+        },
+        {
+          "terme": "IPS (Investment Policy Statement)",
+          "definition": "La feuille de route écrite du client (objectifs, tolérance au risque, horizon) à mettre à jour au moins 1 fois/an."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Le piège n°1",
+          "titre": "« Équitable » ne veut pas toujours dire « Identique »",
+          "type": "intuition",
+          "explication": "Si ton cabinet change sa recommandation sur Apple (de « Conserver » à « Acheter »), tous les clients concernés doivent recevoir l'info en même temps.",
+          "etapes": [
+            "Interdit : appeler tes 5 plus gros clients riches à 9h et envoyer l'email aux petits clients à 14h !",
+            "Autorisé : proposer différents niveaux de service (ex: appels personnalisés pour clients premium), SI ET SEULEMENT SI cela est transparent, accessible à tous contre frais, et ne pénalise pas les autres clients.",
+            "En cas d'IPO sursouscrite : répartir les actions au prorata entre tous les clients pour qui l'action est adaptée (Suitability) — jamais en priorité à ton compte perso !"
+          ],
+          "a_retenir": "Clients d'abord, employeur ensuite, comptes personnels (et famille non payante) en dernier !"
+        },
+        {
+          "badge": "Slide 2 • Conflits d'intérêts & Cadeaux",
+          "titre": "Cadeau d'un client vs Cadeau d'un fournisseur",
+          "type": "piege",
+          "explication": "Attention à cette nuance qui fait tomber des milliers de candidats au CFA :",
+          "etapes": [
+            "Cadeau d'un FOURNISSEUR / courtier (ex: vacances offertes pour t'inciter à utiliser ses services) → REFUSER si ça menace ton indépendance (seuls les petits cadeaux modestes sont tolérés).",
+            "Bonus / cadeau d'un CLIENT reconnaissant pour une bonne performance passée → AUTORISÉ si tu informes ton employeur (accord ÉCRIT préalable si c'est un arrangement pour le futur !).",
+            "Compte familial PAYANT (ex: ta mère paie les mêmes frais qu'un client normal) → elle doit être traitée EXACTEMENT comme un client normal, ni mieux ni moins bien !"
+          ],
+          "mini_defi": {
+            "question": "Ta sœur est cliente payante de ta banque (mêmes frais que tout le monde). Lors d'une IPO très demandée, dois-tu l'exclure pour éviter tout conflit ?",
+            "options": [
+              "Non ! Comme elle paie les frais normaux, elle doit être traitée exactement comme les autres clients.",
+              "Oui, il faut toujours l'exclure de toutes les opérations."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Piège déjoué ! Un proche qui est un vrai client payant ne doit NI être favorisé, NI être pénalisé."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les Standards III et VI imposent le traitement équitable de tous les clients, la divulgation claire des conflits d'intérêts, et la priorité absolue des transactions clients sur les transactions personnelles.",
+        "points_cles": [
+          "Fair Dealing : diffuser les changements de recommandation simultanément à tous les clients.",
+          "Suitability : vérifier l'adéquation de chaque placement avec l'IPS du client (mis à jour ≥ 1×/an).",
+          "Priority of Transactions : interdiction absolue du front-running.",
+          "Comptes familiaux payants = traités exactement comme les clients normaux."
+        ],
+        "formules_latex": [
+          {
+            "label": "Ordre d'exécution légal",
+            "latex": "\\text{Ordres Clients} \\;\\longrightarrow\\; \\text{Employeur} \\;\\longrightarrow\\; \\text{Compte Personnel}"
+          }
+        ],
+        "piege_cfa": "Ne jamais exclure un membre de ta famille qui paie des frais de gestion normaux : il a droit au même traitement que les autres clients !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s1-lm3-q1",
+          "difficulte": "medium",
+          "enonce": "Un gérant publie un rapport d'achat sur une petite action illiquide. Avant d'envoyer le rapport à ses clients, il achète l'action pour son compte personnel. Quelle règle viole-t-il principalement ?",
+          "choix": [
+            "Standard VI(B) — Priorité des transactions (Front-running)",
+            "Standard III(E) — Confidentialité",
+            "Standard VII(A) — Conduite lors de l'examen CFA"
+          ],
+          "reponse_index": 0,
+          "explication": "Passer devant ses clients pour profiter de l'impact de sa propre recommandation est du front-running, violation directe du Standard VI(B)."
+        },
+        {
+          "id": "s1-lm3-q2",
+          "difficulte": "hard",
+          "enonce": "Un client très satisfait t'offre un voyage de 3 000 $ pour te remercier de tes rendements de l'année passée. Que dois-tu faire ?",
+          "choix": [
+            "L'accepter discrètement car c'est pour le passé",
+            "Informer ton employeur (divulgation) avant d'accepter",
+            "Toujours refuser tout cadeau venant d'un client"
+          ],
+          "reponse_index": 1,
+          "explication": "Un cadeau d'un client pour une performance passée peut être accepté après divulgation à l'employeur (un accord écrit préalable est requis si c'est un accord de rémunération future)."
+        },
+        {
+          "id": "s1-lm3-q3",
+          "difficulte": "easy",
+          "enonce": "Lors d'une introduction en bourse (IPO) très demandée où il n'y a pas assez d'actions pour tout le monde, comment répartir les titres ?",
+          "choix": [
+            "Servir d'abord les comptes personnels des gérants",
+            "Répartir au prorata entre tous les clients pour qui l'IPO est adaptée",
+            "Tout donner au plus gros client du cabinet"
+          ],
+          "reponse_index": 1,
+          "explication": "Le Standard III(B) (Fair Dealing) impose une allocation équitable (au prorata) entre tous les clients éligibles."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Le truc illégal que certains influenceurs bourse font sans te le dire : le Front-Running 🚨",
+        "script_reel_30s": "0-4s (Hook) : Quelqu'un achète une petite action, la recommande à 100 000 abonnés, et vend dès qu'ils achètent : ça s'appelle le Front-Running.\n4-14s (Explication) : Dans la vraie finance (Standard CFA VI-B), c'est strictement interdit. Les ordres des clients doivent TOUJOURS passer avant ceux du gérant.\n14-24s (Réflexe) : En bourse, demande-toi toujours : est-ce que la personne qui me recommande ce titre a déjà acheté avant moi ?\n24-30s (CTA) : Protège ton épargne en repérant les conflits d'intérêts. Enregistre ce post !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "C'est quoi le Front-Running ? 🚨",
+            "texte": "Le conflit d'intérêts le plus dangereux sur les réseaux et en bourse."
+          },
+          {
+            "slide": 2,
+            "titre": "Le mécanisme",
+            "texte": "1. Le gérant achète pour lui. 2. Il recommande à ses clients. 3. Le prix grimpe. 4. Il encaisse."
+          },
+          {
+            "slide": 3,
+            "titre": "La règle CFA",
+            "texte": "Priorité absolue aux clients + divulgation totale des positions personnelles."
+          },
+          {
+            "slide": 4,
+            "titre": "Ton réflexe d'investisseur",
+            "texte": "Vérifie toujours comment est rémunéré celui qui te donne un conseil financier."
+          }
+        ],
+        "caption_hashtags": "#finance #arnaque #bourse #cfa #ethique #investissement"
+      }
+    },
+    {
+      "id": "s1-lm4-gips",
+      "titre": "Normes GIPS (Performance Honnête)",
+      "sous_titre": "LM 4 • Empêcher les fonds de tricher sur leurs rendements",
+      "niveau": 4,
+      "xp_reward": 55,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S1/Notes séance 1 20218 H2025 250109.pdf"
+      ],
+      "lexique": [
+        {
+          "terme": "GIPS",
+          "definition": "Global Investment Performance Standards : normes volontaires mondiales pour présenter des rendements de fonds de façon honnête et comparable."
+        },
+        {
+          "terme": "Composite",
+          "definition": "Un panier qui regroupe TOUS les portefeuilles gérés selon la même stratégie (pour empêcher de ne montrer que le meilleur !)."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Le problème résolu",
+          "titre": "Empêcher le « Cherry-Picking » des fonds",
+          "type": "intuition",
+          "explication": "Sans règles, une société de gestion pourrait montrer uniquement son compte client le plus chanceux (+22 %) et cacher les 9 autres qui ont perdu de l'argent. Les normes GIPS existent pour rendre ça IMPOSSIBLE !",
+          "etapes": [
+            "GIPS s'applique à TOUTE LA FIRME (pas seulement à un seul fonds choisi).",
+            "Tous les portefeuilles réels payants et discrétionnaires doivent entrer dans au moins un « composite » (même les comptes clôturés, pour éviter le biais de survie !).",
+            "Historique minimum requis : 5 ans conformes GIPS (ou depuis la création si la firme a moins de 5 ans), puis on ajoute chaque année jusqu'à 10 ans."
+          ],
+          "a_retenir": "GIPS = volontaire, à l'échelle de TOUTE la firme, et vérifié uniquement par un tiers indépendant (jamais auto-vérifié !)."
+        },
+        {
+          "badge": "Slide 2 • 3 règles d'examen GIPS",
+          "titre": "Les pièges qui tombent à chaque fois",
+          "type": "piege",
+          "explication": "Mémorise ces 3 vérités simples sur GIPS :",
+          "etapes": [
+            "1. Qui peut se dire « conforme GIPS » ? UNIQUEMENT une société de gestion (firme), JAMAIS un individu seul ni un logiciel !",
+            "2. La conformité est « tout ou rien » : interdiction de dire « nous sommes presque conformes GIPS sauf pour le point X ».",
+            "3. La vérification par un auditeur externe est recommandée (pas obligatoire), mais elle porte toujours sur TOUTE la firme."
+          ],
+          "mini_defi": {
+            "question": "Un gérant individuel très sérieux peut-il écrire sur son CV : « Mes performances personnelles sont conformes aux normes GIPS » ?",
+            "options": [
+              "Non ! Seule une firme complète de gestion d'actifs peut revendiquer la conformité GIPS.",
+              "Oui, s'il garde 5 ans d'historique."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Bravo ! GIPS est strictement « firm-wide » (échelle de la société entière)."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les normes GIPS garantissent une présentation transparente et comparable des performances des sociétés de gestion, éliminant le biais de survie et le cherry-picking.",
+        "points_cles": [
+          "Conformité volontaire mais « tout ou rien », uniquement au niveau de la FIRME entière.",
+          "Obligation d'inclure TOUS les comptes réels discrétionnaires payants dans des composites.",
+          "Minimum 5 ans d'historique conforme (ou depuis création), puis montée jusqu'à 10 ans.",
+          "Vérification recommandée effectuée uniquement par un tiers indépendant."
+        ],
+        "formules_latex": [
+          {
+            "label": "Historique GIPS requis",
+            "latex": "\\min(5\\text{ ans},\\; \\text{âge firme}) \\;\\longrightarrow\\; 10\\text{ ans}"
+          }
+        ],
+        "piege_cfa": "Les portefeuilles simulés (backtests) ne peuvent JAMAIS être mélangés dans un composite GIPS de vrais comptes clients."
+      },
+      "questions_qcm": [
+        {
+          "id": "s1-lm4-q1",
+          "difficulte": "easy",
+          "enonce": "Quelle entité peut légalement revendiquer la conformité aux normes GIPS ?",
+          "choix": [
+            "Un analyste individuel",
+            "Une société de gestion d'actifs sur l'ensemble de la firme",
+            "Un fournisseur de logiciel comptable"
+          ],
+          "reponse_index": 1,
+          "explication": "Seule une firme de gestion d'investissements peut revendiquer la conformité GIPS, et cela couvre obligatoirement toute la firme."
+        },
+        {
+          "id": "s1-lm4-q2",
+          "difficulte": "medium",
+          "enonce": "Une firme créée il y a 8 ans souhaite devenir conforme GIPS aujourd'hui. Combien d'années d'historique conforme doit-elle présenter au minimum au départ ?",
+          "choix": [
+            "3 ans",
+            "5 ans",
+            "10 ans"
+          ],
+          "reponse_index": 1,
+          "explication": "Une firme de plus de 5 ans doit présenter au minimum 5 ans d'historique conforme GIPS initialement, puis ajouter chaque année jusqu'à atteindre 10 ans."
+        },
+        {
+          "id": "s1-lm4-q3",
+          "difficulte": "medium",
+          "enonce": "Quel biais majeur l'obligation d'inclure les comptes clôturés dans les composites GIPS permet-elle d'éliminer ?",
+          "choix": [
+            "Le biais de survie (Survivorship bias)",
+            "Le biais d'ancrage",
+            "Le risque de change"
+          ],
+          "reponse_index": 0,
+          "explication": "Garder les anciens comptes fermés dans l'historique empêche de faire disparaître les mauvaises performances passées."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Comment savoir si les rendements affichés par un fonds sont vrais ou maquillés ? 🔍",
+        "script_reel_30s": "0-4s (Hook) : Un fonds t'affiche +18 %/an sur sa brochure : est-ce vrai ou du tri sélectif ? Cherche le label GIPS.\n4-14s (Explication) : GIPS oblige une société de gestion à regrouper TOUS ses comptes réels — y compris ceux qui ont fermé — dans ses chiffres.\n14-24s (Impact) : Impossible de cacher les perdants et de ne montrer que le compte le plus chanceux.\n24-30s (CTA) : Avant de confier ton argent à un gérant, demande s'il est conforme GIPS. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Le label anti-triche : GIPS 🔍",
+            "texte": "Comment les pros vérifient que les rendements d'un fonds sont honnêtes."
+          },
+          {
+            "slide": 2,
+            "titre": "Fini le cherry-picking",
+            "texte": "Tous les vrais comptes d'une même stratégie doivent être regroupés ensemble."
+          },
+          {
+            "slide": 3,
+            "titre": "5 à 10 ans de transparence",
+            "texte": "Même les anciens comptes fermés restent dans les statistiques."
+          },
+          {
+            "slide": 4,
+            "titre": "Réflexe investisseur",
+            "texte": "Vérifie toujours la conformité GIPS avant d'investir dans un fonds actif."
+          }
+        ],
+        "caption_hashtags": "#gips #cfa #fonds #bourse #transparence #finance"
+      }
+    }
+  ],
+  "stats_extraction": {
+    "pptx": 0,
+    "docx": 2,
+    "pdf": 1,
+    "doublons_ignores": 0
+  }
+}

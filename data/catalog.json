@@ -1,0 +1,110 @@
+{
+  "titre": "CFA Level 1 — Parcours HEC Montréal",
+  "source_dir": "./CFA-Cours HEC",
+  "modules": [
+    {
+      "module_id": "s1-ethics",
+      "module": "Ethical & Professional Standards",
+      "module_fr": "Éthique & Normes Professionnelles",
+      "ordre": 1,
+      "icone": "shield",
+      "couleur": "#3B82F6",
+      "poids_cfa": "15–20 %",
+      "dossier_source": "S1",
+      "nb_fichiers_uniques": 4,
+      "statut": "ready",
+      "nb_concepts": 4
+    },
+    {
+      "module_id": "s2-quantitative-methods",
+      "module": "Quantitative Methods",
+      "module_fr": "Méthodes Quantitatives",
+      "ordre": 2,
+      "icone": "calculator",
+      "couleur": "#10B981",
+      "poids_cfa": "6–9 %",
+      "dossier_source": "S2",
+      "nb_fichiers_uniques": 10,
+      "statut": "ready",
+      "nb_concepts": 7
+    },
+    {
+      "module_id": "s3-economics",
+      "module": "Economics",
+      "module_fr": "Économie",
+      "ordre": 3,
+      "icone": "globe",
+      "couleur": "#8B5CF6",
+      "poids_cfa": "6–9 %",
+      "dossier_source": "S3",
+      "nb_fichiers_uniques": 11,
+      "statut": "ready",
+      "nb_concepts": 4
+    },
+    {
+      "module_id": "s4-corporate-issuers",
+      "module": "Corporate Issuers",
+      "module_fr": "Émetteurs Corporatifs",
+      "ordre": 4,
+      "icone": "building",
+      "couleur": "#F59E0B",
+      "poids_cfa": "6–9 %",
+      "dossier_source": "S4",
+      "nb_fichiers_uniques": 10,
+      "statut": "ready",
+      "nb_concepts": 4
+    },
+    {
+      "module_id": "s5-equity-investments",
+      "module": "Equity Investments",
+      "module_fr": "Actions (Equity)",
+      "ordre": 5,
+      "icone": "trending-up",
+      "couleur": "#EC4899",
+      "poids_cfa": "11–14 %",
+      "dossier_source": "S5",
+      "nb_fichiers_uniques": 8,
+      "statut": "ready",
+      "nb_concepts": 3
+    },
+    {
+      "module_id": "s7-fixed-income",
+      "module": "Fixed Income",
+      "module_fr": "Revenu Fixe & Obligations",
+      "ordre": 6,
+      "icone": "landmark",
+      "couleur": "#06B6D4",
+      "poids_cfa": "11–14 %",
+      "dossier_source": "S7",
+      "nb_fichiers_uniques": 20,
+      "statut": "ready",
+      "nb_concepts": 3
+    },
+    {
+      "module_id": "s8-portfolio-derivatives-alts",
+      "module": "Portfolio, Derivatives & Alternatives",
+      "module_fr": "Portefeuille, Dérivés & Alternatifs",
+      "ordre": 7,
+      "icone": "pie-chart",
+      "couleur": "#F97316",
+      "poids_cfa": "20–28 %",
+      "dossier_source": "S8",
+      "nb_fichiers_uniques": 23,
+      "statut": "ready",
+      "nb_concepts": 4
+    },
+    {
+      "module_id": "s9-financial-statement-analysis",
+      "module": "Financial Statement Analysis",
+      "module_fr": "Analyse des États Financiers",
+      "ordre": 8,
+      "icone": "file-spreadsheet",
+      "couleur": "#14B8A6",
+      "poids_cfa": "11–14 %",
+      "dossier_source": "S9",
+      "nb_fichiers_uniques": 3,
+      "statut": "ready",
+      "nb_concepts": 3
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "module_id": "s9-financial-statement-analysis",
+  "module": "Financial Statement Analysis",
+  "module_fr": "Analyse des États Financiers",
+  "ordre": 8,
+  "icone": "file-spreadsheet",
+  "couleur": "#14B8A6",
+  "poids_cfa": "11–14 %",
+  "dossier_source": "S9",
+  "concepts": [
+    {
+      "id": "s9-lm1-three-statements",
+      "titre": "Les 3 États Financiers (Résultat, Bilan, Cash Flows)",
+      "sous_titre": "FRA 1 • Lire une entreprise comme un livre ouvert",
+      "niveau": 1,
+      "xp_reward": 55,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S9/CFA L1 1.1 v2.pptx",
+        "S9/CFA L1 1.2 v2.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Compte de résultat (Income Statement)",
+          "definition": "Le FILM de l'année : Ventes - Coûts = Bénéfice net (comptabilité d'engagement)."
+        },
+        {
+          "terme": "Bilan (Balance Sheet)",
+          "definition": "La PHOTO à un instant précis : ce que l'entreprise POSSÈDE (Actifs) = ce qu'elle DOIT (Passifs) + ce qui reste aux propriétaires (Capitaux propres)."
+        },
+        {
+          "terme": "Tableau des flux de trésorerie (Cash Flows)",
+          "definition": "Le VRAI cash entré et sorti du compte bancaire (Opérationnel CFO, Investissement CFI, Financement CFF)."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Les 3 documents que tout investisseur doit savoir lire",
+          "type": "analogie",
+          "explication": "Pour évaluer la santé d'une entreprise cotée (Apple, LVMH, Shopify…), la comptabilité te donne exactement 3 radiographies complémentaires :",
+          "etapes": [
+            "1. Compte de résultat (Income Statement) = le FILM de la rentabilité sur l'année (Revenus → EBITDA → EBIT → Résultat Net).",
+            "2. Bilan (Balance Sheet) = la PHOTO du patrimoine au 31 décembre : Actifs = Passifs + Capitaux Propres.",
+            "3. Tableau de Cash Flows = le COMPTE BANCAIRE réel : distingue le cash qui vient du métier (CFO), des achats d'usines (CFI) et des emprunts/dividendes (CFF)."
+          ],
+          "a_retenir": "Le bénéfice net est une opinion comptable ; le Cash Flow Opérationnel (CFO) est la réalité !"
+        },
+        {
+          "badge": "Slide 2 • L'équation sacrée du Bilan",
+          "titre": "Actifs = Passifs + Capitaux Propres",
+          "type": "formule",
+          "explication": "Cette équation est TOUJOURS en équilibre au centime près :",
+          "formule": {
+            "label": "Équation fondamentale du Bilan",
+            "latex": "\\text{Actifs} = \\text{Passifs} + \\text{Capitaux Propres}",
+            "legende": [
+              {
+                "symbole": "Actifs",
+                "sens": "Ce que l'entreprise possède (cash, stocks, usines, brevets)"
+              },
+              {
+                "symbole": "Passifs",
+                "sens": "Ce qu'elle doit aux tiers (dettes bancaires, factures fournisseurs)"
+              },
+              {
+                "symbole": "Capitaux Propres",
+                "sens": "La part nette qui appartient aux actionnaires (Actifs - Passifs)"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Si une entreprise achète une machine de 100 000 $ en empruntant 100 000 $ à la banque, que deviennent ses Capitaux Propres ?",
+            "options": [
+              "Ils ne changent pas (Actifs +100k et Passifs +100k s'équilibrent).",
+              "Ils augmentent de 100 000 $."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Actifs (+100k) = Passifs (+100k) + Capitaux Propres (0)."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les 3 états financiers (Compte de résultat, Bilan, Cash Flows) sont liés entre eux. Le Free Cash Flow (FCF = CFO - CapEx) mesure le vrai cash disponible pour les investisseurs.",
+        "points_cles": [
+          "Actifs = Passifs + Capitaux Propres (le résultat net non distribué alimente les réserves au Bilan).",
+          "3 flux de trésorerie : CFO (exploitation), CFI (investissements/CapEx), CFF (dettes, actions, dividendes).",
+          "IFRS vs US GAAP : sous US GAAP, les intérêts payés sont TOUJOURS en CFO ; sous IFRS, ils peuvent être en CFO ou CFF !"
+        ],
+        "formules_latex": [
+          {
+            "label": "Équation du Bilan",
+            "latex": "\\text{Actifs} = \\text{Passifs} + \\text{Capitaux Propres}"
+          },
+          {
+            "label": "Free Cash Flow (FCF)",
+            "latex": "\\text{FCF} = \\text{CFO} - \\text{CapEx}"
+          }
+        ],
+        "piege_cfa": "Différence IFRS vs US GAAP ultra testée : sous US GAAP, dividendes reçus et intérêts payés/reçus vont en CFO, et dividendes payés en CFF. Sous IFRS, plus de flexibilité (CFO ou CFF/CFI) !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s9-lm1-q1",
+          "difficulte": "easy",
+          "enonce": "Dans quel état financier trouve-t-on l'état du patrimoine (Actifs, Dettes, Capitaux propres) à une date précise ?",
+          "choix": [
+            "Le Compte de résultat",
+            "Le Bilan (Balance Sheet)",
+            "Le Tableau des flux de trésorerie"
+          ],
+          "reponse_index": 1,
+          "explication": "Le Bilan est une photographie instantanée des actifs, passifs et capitaux propres à une date donnée."
+        },
+        {
+          "id": "s9-lm1-q2",
+          "difficulte": "medium",
+          "enonce": "Sous les normes américaines (US GAAP), dans quelle catégorie du tableau de cash flows classe-t-on les INTÉRÊTS PAYÉS sur une dette ?",
+          "choix": [
+            "CFO (Flux opérationnels)",
+            "CFI (Flux d'investissement)",
+            "CFF (Flux de financement)"
+          ],
+          "reponse_index": 0,
+          "explication": "Sous US GAAP, les intérêts payés sont obligatoirement classés en CFO (alors qu'en IFRS on peut choisir CFO ou CFF)."
+        },
+        {
+          "id": "s9-lm1-q3",
+          "difficulte": "easy",
+          "enonce": "Comment calcule-t-on simplement le Free Cash Flow (FCF) d'une entreprise ?",
+          "choix": [
+            "Résultat Net + Dettes",
+            "Cash Flow Opérationnel (CFO) - Dépenses d'investissement (CapEx)",
+            "Chiffre d'affaires - Impôts"
+          ],
+          "reponse_index": 1,
+          "explication": "Le FCF représente le cash généré par l'activité après avoir financé les investissements nécessaires (CapEx)."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "« Le bénéfice est une opinion, le cash est un fait » : lire une entreprise en 30 sec 📄",
+        "script_reel_30s": "0-4s (Hook) : Une boîte peut afficher un beau bénéfice sur le papier… et être au bord de la faillite. Voici comment ne jamais te faire avoir.\n4-14s (Les 3 états) : Le compte de résultat montre les ventes facturées, le bilan montre les dettes, mais le tableau de Cash Flows montre le VRAI argent encaissé.\n14-24s (Le test pro) : Regarde toujours le Free Cash Flow = Cash Opérationnel moins les investissements (CapEx). S'il est positif et croissant, la machine est saine !\n24-30s (CTA) : Ne regarde jamais que le bénéfice net. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Lire une entreprise en 3 étapes 📄",
+            "texte": "Les 3 états financiers expliqués sans jargon comptable."
+          },
+          {
+            "slide": 2,
+            "titre": "1. Compte de résultat",
+            "texte": "Ventes - Coûts = Bénéfice net (le film de l'année)."
+          },
+          {
+            "slide": 3,
+            "titre": "2. Bilan",
+            "texte": "Actifs = Dettes + Capitaux Propres (la photo du patrimoine)."
+          },
+          {
+            "slide": 4,
+            "titre": "3. Cash Flows (le juge de paix)",
+            "texte": "Free Cash Flow = CFO - CapEx : le vrai argent qui rentre."
+          }
+        ],
+        "caption_hashtags": "#comptabilite #bilan #cashflow #cfa #analysefinanciere #bourse"
+      }
+    },
+    {
+      "id": "s9-lm2-dupont-ratios",
+      "titre": "Décomposition DuPont (ROE) & Ratios Clés",
+      "sous_titre": "FRA 2 • Comprendre d'où vient VRAIMENT la rentabilité d'une boîte",
+      "niveau": 2,
+      "xp_reward": 65,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S9/CFA L1 1.1 v2.pptx",
+        "S9/CFA L1 1.2 v2.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "ROE (Return on Equity)",
+          "definition": "Rendement des capitaux propres (Résultat Net / Capitaux Propres) : combien l'entreprise gagne pour chaque 100 $ investi par les actionnaires."
+        },
+        {
+          "terme": "Décomposition DuPont",
+          "definition": "Éclate le ROE en 3 moteurs : Marge nette × Rotation des actifs × Effet de levier financier."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Le scanner à rentabilité",
+          "titre": "Pourquoi deux entreprises à 20 % de ROE ne se valent PAS",
+          "type": "formule",
+          "explication": "Une boîte peut afficher un ROE superbe de 20 % parce qu'elle a des marges de luxe (Hermès), OU simplement parce qu'elle est surendettée ! L'équation DuPont révèle la vérité instantanément :",
+          "formule": {
+            "label": "Décomposition DuPont en 3 facteurs",
+            "latex": "\\text{ROE} = \\underbrace{\\frac{\\text{Résultat Net}}{\\text{Ventes}}}_{\\text{Marge Nette}} \\times \\underbrace{\\frac{\\text{Ventes}}{\\text{Actifs}}}_{\\text{Rotation Actifs}} \\times \\underbrace{\\frac{\\text{Actifs}}{\\text{Capitaux Propres}}}_{\\text{Levier Financier}}",
+            "legende": [
+              {
+                "symbole": "Marge Nette",
+                "sens": "Rentabilité par dollar vendu (modèle Luxe / Logiciel)"
+              },
+              {
+                "symbole": "Rotation Actifs",
+                "sens": "Efficacité à générer du volume de ventes (modèle Costco / Supermarché)"
+              },
+              {
+                "symbole": "Levier",
+                "sens": "Amplification par la dette (attention si le ROE ne vient QUE de là !)"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Marge nette = 10 %, Rotation des actifs = 1,2, Levier financier (Actifs/Equity) = 2,0. Quel est le ROE ?",
+            "options": [
+              "24 % (10 % × 1,2 × 2,0)",
+              "12 %"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! 0,10 × 1,2 × 2,0 = 0,24 = 24 %."
+          }
+        },
+        {
+          "badge": "Slide 2 • Version avancée (5 facteurs)",
+          "titre": "Isoler les impôts et les intérêts (DuPont 5 facteurs)",
+          "type": "exemple",
+          "explication": "Au CFA Level 1, on va encore plus loin en découpant la marge nette en 3 morceaux pour voir si une hausse du ROE vient juste d'une baisse ponctuelle d'impôts :",
+          "etapes": [
+            "Charge fiscale (Tax Burden) = Résultat Net / EBT (plus c'est proche de 1, moins on paie d'impôts).",
+            "Charge d'intérêts (Interest Burden) = EBT / EBIT.",
+            "Marge opérationnelle (EBIT Margin) = EBIT / Ventes (la vraie performance du métier !).",
+            "× Rotation des actifs × Levier = ROE exact !"
+          ],
+          "a_retenir": "Un bon ROE porté par la marge EBIT et la rotation est de bien meilleure qualité qu'un ROE gonflé par la dette ou un crédit d'impôt unique."
+        }
+      ],
+      "fiche_technique": {
+        "resume": "La décomposition DuPont explique les moteurs exacts du ROE : rentabilité (marge), efficacité opérationnelle (rotation des actifs) et levier financier (dette).",
+        "points_cles": [
+          "DuPont 3 facteurs : ROE = Marge Nette × Rotation Actifs × Levier.",
+          "DuPont 5 facteurs : ajoute Tax Burden (NI/EBT) et Interest Burden (EBT/EBIT).",
+          "ROA = Marge Nette × Rotation des actifs (indépendant du levier)."
+        ],
+        "formules_latex": [
+          {
+            "label": "DuPont 3 facteurs",
+            "latex": "\\text{ROE} = \\frac{\\text{NI}}{\\text{Ventes}} \\times \\frac{\\text{Ventes}}{\\text{Actifs}} \\times \\frac{\\text{Actifs}}{\\text{CP}}"
+          }
+        ],
+        "piege_cfa": "Attention aux unités : dans DuPont, on utilise les actifs MOYENS et capitaux propres MOYENS (début + fin / 2) quand on combine un flux (Résultat Net) avec un stock (Bilan) !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s9-lm2-q1",
+          "difficulte": "easy",
+          "enonce": "Une entreprise a une marge nette de 8 %, une rotation des actifs de 1,5 et un levier (Actifs/CP) de 2,5. Quel est son ROE ?",
+          "choix": [
+            "12 %",
+            "30 %",
+            "20 %"
+          ],
+          "reponse_index": 1,
+          "explication": "ROE = 8 % × 1,5 × 2,5 = 30 %."
+        },
+        {
+          "id": "s9-lm2-q2",
+          "difficulte": "medium",
+          "enonce": "Entre deux entreprises ayant toutes deux un ROE de 18 %, laquelle présente généralement un profil de risque financier plus faible ?",
+          "choix": [
+            "Celle dont le ROE provient d'une forte marge opérationnelle et d'un faible levier",
+            "Celle dont le ROE provient d'un levier financier de 6×",
+            "Elles ont exactement le même risque"
+          ],
+          "reponse_index": 0,
+          "explication": "Un ROE obtenu sans surendettement est beaucoup plus résilient en cas de retournement économique."
+        },
+        {
+          "id": "s9-lm2-q3",
+          "difficulte": "medium",
+          "enonce": "Dans la décomposition DuPont en 5 facteurs, quel ratio mesure l'impact de la fiscalité (Tax Burden) ?",
+          "choix": [
+            "Résultat Net / EBT",
+            "EBIT / Ventes",
+            "EBT / EBIT"
+          ],
+          "reponse_index": 0,
+          "explication": "Tax Burden = Net Income / EBT = (1 - taux effectif d'imposition)."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "La formule en 3 blocs pour démasquer une entreprise qui dope artificiellement sa rentabilité 🔎",
+        "script_reel_30s": "0-4s (Hook) : Une action affiche un ROE génial de 25 % : pépite ou bombe à retardement ? Fais le test DuPont.\n4-14s (Formule) : ROE = Marge nette × Rotation des actifs × Levier de dette.\n14-24s (Lecture) : Si le 25 % vient de fortes marges comme Hermès ou Microsoft, c'est de l'or. Si ça vient d'un levier de dette énorme, danger dès que les taux montent !\n24-30s (CTA) : Ne regarde jamais le ROE sans regarder la dette derrière. Enregistre ce post !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Le scanner DuPont (ROE) 🔎",
+            "texte": "Décoder d'où vient VRAIMENT la rentabilité d'une action."
+          },
+          {
+            "slide": 2,
+            "titre": "Moteur 1 : La Marge",
+            "texte": "Combien elle garde sur chaque 1 $ vendu (ex: Luxe, Tech)."
+          },
+          {
+            "slide": 3,
+            "titre": "Moteur 2 : La Rotation",
+            "texte": "À quelle vitesse elle fait tourner ses actifs (ex: Costco)."
+          },
+          {
+            "slide": 4,
+            "titre": "Moteur 3 : Le Levier (Danger !)",
+            "texte": "La dette peut gonfler artificiellement un ROE fragile."
+          }
+        ],
+        "caption_hashtags": "#roe #dupont #analysefinanciere #cfa #bourse #actions"
+      }
+    },
+    {
+      "id": "s9-lm3-inventories-redflags",
+      "titre": "Stocks (FIFO vs LIFO), Amortissements & Red Flags",
+      "sous_titre": "FRA 3 • Comment les choix comptables modifient les bénéfices",
+      "niveau": 3,
+      "xp_reward": 60,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S9/CFA L1 1.2 v2.pptx",
+        "S9/CFA L1 1.3 v2.ppt"
+      ],
+      "lexique": [
+        {
+          "terme": "FIFO (First-In, First-Out)",
+          "definition": "Les produits les plus ANCIENS sont comptés vendus en premier (autorisé en IFRS et US GAAP)."
+        },
+        {
+          "terme": "LIFO (Last-In, First-Out)",
+          "definition": "Les produits les plus RÉCENTS sont comptés vendus en premier (autorisé en US GAAP, INTERDIT en IFRS !)."
+        },
+        {
+          "terme": "Capitaliser vs Passer en charge",
+          "definition": "Passer en charge réduit le bénéfice tout de suite ; capitaliser étale la dépense sur plusieurs années (gonfle le bénéfice année 1)."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Le duel FIFO vs LIFO",
+          "titre": "En période d'inflation, FIFO et LIFO changent le bénéfice !",
+          "type": "exemple",
+          "explication": "Imagine que tu achètes un stock à 10 $ en janvier, puis un autre identique à 15 $ en juin (inflation), et tu en vends un seul à 20 $ :",
+          "etapes": [
+            "En FIFO (le vieux sort d'abord, coût = 10 $) : profit affiché = 10 $ (PLUS ÉLEVÉ !), impôts plus élevés, et le stock restant au bilan vaut 15 $ (plus proche de la réalité).",
+            "En LIFO (le récent sort d'abord, coût = 15 $) : profit affiché = 5 $ (plus bas), donc MOINS D'IMPÔTS à payer (meilleur cash flow !)."
+          ],
+          "mini_defi": {
+            "question": "En période de hausse des prix (inflation), quelle méthode donne le BÉNÉFICE NET le plus élevé ?",
+            "options": [
+              "FIFO (car les vieux coûts plus bas passent en charge)",
+              "LIFO"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Retiens : en inflation, FIFO = Bénéfice ↑, Stocks au bilan ↑, Impôts ↑. LIFO = Coûts ↑, Impôts ↓, Cash ↑ (et LIFO est interdit en IFRS !)."
+          }
+        },
+        {
+          "badge": "Slide 2 • Repérer les Red Flags comptables",
+          "titre": "3 signaux d'alerte d'un bénéfice « maquillé »",
+          "type": "piege",
+          "explication": "Les meilleurs analystes cherchent toujours la qualité des bénéfices (Earnings Quality) :",
+          "etapes": [
+            "1. Bénéfice net qui monte alors que le Cash Flow Opérationnel (CFO) baisse → ventes peut-être trop agressives ou clients qui ne paient pas !",
+            "2. Capitaliser des dépenses courantes au lieu de les passer en charges (ex: scandale WorldCom) → gonfle artificiellement le bénéfice et le CFO.",
+            "3. Créances clients (DSO) qui grimpent beaucoup plus vite que les ventes → signe de « channel stuffing » (forcer les clients à commander en fin de trimestre)."
+          ],
+          "a_retenir": "Règle d'or anti-fraude : vérifie toujours que le Cash Flow Opérationnel (CFO) est au moins égal au Résultat Net sur plusieurs années."
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les choix comptables (FIFO vs LIFO, capitalisation vs charge) influencent fortement les profits affichés sans changer la réalité économique. Toujours comparer le bénéfice au CFO.",
+        "points_cles": [
+          "LIFO est INTERDIT sous les normes IFRS (autorisé uniquement en US GAAP).",
+          "En inflation : FIFO donne COGS ↓, Bénéfice ↑, Impôts ↑, Stock Bilan ↑.",
+          "Capitaliser une dépense (vs expensing) : Bénéfice année 1 ↑, Actifs ↑, CFO ↑ (car la sortie passe en CFI !).",
+          "Red flag majeur : divergence durable entre Résultat Net croissant et CFO en baisse."
+        ],
+        "formules_latex": [
+          {
+            "label": "Ratio de qualité des bénéfices",
+            "latex": "\\text{Qualité} = \\frac{\\text{CFO}}{\\text{Résultat Net}} \\ge 1"
+          }
+        ],
+        "piege_cfa": "Passer de « charge immédiate » à « capitalisation » augmente le CFO parce que la dépense est déplacée du CFO vers le CFI (investissement) — même si le cash total ne change pas !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s9-lm3-q1",
+          "difficulte": "easy",
+          "enonce": "Quelle méthode de valorisation des stocks est STRICTEMENT INTERDITE sous les normes IFRS ?",
+          "choix": [
+            "FIFO",
+            "Coût moyen pondéré",
+            "LIFO"
+          ],
+          "reponse_index": 2,
+          "explication": "LIFO est autorisé aux États-Unis (US GAAP) mais interdit par les normes internationales IFRS."
+        },
+        {
+          "id": "s9-lm3-q2",
+          "difficulte": "medium",
+          "enonce": "En période d'inflation (coûts croissants) et quantités stables, comparé au LIFO, le FIFO produit :",
+          "choix": [
+            "Un bénéfice net plus élevé et des stocks au bilan plus élevés",
+            "Un bénéfice net plus bas et moins d'impôts",
+            "Exactement les mêmes chiffres"
+          ],
+          "reponse_index": 0,
+          "explication": "En FIFO, les vieux stocks moins chers passent en coût des ventes → bénéfice plus haut et stocks récents plus chers au bilan."
+        },
+        {
+          "id": "s9-lm3-q3",
+          "difficulte": "medium",
+          "enonce": "Quel est l'effet immédiat (année 1) de capitaliser une dépense au lieu de la passer en charge ?",
+          "choix": [
+            "Résultat net plus élevé et CFO plus élevé",
+            "Résultat net plus bas et CFO plus bas",
+            "Aucun effet sur les états financiers"
+          ],
+          "reponse_index": 0,
+          "explication": "La dépense est étalée en amortissement (résultat net ↑) et la sortie de cash est reclassée en CFI au lieu de CFO (donc CFO ↑)."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Le Red Flag comptable n°1 qui permettait de repérer les grosses fraudes boursières 🚩",
+        "script_reel_30s": "0-4s (Hook) : Comment repérer une entreprise qui maquille ses bénéfices avant le krach ? Regarde un seul ratio.\n4-14s (Le test) : Divise le Cash Flow Opérationnel (CFO) par le Résultat Net. Sur plusieurs années, ce ratio doit rester proche ou au-dessus de 1.\n14-24s (Alerte) : Si les bénéfices montent chaque année mais que le cash qui rentre vraiment s'effondre, il y a un loup (ventes fictives ou frais cachés).\n24-30s (CTA) : Les pros du CFA vérifient toujours la qualité des résultats avant d'acheter. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Repérer les Red Flags comptables 🚩",
+            "texte": "3 signaux d'alerte tirés du programme CFA Level 1."
+          },
+          {
+            "slide": 2,
+            "titre": "Red Flag #1 : Bénéfice ↑ mais Cash ↓",
+            "texte": "Vérifie toujours que CFO / Résultat Net ≥ 1."
+          },
+          {
+            "slide": 3,
+            "titre": "Red Flag #2 : Clients qui paient tard",
+            "texte": "Créances clients qui explosent plus vite que les ventes."
+          },
+          {
+            "slide": 4,
+            "titre": "Red Flag #3 : Frais « capitalisés »",
+            "texte": "Étaler des dépenses courantes gonfle artificiellement le profit."
+          }
+        ],
+        "caption_hashtags": "#redflag #comptabilite #fraude #cfa #bourse #analysefinanciere"
+      }
+    }
+  ],
+  "stats_extraction": {
+    "pptx": 2,
+    "docx": 0,
+    "pdf": 0,
+    "doublons_ignores": 0
+  }
+}

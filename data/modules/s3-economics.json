@@ -1,0 +1,656 @@
+{
+  "module_id": "s3-economics",
+  "module": "Economics",
+  "module_fr": "Économie",
+  "ordre": 3,
+  "icone": "globe",
+  "couleur": "#8B5CF6",
+  "poids_cfa": "6–9 %",
+  "dossier_source": "S3",
+  "concepts": [
+    {
+      "id": "s3-lm1-market-structures",
+      "titre": "Structures de Marché & Pouvoir de Prix",
+      "sous_titre": "LM 1 • Concurrence parfaite, Monopole, Oligopole & HHI",
+      "niveau": 1,
+      "xp_reward": 50,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S3/1.pptx",
+        "S3/questions Econ CFA1 240125.docx"
+      ],
+      "lexique": [
+        {
+          "terme": "Pricing Power (Pouvoir de prix)",
+          "definition": "Capacité d'une entreprise à monter ses prix sans perdre tous ses clients (très fort chez Apple ou un monopole, nul pour un agriculteur de blé)."
+        },
+        {
+          "terme": "Indice HHI",
+          "definition": "Somme des carrés des parts de marché : mesure si un secteur est dominé par quelques géants (monopole/oligopole)."
+        },
+        {
+          "terme": "Profit économique",
+          "definition": "Profit comptable MOINS le coût d'opportunité. À long terme en concurrence parfaite, le profit économique tombe à 0."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Pourquoi certaines entreprises impriment du cash et d'autres non ?",
+          "type": "intuition",
+          "explication": "Tout dépend du nombre de concurrents et de la facilité à copier leur produit. En économie CFA, il existe 4 grandes structures de marché :",
+          "etapes": [
+            "1. Concurrence parfaite (ex: blé) : des milliers de vendeurs, produit identique → ZÉRO pouvoir de prix (Price Taker).",
+            "2. Concurrence monopolistique (ex: cafés, vêtements) : plein de concurrents mais produits différenciés par la marque/marketing.",
+            "3. Oligopole (ex: télécoms, Airbus/Boeing) : une poignée de géants qui s'observent mutuellement (théorie des jeux).",
+            "4. Monopole (ex: Hydro-Québec / brevet unique) : 1 seul vendeur, barrières énormes → fort pouvoir de prix (souvent régulé)."
+          ],
+          "a_retenir": "Plus les barrières à l'entrée sont élevées, plus une entreprise peut défendre ses marges sur le long terme (le « Moat » de Warren Buffett)."
+        },
+        {
+          "badge": "Slide 2 • Mesurer la concentration",
+          "titre": "L'indice HHI décodé (qui adore tomber au CFA)",
+          "type": "formule",
+          "explication": "Pour savoir si une fusion entre deux géants risque de créer un monopole, les régulateurs calculent l'indice de Herfindahl-Hirschman (HHI) :",
+          "formule": {
+            "label": "Indice HHI (parts en % ou en décimales)",
+            "latex": "\\text{HHI} = \\sum_{i=1}^{N} s_i^2",
+            "legende": [
+              {
+                "symbole": "s_i",
+                "sens": "Part de marché de l'entreprise i (ex: 40 % → 40² = 1 600, ou 0,40² = 0,16)"
+              },
+              {
+                "symbole": "10 000",
+                "sens": "Score maximum = monopole pur (100² = 10 000)"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Un secteur compte 4 entreprises ayant chacune 25 % de part de marché. Que vaut le HHI (en base 10 000) ?",
+            "options": [
+              "2 500 (4 × 25² = 4 × 625)",
+              "100 (4 × 25)"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! 25² + 25² + 25² + 25² = 625 × 4 = 2 500 (marché très concentré)."
+          }
+        },
+        {
+          "badge": "Slide 3 • La règle du profit maximum",
+          "titre": "Quand une entreprise maximise-t-elle son profit ?",
+          "type": "formule",
+          "explication": "Peu importe la structure de marché, une entreprise continue de produire tant que la dernière unité vendue rapporte plus qu'elle ne coûte :",
+          "formule": {
+            "label": "Condition universelle de profit maximal",
+            "latex": "\\text{MR} = \\text{MC}",
+            "legende": [
+              {
+                "symbole": "MR",
+                "sens": "Recette Marginale (argent gagné en vendant 1 unité de plus)"
+              },
+              {
+                "symbole": "MC",
+                "sens": "Coût Marginal (coût de fabrication de cette 1 unité supplémentaire)"
+              }
+            ]
+          },
+          "a_retenir": "Tant que MR > MC, on produit plus. Le profit maximum est toujours atteint à MR = MC."
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les 4 structures de marché (concurrence parfaite, monopolistique, oligopole, monopole) déterminent le pouvoir de prix et la durabilité des profits d'une entreprise.",
+        "points_cles": [
+          "Maximisation du profit dans TOUTES les structures : Recette Marginale (MR) = Coût Marginal (MC).",
+          "Concurrence parfaite : P = MR = MC, profit économique nul à long terme.",
+          "HHI = Σ s_i² (avantage sur le ratio de concentration : réagit directement aux fusions).",
+          "Seuil de fermeture court terme : fermer si Prix < Coût Variable Moyen (AVC)."
+        ],
+        "formules_latex": [
+          {
+            "label": "Profit maximal",
+            "latex": "\\text{MR} = \\text{MC}"
+          },
+          {
+            "label": "Indice HHI",
+            "latex": "\\text{HHI} = \\sum_{i=1}^{N} s_i^2"
+          }
+        ],
+        "piege_cfa": "À court terme, une entreprise qui perd de l'argent continue quand même de tourner tant que le Prix couvre ses coûts variables (P > AVC), car elle rembourse ainsi une partie de ses coûts fixes !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s3-lm1-q1",
+          "difficulte": "medium",
+          "enonce": "Un secteur compte 3 entreprises détenant respectivement 50 %, 30 % et 20 % de part de marché. Quel est l'indice HHI (en base 10 000) ?",
+          "choix": [
+            "1 000",
+            "3 800",
+            "10 000"
+          ],
+          "reponse_index": 1,
+          "explication": "HHI = 50² + 30² + 20² = 2 500 + 900 + 400 = 3 800."
+        },
+        {
+          "id": "s3-lm1-q2",
+          "difficulte": "medium",
+          "enonce": "À court terme, une entreprise en concurrence parfaite dont le prix de vente est inférieur au coût total moyen (ATC) mais supérieur au coût variable moyen (AVC) doit :",
+          "choix": [
+            "Fermer immédiatement",
+            "Continuer à produire à court terme pour couvrir une partie des coûts fixes",
+            "Doubler son prix de vente"
+          ],
+          "reponse_index": 1,
+          "explication": "Tant que P > AVC, chaque unité vendue génère une marge sur coût variable qui réduit la perte liée aux coûts fixes déjà engagés."
+        },
+        {
+          "id": "s3-lm1-q3",
+          "difficulte": "easy",
+          "enonce": "Quelle structure de marché est caractérisée par quelques grands acteurs interdépendants (ex: avionneurs, télécoms) ?",
+          "choix": [
+            "Concurrence parfaite",
+            "Oligopole",
+            "Concurrence monopolistique"
+          ],
+          "reponse_index": 1,
+          "explication": "L'oligopole regroupe un petit nombre d'entreprises avec de fortes barrières à l'entrée et une forte interdépendance stratégique."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi Warren Buffett adore les quasi-monopoles (et l'indice secret des régulateurs) 🏰",
+        "script_reel_30s": "0-4s (Hook) : Pourquoi certaines actions explosent pendant 20 ans tandis que d'autres stagnent ? Tout se joue sur le Pricing Power.\n4-14s (Explication) : En concurrence parfaite, tout le monde vend la même chose : zéro marge. Dans un oligopole ou quasi-monopole, l'entreprise peut monter ses prix sans perdre ses clients.\n14-24s (Outil CFA) : Les régulateurs mesurent ça avec l'indice HHI : la somme des parts de marché au carré. Plus il est haut, plus les géants dominent.\n24-30s (CTA) : Avant d'acheter une action, demande-toi toujours quelle est sa barrière à l'entrée. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Le secret des marges en bourse 🏰",
+            "texte": "Les 4 structures de marché expliquées simplement (CFA Level 1)."
+          },
+          {
+            "slide": 2,
+            "titre": "Concurrence parfaite = 0 marge",
+            "texte": "Produit identique → guerre des prix permanente."
+          },
+          {
+            "slide": 3,
+            "titre": "Oligopole & Monopole = Cash-flow",
+            "texte": "Fortes barrières à l'entrée → pouvoir de fixer les prix."
+          },
+          {
+            "slide": 4,
+            "titre": "L'indice HHI",
+            "texte": "Σ (part de marché)² : l'outil qui mesure qui domine vraiment un secteur."
+          }
+        ],
+        "caption_hashtags": "#economie #bourse #cfa #warrenbuffett #pricingpower"
+      }
+    },
+    {
+      "id": "s3-lm2-business-cycles",
+      "titre": "Cycles Économiques, PIB & Inflation",
+      "sous_titre": "LM 2 • Expansion, Récession & Indicateurs avancés",
+      "niveau": 2,
+      "xp_reward": 55,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S3/2.pptx",
+        "S3/Quiz Econ Medium Q and A 230406.pdf"
+      ],
+      "lexique": [
+        {
+          "terme": "PIB Réel",
+          "definition": "Production totale d'un pays ajustée de l'inflation (mesure la vraie croissance en volume)."
+        },
+        {
+          "terme": "Indicateur avancé (Leading)",
+          "definition": "Un signal qui tourne AVANT l'économie (ex: la bourse S&P 500, les permis de construire)."
+        },
+        {
+          "terme": "Stagflation",
+          "definition": "Le pire scénario macro : croissance en panne (chômage) + inflation élevée en même temps."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Les 4 saisons de l'économie",
+          "titre": "L'économie respire toujours en 4 phases",
+          "type": "intuition",
+          "explication": "L'économie ne monte jamais en ligne droite : elle suit des cycles (Expansion → Pic → Contraction/Récession → Creux/Reprise). Savoir où l'on est aide à choisir les bons actifs !",
+          "etapes": [
+            "Reprise (Recovery) : taux bas, bénéfices qui repartent → les actions cycliques et petites valeurs décollent.",
+            "Expansion : chômage bas, consommation forte, inflation qui commence à grimper.",
+            "Ralentissement / Pic : les banques centrales montent les taux pour freiner la surchauffe.",
+            "Contraction / Récession : baisse du PIB, chômage qui monte → les obligations d'État et secteurs défensifs (santé, alimentation) protègent le portefeuille."
+          ],
+          "a_retenir": "La bourse anticipe TOUJOURS l'économie avec 6 à 9 mois d'avance : c'est un indicateur avancé (Leading) !"
+        },
+        {
+          "badge": "Slide 2 • Les 3 types d'indicateurs",
+          "titre": "Avancé, Coïncident ou Retardé ?",
+          "type": "exemple",
+          "explication": "L'examen CFA adore te demander de classer un indicateur économique. Voici le mémo ultra simple :",
+          "etapes": [
+            "Avancés (Leading — tournent AVANT) : S&P 500, permis de construire, nouvelles commandes industrielles, courbe des taux.",
+            "Coïncidents (tournent EN MÊME TEMPS) : PIB, production industrielle, revenus des ménages.",
+            "Retardés (Lagging — tournent APRÈS) : taux de chômage (les entreprises licencient en dernier et embauchent quand elles sont sûres !), inflation IPC."
+          ],
+          "mini_defi": {
+            "question": "Le taux de chômage est-il un indicateur avancé, coïncident ou retardé ?",
+            "options": [
+              "Retardé (Lagging) : il continue souvent de monter même au début de la reprise.",
+              "Avancé (Leading)."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Les patrons attendent d'être certains que la reprise est solide avant de réembaucher."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Le cycle économique alterne expansion, pic, contraction et reprise. Les indicateurs avancés (comme la bourse) anticipent les retournements, tandis que le chômage est un indicateur retardé.",
+        "points_cles": [
+          "Indicateurs avancés (Leading) : actions (S&P 500), permis de construire, spread de taux.",
+          "Indicateurs retardés (Lagging) : taux de chômage, durée moyenne du chômage, CPI.",
+          "Inflation par la demande (Demand-pull) vs par les coûts (Cost-push, ex: choc pétrolier → stagflation).",
+          "Déflation (baisse générale des prix) ≠ Désinflation (inflation qui ralentit mais reste positive)."
+        ],
+        "formules_latex": [
+          {
+            "label": "Équation du PIB (dépenses)",
+            "latex": "\\text{PIB} = C + I + G + (X - M)"
+          }
+        ],
+        "piege_cfa": "Ne confonds jamais « Désinflation » (l'inflation passe de 6 % à 3 %, les prix montent encore mais moins vite) et « Déflation » (inflation négative, les prix baissent)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s3-lm2-q1",
+          "difficulte": "easy",
+          "enonce": "Lequel de ces éléments est un indicateur économique AVANCÉ (Leading indicator) ?",
+          "choix": [
+            "Le taux de chômage",
+            "L'indice boursier S&P 500",
+            "L'inflation des prix à la consommation (CPI)"
+          ],
+          "reponse_index": 1,
+          "explication": "Les marchés actions intègrent les anticipations futures de profits : ils se retournent généralement plusieurs mois avant l'économie réelle."
+        },
+        {
+          "id": "s3-lm2-q2",
+          "difficulte": "medium",
+          "enonce": "Lorsque l'inflation passe de 7 % à 2,5 %, on parle de :",
+          "choix": [
+            "Déflation",
+            "Désinflation",
+            "Stagflation"
+          ],
+          "reponse_index": 1,
+          "explication": "Les prix continuent d'augmenter (+2,5 %), mais à un rythme plus lent : c'est la désinflation."
+        },
+        {
+          "id": "s3-lm2-q3",
+          "difficulte": "medium",
+          "enonce": "Un choc pétrolier brutal fait bondir les coûts de production tout en ralentissant la croissance. Quel phénomène apparaît ?",
+          "choix": [
+            "Une inflation par les coûts pouvant mener à la stagflation",
+            "Une déflation par la demande",
+            "Un plein emploi immédiat"
+          ],
+          "reponse_index": 0,
+          "explication": "La baisse de l'offre agrégée (coûts en hausse) provoque simultanément hausse des prix et baisse du PIB : la stagflation."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi la bourse remonte TOUJOURS alors que les nouvelles économiques sont encore mauvaises 📈",
+        "script_reel_30s": "0-4s (Hook) : Le chômage monte, les journaux paniquent… et pourtant la bourse rebondit. Bug ? Non, c'est normal !\n4-14s (Explication) : En économie CFA, la bourse est un indicateur AVANCÉ : elle regarde 6 à 9 mois dans le futur.\n14-24s (Comparaison) : Le chômage, lui, est un indicateur RETARDÉ : il reflète ce qui s'est déjà passé hier.\n24-30s (CTA) : Si tu attends que tout aille bien aux infos pour investir, tu arrives souvent après la hausse. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Bourse vs Économie réelle ⏳",
+            "texte": "Pourquoi le marché rebondit toujours avant la fin de la crise."
+          },
+          {
+            "slide": 2,
+            "titre": "Indicateurs Avancés",
+            "texte": "Bourse, permis de construire : ils anticipent demain."
+          },
+          {
+            "slide": 3,
+            "titre": "Indicateurs Retardés",
+            "texte": "Chômage, inflation : ils confirment hier."
+          },
+          {
+            "slide": 4,
+            "titre": "Leçon d'investisseur",
+            "texte": "N'investis pas dans le rétroviseur : regarde le cycle long terme."
+          }
+        ],
+        "caption_hashtags": "#macroeconomie #bourse #recession #cfa #investissement"
+      }
+    },
+    {
+      "id": "s3-lm3-fiscal-monetary",
+      "titre": "Politique Budgétaire vs Politique Monétaire",
+      "sous_titre": "LM 3 & 4 • Gouvernement vs Banques Centrales (Fed / BoC / BCE)",
+      "niveau": 3,
+      "xp_reward": 60,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S3/3.pptx",
+        "S3/4.pptx",
+        "S3/Q_A Economie 220417.pdf"
+      ],
+      "lexique": [
+        {
+          "terme": "Politique budgétaire (Fiscal)",
+          "definition": "Décidée par le GOUVERNEMENT : impôts et dépenses publiques (routes, santé, aides)."
+        },
+        {
+          "terme": "Politique monétaire (Monetary)",
+          "definition": "Décidée par la BANQUE CENTRALE (Fed, Banque du Canada, BCE) : taux directeurs et masse monétaire."
+        },
+        {
+          "terme": "Multiplicateur budgétaire",
+          "definition": "1 $ dépensé par l'État circule de main en main et génère plus de 1 $ de PIB au total."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Les 2 volants de l'économie",
+          "titre": "Gouvernement vs Banque Centrale : qui fait quoi ?",
+          "type": "analogie",
+          "explication": "Imagine l'économie comme une voiture avec deux conducteurs qui ont chacun leurs propres pédales :",
+          "etapes": [
+            "Le Gouvernement (Politique Budgétaire / Fiscal) : joue sur les IMPÔTS (T) et les DÉPENSES PUBLIQUES (G). Baisser les impôts ou construire des ponts = relance (expansionniste).",
+            "La Banque Centrale (Politique Monétaire) : joue sur les TAUX D'INTÉRÊT directeurs et les rachats d'obligations (QE). Baisser les taux = crédit moins cher = relance !"
+          ],
+          "a_retenir": "Taux directeurs = Banque Centrale (Monétaire). Impôts & Budget = Gouvernement (Budgétaire)."
+        },
+        {
+          "badge": "Slide 2 • La formule du multiplicateur",
+          "titre": "Pourquoi 1 $ dépensé par l'État en crée plusieurs",
+          "type": "formule",
+          "explication": "Si l'État verse 100 $ à un ouvrier et que chacun dépense 80 % de ce qu'il reçoit (propension marginale à consommer MPC = 0,80), ces 100 $ deviennent 80 $ chez le boulanger, puis 64 $ chez le meunier…",
+          "formule": {
+            "label": "Multiplicateur budgétaire (avec taux d'imposition t)",
+            "latex": "k = \\frac{1}{1 - \\text{MPC}(1 - t)}",
+            "legende": [
+              {
+                "symbole": "MPC",
+                "sens": "Part de chaque nouveau dollar que les ménages dépensent (ex: 0,80)"
+              },
+              {
+                "symbole": "t",
+                "sens": "Taux d'imposition (ex: 0,25 pour 25 %)"
+              },
+              {
+                "symbole": "k",
+                "sens": "Impact total sur le PIB pour 1 $ de dépense publique"
+              }
+            ]
+          },
+          "a_retenir": "Plus la MPC est élevée (les gens dépensent vite), plus le multiplicateur budgétaire est fort !"
+        },
+        {
+          "badge": "Slide 3 • Taux neutre & Réaction de la Fed",
+          "titre": "Comment savoir si la Banque Centrale freine ou accélère ?",
+          "type": "exemple",
+          "explication": "On compare toujours le taux directeur actuel au « taux neutre » (= croissance réelle tendancielle + inflation cible) :",
+          "etapes": [
+            "Si Taux directeur < Taux neutre → Politique EXPANSIONNISTE (elle appuie sur l'accélérateur).",
+            "Si Taux directeur > Taux neutre → Politique RESTRICTIVE (elle freine pour tuer l'inflation).",
+            "Exemple : croissance tendancielle 2 % + inflation cible 2 % = taux neutre de 4 %. Un taux directeur à 5,25 % est donc restrictif !"
+          ],
+          "mini_defi": {
+            "question": "Si la croissance tendancielle est 2 % et l'inflation cible est 2 %, un taux directeur fixé à 2,5 % est-il expansionniste ou restrictif ?",
+            "options": [
+              "Expansionniste (2,5 % < taux neutre de 4 %)",
+              "Restrictif"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Bien joué ! Taux neutre = 2 % + 2 % = 4 %. À 2,5 %, la banque centrale stimule l'économie."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "La politique budgétaire (impôts/dépenses de l'État) et la politique monétaire (taux directeurs de la banque centrale) pilotent la croissance et l'inflation.",
+        "points_cles": [
+          "3 outils monétaires : opérations d'open market (achat/vente d'obligations), taux directeur, réserves obligatoires.",
+          "Taux neutre = taux de croissance tendanciel + inflation cible.",
+          "Effet d'éviction (Crowding out) : trop d'emprunts publics font monter les taux et freinent l'investissement privé.",
+          "Action lag (lent pour le budget voté au Parlement) vs Impact lag (lent pour les taux)."
+        ],
+        "formules_latex": [
+          {
+            "label": "Multiplicateur budgétaire",
+            "latex": "k = \\frac{1}{1 - \\text{MPC}(1 - t)}"
+          },
+          {
+            "label": "Taux d'intérêt neutre",
+            "latex": "r_{\\text{neutre}} = g_{\\text{tendance}} + \\pi_{\\text{cible}}"
+          }
+        ],
+        "piege_cfa": "Une baisse d'impôts de 100 $ stimule MOINS le PIB qu'une hausse de dépenses publiques de 100 $, car les ménages épargnent une partie de leur baisse d'impôts !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s3-lm3-q1",
+          "difficulte": "medium",
+          "enonce": "Si la croissance réelle tendancielle d'un pays est de 2 % et l'inflation cible de 2 %, un taux directeur à 5 % correspond à une politique monétaire :",
+          "choix": [
+            "Expansionniste",
+            "Neutre",
+            "Restrictive"
+          ],
+          "reponse_index": 2,
+          "explication": "Taux neutre = 2 % + 2 % = 4 %. Comme 5 % > 4 %, la politique monétaire est restrictive."
+        },
+        {
+          "id": "s3-lm3-q2",
+          "difficulte": "medium",
+          "enonce": "Si MPC = 0,80 et le taux d'imposition t = 25 %, quel est le multiplicateur budgétaire ?",
+          "choix": [
+            "2,5",
+            "5,0",
+            "1,67"
+          ],
+          "reponse_index": 0,
+          "explication": "k = 1 / [1 - 0,80 × (1 - 0,25)] = 1 / (1 - 0,60) = 1 / 0,40 = 2,5."
+        },
+        {
+          "id": "s3-lm3-q3",
+          "difficulte": "easy",
+          "enonce": "Pour stimuler l'économie via une opération d'open market, que fait la Banque Centrale ?",
+          "choix": [
+            "Elle achète des obligations d'État (injecte du cash)",
+            "Elle vend des obligations d'État (retire du cash)",
+            "Elle augmente la TVA"
+          ],
+          "reponse_index": 0,
+          "explication": "Acheter des obligations injecte des liquidités dans le système bancaire et fait baisser les taux d'intérêt."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi 1 seul chiffre annoncé par la Fed fait bouger toute la bourse en 10 secondes ⚡",
+        "script_reel_30s": "0-4s (Hook) : À chaque annonce de la Fed ou de la Banque du Canada, la bourse explose ou chute. Voici comment décoder ça en 20 secondes.\n4-14s (Calcul) : Ajoute la croissance normale (2 %) + l'inflation cible (2 %) = 4 %. C'est le « taux neutre ».\n14-24s (Lecture) : Taux au-dessus de 4 % = la banque centrale freine l'économie. En dessous = elle appuie sur l'accélérateur et soutient les marchés !\n24-30s (CTA) : Maintenant tu lis les décisions de taux comme un économiste CFA. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Décoder la Fed en 30 sec ⚡",
+            "texte": "Le secret du « taux neutre » utilisé par les gérants."
+          },
+          {
+            "slide": 2,
+            "titre": "La formule simple",
+            "texte": "Taux neutre = Croissance tendancielle (≈2 %) + Inflation cible (2 %) = 4 %."
+          },
+          {
+            "slide": 3,
+            "titre": "Au-dessus vs En dessous",
+            "texte": "> 4 % : frein sur l'économie. < 4 % : carburant pour la croissance et les actions."
+          },
+          {
+            "slide": 4,
+            "titre": "Ne confonds pas",
+            "texte": "Taux = Banque Centrale (Monétaire). Impôts = Gouvernement (Budgétaire)."
+          }
+        ],
+        "caption_hashtags": "#fed #banqueducanada #taux #macro #bourse #cfa"
+      }
+    },
+    {
+      "id": "s3-lm4-fx-trade",
+      "titre": "Commerce International & Taux de Change (FX)",
+      "sous_titre": "LM 6, 7 & 8 • Cotations devises, Taux Forward & Arbitrage",
+      "niveau": 4,
+      "xp_reward": 65,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S3/6.pptx",
+        "S3/7.pptx",
+        "S3/8.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Devise de base (Base currency)",
+          "definition": "Dans une cotation USD/CAD = 1,38, le CAD est au numérateur (Price) et le USD est au dénominateur (Base) en convention CFA ! Attention : toujours lire « Price / Base »."
+        },
+        {
+          "terme": "Taux Spot vs Forward",
+          "definition": "Spot = taux de change immédiat aujourd'hui. Forward = taux garanti aujourd'hui pour un échange dans 6 mois ou 1 an."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • La convention CFA",
+          "titre": "Lire un taux de change sans se tromper de sens !",
+          "type": "piege",
+          "explication": "Dans la convention CFA, une cotation s'écrit toujours « Price / Base » (ex: CAD/USD = 1,38 signifie 1,38 dollar canadien pour 1 dollar américain).",
+          "etapes": [
+            "Si CAD/USD passe de 1,35 à 1,40 : il faut PLUS de CAD pour acheter 1 USD.",
+            "Donc le USD (devise de base en bas) s'est APPRÉCIÉ (+3,7 %), et le CAD s'est DÉPRÉCIÉ !"
+          ],
+          "a_retenir": "Règle réflexe : quand le chiffre P/B MONTE, c'est toujours la devise de BASE (celle de droite/en bas) qui prend de la valeur !"
+        },
+        {
+          "badge": "Slide 2 • Taux Forward & Intérêts",
+          "titre": "Comment les banques calculent le taux de change futur ?",
+          "type": "formule",
+          "explication": "Pour éviter l'argent gratuit (arbitrage), la devise qui paie un taux d'intérêt PLUS ÉLEVÉ doit se négocier avec une décote à terme (Forward discount) :",
+          "formule": {
+            "label": "Parité couverte des taux d'intérêt",
+            "latex": "F_{P/B} = S_{P/B} \\cdot \\frac{1 + r_P}{1 + r_B}",
+            "legende": [
+              {
+                "symbole": "S_{P/B}",
+                "sens": "Taux de change Spot (aujourd'hui)"
+              },
+              {
+                "symbole": "r_P",
+                "sens": "Taux d'intérêt de la devise Price (au numérateur)"
+              },
+              {
+                "symbole": "r_B",
+                "sens": "Taux d'intérêt de la devise Base (au dénominateur)"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Si les taux d'intérêt sont plus élevés au Canada (r_P = 5 %) qu'aux États-Unis (r_B = 3 %), le taux Forward CAD/USD sera-t-il supérieur ou inférieur au taux Spot ?",
+            "options": [
+              "Supérieur au Spot (le USD est en prime à terme, le CAD en décote à terme)",
+              "Inférieur au Spot"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! (1 + 0,05) / (1 + 0,03) > 1, donc F > S : le CAD (taux plus élevé) décote à terme pour empêcher l'arbitrage sans risque."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "En convention CFA (Price/Base), si le ratio monte, la devise de base s'apprécie. Le taux forward est fixé par la parité des taux d'intérêt pour empêcher tout arbitrage sans risque.",
+        "points_cles": [
+          "Cotation CFA = Price / Base (nombre d'unités de Price pour 1 unité de Base).",
+          "Variation de la devise de base = (S1 - S0) / S0.",
+          "La devise avec le taux d'intérêt le plus élevé se traite en décote à terme (Forward discount).",
+          "Avantage comparatif (Ricardo) : chaque pays gagne à se spécialiser là où son coût d'opportunité est le plus faible."
+        ],
+        "formules_latex": [
+          {
+            "label": "Taux Forward (sans arbitrage)",
+            "latex": "F_{P/B} = S_{P/B} \\cdot \\frac{1 + r_P}{1 + r_B}"
+          }
+        ],
+        "piege_cfa": "Ne confonds jamais avantage ABSOLU (produire le plus) et avantage COMPARATIF (produire au plus faible coût d'opportunité — c'est lui qui justifie le commerce international)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s3-lm4-q1",
+          "difficulte": "medium",
+          "enonce": "En convention CFA, le taux CAD/USD passe de 1,30 à 1,43. Quelle affirmation est correcte ?",
+          "choix": [
+            "Le USD s'est apprécié de 10 % face au CAD",
+            "Le CAD s'est apprécié de 10 % face au USD",
+            "Le USD s'est déprécié de 10 %"
+          ],
+          "reponse_index": 0,
+          "explication": "(1,43 - 1,30) / 1,30 = +10 %. C'est la devise de base (USD) qui s'est appréciée de 10 %."
+        },
+        {
+          "id": "s3-lm4-q2",
+          "difficulte": "medium",
+          "enonce": "Spot EUR/USD = 0,90. Taux 1 an EUR = 2 %, taux 1 an USD = 5 %. Quel est le taux Forward 1 an EUR/USD ?",
+          "choix": [
+            "0,8743",
+            "0,9265",
+            "0,9000"
+          ],
+          "reponse_index": 0,
+          "explication": "F = 0,90 × (1,02 / 1,05) = 0,8743. Le USD ayant le taux le plus élevé, il décote à terme face à l'EUR."
+        },
+        {
+          "id": "s3-lm4-q3",
+          "difficulte": "easy",
+          "enonce": "Selon David Ricardo, sur quel principe repose le gain mutuel du commerce international ?",
+          "choix": [
+            "L'avantage absolu",
+            "L'avantage comparatif (coût d'opportunité le plus bas)",
+            "Les droits de douane élevés"
+          ],
+          "reponse_index": 1,
+          "explication": "Même si un pays est meilleur en tout (avantage absolu), les deux pays gagnent à se spécialiser selon leur avantage comparatif."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi le dollar US bouge quand la Fed change ses taux (et l'impact sur tes ETF) 💵",
+        "script_reel_30s": "0-4s (Hook) : Tu achètes un ETF S&P 500 depuis le Canada ou l'Europe ? Le taux de change peut booster ou grignoter tes gains.\n4-14s (Mécanisme) : Quand les taux US montent plus vite qu'ailleurs, les capitaux mondiaux affluent vers le dollar : il s'apprécie au comptant.\n14-24s (Nuance CFA) : Mais à terme (Forward), les banques appliquent la parité des taux pour empêcher tout profit gratuit.\n24-30s (CTA) : Pense toujours au risque de change (hedgé vs non hedgé) dans ton portefeuille. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Taux de change & tes ETF 💵",
+            "texte": "Pourquoi le USD/CAD ou EUR/USD change tes rendements en bourse."
+          },
+          {
+            "slide": 2,
+            "titre": "Spot vs Forward",
+            "texte": "Spot = prix aujourd'hui. Forward = prix fixé pour demain."
+          },
+          {
+            "slide": 3,
+            "titre": "La loi anti-arbitrage",
+            "texte": "La devise aux taux plus élevés décote à terme pour éviter l'argent gratuit."
+          },
+          {
+            "slide": 4,
+            "titre": "Application pratique",
+            "texte": "Vérifie toujours si ton ETF US est couvert (Hedged) ou exposé au dollar."
+          }
+        ],
+        "caption_hashtags": "#forex #devises #etf #cfa #finance #dollar"
+      }
+    }
+  ],
+  "stats_extraction": {
+    "pptx": 8,
+    "docx": 1,
+    "pdf": 2,
+    "doublons_ignores": 3
+  }
+}

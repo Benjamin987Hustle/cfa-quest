@@ -1,0 +1,485 @@
+{
+  "module_id": "s5-equity-investments",
+  "module": "Equity Investments",
+  "module_fr": "Actions (Equity)",
+  "ordre": 5,
+  "icone": "trending-up",
+  "couleur": "#EC4899",
+  "poids_cfa": "11–14 %",
+  "dossier_source": "S5",
+  "concepts": [
+    {
+      "id": "s5-lm1-market-org",
+      "titre": "Organisation des Marchés, Ordres & Short Selling",
+      "sous_titre": "LM 1 • Ordre au marché vs limite, Marge & Appel de marge",
+      "niveau": 1,
+      "xp_reward": 55,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S5/1.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Bid / Ask (Spread)",
+          "definition": "Bid = prix max qu'un acheteur offre. Ask = prix min qu'un vendeur demande. L'écart entre les deux est le Spread."
+        },
+        {
+          "terme": "Achat sur marge (Margin)",
+          "definition": "Emprunter une partie de l'argent au courtier pour acheter plus d'actions (amplifie gains ET pertes)."
+        },
+        {
+          "terme": "Short Selling (Vente à découvert)",
+          "definition": "Emprunter une action pour la vendre cher aujourd'hui et espérer la racheter moins cher plus tard."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Passer un ordre en bourse",
+          "titre": "Ordre au Marché vs Ordre Limite vs Stop-Loss",
+          "type": "intuition",
+          "explication": "Quand tu cliques « Acheter » sur ton courtier, tu choisis une instruction précise :",
+          "etapes": [
+            "Ordre au marché (Market Order) : exécution IMMÉDIATE au meilleur prix disponible, mais prix incertain si le marché bouge vite.",
+            "Ordre à cours limité (Limit Order) : tu fixes ton prix MAX d'achat (ou MIN de vente) — prix garanti, mais l'ordre peut ne jamais passer !",
+            "Ordre Stop (Stop-Loss) : dort tranquillement et ne se déclenche QUE si l'action casse un certain seuil de prix."
+          ],
+          "a_retenir": "Market = vitesse garantie. Limit = prix garanti."
+        },
+        {
+          "badge": "Slide 2 • Le calcul d'examen culte",
+          "titre": "À quel prix déclenches-tu un Appel de Marge (Margin Call) ?",
+          "type": "formule",
+          "explication": "Si tu achètes une action à 100 $ en mettant 50 % de ton argent (marge initiale) et 50 % empruntés, le courtier t'impose un coussin minimum (marge de maintien, ex: 25 %). Si l'action chute trop, c'est l'appel de marge !",
+          "formule": {
+            "label": "Prix d'appel de marge (position longue)",
+            "latex": "P_{\\text{margin call}} = P_0 \\cdot \\frac{1 - \\text{Marge Initiale}}{1 - \\text{Marge de Maintien}}",
+            "legende": [
+              {
+                "symbole": "P_0",
+                "sens": "Prix d'achat initial de l'action"
+              },
+              {
+                "symbole": "Marge Initiale",
+                "sens": "% payé de ta poche au départ (ex: 0,50)"
+              },
+              {
+                "symbole": "Marge Maintien",
+                "sens": "% minimum exigé par le courtier (ex: 0,25)"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Tu achètes une action à 100 $ avec 50 % de marge initiale et 25 % de marge de maintien. À quel prix reçois-tu un appel de marge ?",
+            "options": [
+              "66,67 $ (100 × 0,50 / 0,75)",
+              "75,00 $"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! 100 × (1 - 0,50) / (1 - 0,25) = 100 × 0,50 / 0,75 = 66,67 $. Formule à connaître par cœur au CFA L1 !"
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Comprendre le carnet d'ordres (Bid/Ask), les types d'ordres, l'effet de levier sur marge et la vente à découvert est essentiel pour opérer sur les marchés actions.",
+        "points_cles": [
+          "Effet de levier = 1 / Marge initiale (ex: 40 % de marge → levier 2,5×).",
+          "Vente à découvert (Short) : gain plafonné à 100 %, perte théorique ILLIMITÉE + tu dois payer les dividendes au prêteur !",
+          "Marché primaire (IPO, l'argent va à l'entreprise) vs marché secondaire (échanges entre investisseurs)."
+        ],
+        "formules_latex": [
+          {
+            "label": "Prix d'appel de marge",
+            "latex": "P_{\\text{call}} = P_0 \\cdot \\frac{1 - \\text{IM}}{1 - \\text{MM}}"
+          },
+          {
+            "label": "Ratio de levier",
+            "latex": "\\text{Levier} = \\frac{1}{\\text{Marge Initiale}}"
+          }
+        ],
+        "piege_cfa": "En vente à découvert (Short Selling), c'est le vendeur à découvert qui doit rembourser de sa poche les dividendes versés par l'action au propriétaire qui la lui a prêtée !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s5-lm1-q1",
+          "difficulte": "medium",
+          "enonce": "Tu achètes une action à 80 $ sur marge (marge initiale 50 %, marge de maintien 25 %). À quel prix subis-tu un appel de marge ?",
+          "choix": [
+            "53,33 $",
+            "60,00 $",
+            "40,00 $"
+          ],
+          "reponse_index": 0,
+          "explication": "P_call = 80 × (1 - 0,50) / (1 - 0,25) = 80 × 0,50 / 0,75 = 53,33 $."
+        },
+        {
+          "id": "s5-lm1-q2",
+          "difficulte": "easy",
+          "enonce": "Quelle est la perte maximale théorique d'un investisseur qui vend une action à découvert (Short Selling) ?",
+          "choix": [
+            "100 % de sa mise",
+            "Illimitée",
+            "50 % de sa mise"
+          ],
+          "reponse_index": 1,
+          "explication": "Comme le cours d'une action n'a pas de plafond théorique à la hausse, la perte d'une position short est potentiellement illimitée."
+        },
+        {
+          "id": "s5-lm1-q3",
+          "difficulte": "easy",
+          "enonce": "Quel ordre garantit le prix maximum que tu paieras à l'achat, mais pas forcément l'exécution immédiate ?",
+          "choix": [
+            "Ordre au marché",
+            "Ordre à cours limité (Limit order)",
+            "Ordre tout ou rien au marché"
+          ],
+          "reponse_index": 1,
+          "explication": "L'ordre limite fixe une borne de prix stricte : tu ne paieras jamais plus cher, au risque de ne pas être exécuté."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi parier à la baisse (Short Selling) est 10× plus risqué qu'acheter une action ⚠️",
+        "script_reel_30s": "0-4s (Hook) : Quand tu achètes une action, tu peux perdre au pire 100 % et gagner à l'infini. En Short Selling, c'est exactement l'inverse !\n4-14s (Mécanisme) : Tu empruntes l'action pour la vendre aujourd'hui en espérant la racheter moins cher. Si elle tombe à 0 $, tu gagnes au max 100 %.\n14-24s (Danger) : Mais si elle fait ×5 comme GameStop, tes pertes sont théoriquement ILLIMITÉES — et le courtier te liquide via un Margin Call.\n24-30s (CTA) : L'asymétrie joue contre toi quand tu shortes. Enregistre ce post !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Le danger du Short Selling ⚠️",
+            "texte": "Pourquoi même des hedge funds y ont fait faillite."
+          },
+          {
+            "slide": 2,
+            "titre": "Acheter (Long)",
+            "texte": "Perte max : -100 %. Gain max : illimité."
+          },
+          {
+            "slide": 3,
+            "titre": "Vendre à découvert (Short)",
+            "texte": "Gain max : +100 %. Perte max : ILLIMITÉE + dividendes à payer !"
+          },
+          {
+            "slide": 4,
+            "titre": "Attention à la marge",
+            "texte": "L'appel de marge force la vente au pire moment."
+          }
+        ],
+        "caption_hashtags": "#shortselling #bourse #trading #cfa #gamestop #risque"
+      }
+    },
+    {
+      "id": "s5-lm2-indexes-efficiency",
+      "titre": "Indices Boursiers & Efficience des Marchés",
+      "sous_titre": "LM 2 & 3 • S&P 500 vs Dow Jones & Hypothèse d'Efficience (EMH)",
+      "niveau": 2,
+      "xp_reward": 55,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S5/2.pptx",
+        "S5/3.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Pondération par capitalisation",
+          "definition": "Les plus grosses entreprises pèsent le plus lourd dans l'indice (ex: S&P 500, NASDAQ)."
+        },
+        {
+          "terme": "Pondération par le prix",
+          "definition": "Seul le prix unitaire de l'action compte (ex: Dow Jones) — un simple stock split change le poids !"
+        },
+        {
+          "terme": "Marché efficient (EMH)",
+          "definition": "Un marché où les prix reflètent déjà instantanément l'information disponible."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Comment marchent les indices ?",
+          "titre": "S&P 500 vs Dow Jones : pas du tout le même calcul !",
+          "type": "intuition",
+          "explication": "On entend parler du Dow Jones et du S&P 500 tous les jours, mais ils ne pondèrent pas les entreprises de la même manière :",
+          "etapes": [
+            "Pondéré par le PRIX (Price-weighted : Dow Jones, Nikkei) : une action à 400 $ pèse 4× plus qu'une action à 100 $, même si l'entreprise est plus petite !",
+            "Pondéré par la CAPITALISATION (Market-cap weighted : S&P 500, MSCI World) : reflète la vraie taille économique de chaque entreprise (Apple, Microsoft, Nvidia en tête).",
+            "Équipondéré (Equal-weighted) : chaque entreprise a exactement le même poids (ex: 1/500 = 0,2 %), ce qui donne plus de poids aux petites valeurs mais exige un rééquilibrage fréquent."
+          ],
+          "a_retenir": "En pondération par capitalisation, l'indice s'ajuste tout seul sans besoin de rééquilibrage fréquent !"
+        },
+        {
+          "badge": "Slide 2 • Peut-on battre le marché ?",
+          "titre": "Les 3 niveaux d'efficience des marchés (EMH)",
+          "type": "exemple",
+          "explication": "Eugène Fama (prix Nobel) a défini 3 niveaux d'efficience — retiens quelle méthode d'analyse ne marche PLUS à chaque niveau :",
+          "etapes": [
+            "1. Forme FAIBLE (Weak-form) : le prix reflète déjà tout l'historique des cours/volumes → l'ANALYSE TECHNIQUE (graphiques) ne bat plus le marché.",
+            "2. Forme SEMI-FORTE (Semi-strong) : le prix reflète toute l'info PUBLIQUE (bilans, news) → ni l'analyse technique, ni l'ANALYSE FONDAMENTALE publique ne battent durablement le marché (d'où le succès des ETF !).",
+            "3. Forme FORTE (Strong) : même les infos PRIVÉES (initiés) sont déjà dans le prix → personne ne peut battre le marché (faux dans la vraie vie, car les délits d'initiés fonctionnent… mais sont illégaux !)."
+          ],
+          "mini_defi": {
+            "question": "Si un marché est efficient sous la forme SEMI-FORTE, quelle méthode ne permet PAS d'obtenir un rendement anormal régulier ?",
+            "options": [
+              "L'analyse technique ET l'analyse fondamentale basée sur les rapports publics.",
+              "Uniquement les délits d'initiés."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! La forme semi-forte englobe la forme faible : toute info publique est déjà digérée dans le prix."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les indices se distinguent par leur méthode de pondération (prix, capitalisation, équipondéré). L'efficience des marchés (EMH) indique quelles informations sont déjà intégrées dans les cours.",
+        "points_cles": [
+          "Price-weighted (Dow Jones) : biais arbitraire vers les actions au prix unitaire élevé.",
+          "Market-cap weighted (S&P 500) : tendance au momentum (les actions qui montent prennent plus de poids).",
+          "Forme faible → tue l'analyse technique ; Semi-forte → tue aussi l'analyse fondamentale publique ; Forte → tue même l'info privée.",
+          "Les marchés réels développés sont généralement proches de la forme semi-forte."
+        ],
+        "formules_latex": [
+          {
+            "label": "Poids en capitalisation flottante",
+            "latex": "w_i = \\frac{P_i \\cdot Q_{\\text{flottant}, i}}{\\sum_j P_j \\cdot Q_{\\text{flottant}, j}}"
+          }
+        ],
+        "piege_cfa": "Dans un indice équipondéré (Equal-weighted), il faut rééquilibrer régulièrement car les actions qui montent prennent plus de poids que les autres (coûts de transaction plus élevés)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s5-lm2-q1",
+          "difficulte": "easy",
+          "enonce": "Si le marché est efficient sous la forme FAIBLE, quelle approche ne permet plus de battre systématiquement le marché ?",
+          "choix": [
+            "L'analyse technique (étude des graphiques passés)",
+            "L'utilisation d'informations privilégiées",
+            "La diversification passive par ETF"
+          ],
+          "reponse_index": 0,
+          "explication": "Sous la forme faible, tous les prix et volumes passés sont déjà intégrés dans le cours actuel."
+        },
+        {
+          "id": "s5-lm2-q2",
+          "difficulte": "medium",
+          "enonce": "Quel type d'indice boursier subit un changement de pondération dès qu'une entreprise fait un simple division d'action (Stock Split) ?",
+          "choix": [
+            "Indice pondéré par la capitalisation (S&P 500)",
+            "Indice pondéré par le prix (Dow Jones)",
+            "Indice pondéré par les fondamentaux"
+          ],
+          "reponse_index": 1,
+          "explication": "Dans un indice Price-weighted, diviser le prix d'une action par 2 divise son poids dans l'indice par 2 !"
+        },
+        {
+          "id": "s5-lm2-q3",
+          "difficulte": "medium",
+          "enonce": "Pourquoi un indice équipondéré (Equal-weighted) demande-t-il le plus de rééquilibrage ?",
+          "choix": [
+            "Parce que les variations quotidiennes de prix cassent immédiatement l'égalité des poids",
+            "Parce qu'il ne contient que des obligations",
+            "Parce qu'il ignore les dividendes"
+          ],
+          "reponse_index": 0,
+          "explication": "Dès qu'une action monte plus que les autres, son poids dépasse 1/N : il faut vendre les gagnants et racheter les perdants pour revenir à l'égalité."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi 85 % des fonds actifs n'arrivent PAS à battre un simple ETF S&P 500 📊",
+        "script_reel_30s": "0-4s (Hook) : Pourquoi un étudiant qui achète un ETF S&P 500 bat-il 85 % des gérants de Wall Street ? La réponse tient en 3 lettres : EMH.\n4-14s (Explication) : L'Hypothèse d'Efficience Semi-Forte dit que dès qu'une news ou un bilan sort, des milliers d'algorithmes l'intègrent dans le prix en millisecondes.\n14-24s (Conséquence) : Battre le marché après les frais de gestion devient ultra difficile sur 15 ans.\n24-30s (CTA) : C'est pour ça que les ETF indiciels sont la base de la plupart des portefeuilles. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Pourquoi les ETF gagnent souvent 📊",
+            "texte": "L'Hypothèse d'Efficience des Marchés (CFA Level 1)."
+          },
+          {
+            "slide": 2,
+            "titre": "Forme Faible",
+            "texte": "Les graphiques passés sont déjà dans le prix."
+          },
+          {
+            "slide": 3,
+            "titre": "Forme Semi-Forte",
+            "texte": "Toutes les infos publiques sont digérées en quelques secondes."
+          },
+          {
+            "slide": 4,
+            "titre": "Conclusion pratique",
+            "texte": "Plus un marché est efficient, plus la gestion passive (ETF à faibles frais) domine."
+          }
+        ],
+        "caption_hashtags": "#etf #sp500 #emh #bourse #cfa #investissementpassif"
+      }
+    },
+    {
+      "id": "s5-lm3-equity-valuation",
+      "titre": "Valoriser une Action : Modèle de Gordon & Multiples",
+      "sous_titre": "LM 4, 5, 6 & 7 • Valeur intrinsèque, DDM, P/E & EV/EBITDA",
+      "niveau": 3,
+      "xp_reward": 65,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S5/4.pptx",
+        "S5/5.pptx",
+        "S5/6.pptx",
+        "S5/7.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Valeur intrinsèque",
+          "definition": "Ce que VAUT réellement une action selon ses cash-flows futurs (par opposition à son prix de marché aujourd'hui)."
+        },
+        {
+          "terme": "Modèle de Gordon (DDM)",
+          "definition": "Formule qui valorise une action en actualisant tous ses dividendes futurs supposés croître au rythme constant g."
+        },
+        {
+          "terme": "P/E Ratio (PER)",
+          "definition": "Prix de l'action / Bénéfice par action : combien d'années de bénéfices tu paies pour acheter l'action."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Prix ≠ Valeur : le cœur de l'analyse d'actions",
+          "type": "intuition",
+          "explication": "Le prix est ce que tu PAIE aujourd'hui en bourse. La valeur intrinsèque est ce que l'entreprise te RAPPORTERA vraiment dans le futur.",
+          "etapes": [
+            "Si Valeur intrinsèque > Prix de marché → Action SOUS-ÉVALUÉE (opportunité d'achat !).",
+            "Si Valeur intrinsèque < Prix de marché → Action SURÉVALUÉE (trop chère)."
+          ],
+          "a_retenir": "Toute valorisation repose sur une idée : un actif vaut la somme actualisée de tout le cash qu'il va générer."
+        },
+        {
+          "badge": "Slide 2 • La formule culte de valorisation",
+          "titre": "Le Modèle de Gordon (Gordon Growth Model)",
+          "type": "formule",
+          "explication": "Si une entreprise mature verse un dividende qui grandit régulièrement de g % par an à l'infini, sa juste valeur se calcule en une seule fraction :",
+          "formule": {
+            "label": "Gordon Growth Model (DDM)",
+            "latex": "V_0 = \\frac{D_1}{r - g} = \\frac{D_0 (1 + g)}{r - g}",
+            "legende": [
+              {
+                "symbole": "D_1",
+                "sens": "Dividende de l'ANNÉE PROCHAINE (= D0 × (1 + g) — piège ultra fréquent !)"
+              },
+              {
+                "symbole": "r",
+                "sens": "Rendement exigé par les actionnaires (coût des fonds propres)"
+              },
+              {
+                "symbole": "g",
+                "sens": "Taux de croissance perpétuelle du dividende (doit toujours être < r !)"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Une action vient de verser D0 = 2,00 $. Le dividende croît de g = 5 %/an et tu exiges r = 10 %. Quelle est sa juste valeur V0 ?",
+            "options": [
+              "42,00 $ (on utilise D1 = 2 × 1,05 = 2,10 $, divisé par 0,05 !)",
+              "40,00 $ (2 / 0,05)"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Superbe ! 90 % des erreurs viennent de l'oubli de multiplier D0 par (1 + g) pour obtenir D1 !"
+          }
+        },
+        {
+          "badge": "Slide 3 • Valorisation par multiples",
+          "titre": "P/E vs EV/EBITDA : lequel utiliser ?",
+          "type": "exemple",
+          "explication": "Pour comparer rapidement deux concurrents (ex: Coca-Cola vs Pepsi), les analystes utilisent des ratios de prix :",
+          "etapes": [
+            "P/E = Prix / Bénéfice par action (EPS) : simple et populaire, mais inutilisable si l'entreprise fait des pertes (EPS < 0) et faussé par la dette.",
+            "EV/EBITDA = Valeur d'Entreprise (Capitalisation + Dette - Cash) / EBITDA : idéal pour comparer deux sociétés ayant des niveaux d'endettement différents !"
+          ],
+          "a_retenir": "Entreprises avec dettes différentes → EV/EBITDA. Entreprises en perte → Price-to-Sales (P/S)."
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Valoriser une action consiste à comparer son prix de marché à sa valeur intrinsèque via les dividendes actualisés (Gordon Growth Model) ou les multiples comparables (P/E, EV/EBITDA).",
+        "points_cles": [
+          "Gordon Growth : V0 = D1 / (r - g), valide uniquement si r > g et croissance stable.",
+          "Attention : toujours utiliser D1 = D0(1 + g) au numérateur !",
+          "Taux de croissance soutenable : g = ROE × (1 - taux de distribution des dividendes).",
+          "EV/EBITDA est supérieur au P/E pour comparer des entreprises aux structures de dette différentes."
+        ],
+        "formules_latex": [
+          {
+            "label": "Gordon Growth Model",
+            "latex": "V_0 = \\frac{D_0 (1 + g)}{r - g}"
+          },
+          {
+            "label": "Enterprise Value (EV)",
+            "latex": "\\text{EV} = \\text{Cap. Boursière} + \\text{Dette} - \\text{Cash}"
+          }
+        ],
+        "piege_cfa": "Ne jamais confondre D0 (« vient de verser un dividende de… ») et D1 (« devrait verser l'an prochain… ») dans la formule de Gordon !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s5-lm3-q1",
+          "difficulte": "medium",
+          "enonce": "Une entreprise vient de verser un dividende D0 de 3,00 $. Croissance attendue g = 4 %/an, rendement exigé r = 10 %. Quelle est la valeur intrinsèque selon Gordon ?",
+          "choix": [
+            "50,00 $",
+            "52,00 $",
+            "75,00 $"
+          ],
+          "reponse_index": 1,
+          "explication": "D1 = 3,00 × 1,04 = 3,12 $. V0 = 3,12 / (0,10 - 0,04) = 3,12 / 0,06 = 52,00 $."
+        },
+        {
+          "id": "s5-lm3-q2",
+          "difficulte": "medium",
+          "enonce": "Quel multiple est le plus pertinent pour comparer deux entreprises du même secteur ayant des niveaux de dette très différents ?",
+          "choix": [
+            "P/E ratio",
+            "EV/EBITDA",
+            "Rendement du dividende"
+          ],
+          "reponse_index": 1,
+          "explication": "L'Enterprise Value (EV) inclut la dette et l'EBITDA est avant intérêts : EV/EBITDA est donc neutre face à l'endettement."
+        },
+        {
+          "id": "s5-lm3-q3",
+          "difficulte": "easy",
+          "enonce": "Une entreprise a un ROE de 15 % et distribue 40 % de ses bénéfices en dividendes. Quel est son taux de croissance soutenable g ?",
+          "choix": [
+            "6 %",
+            "9 %",
+            "15 %"
+          ],
+          "reponse_index": 1,
+          "explication": "Taux de rétention b = 1 - 0,40 = 0,60. g = ROE × b = 15 % × 0,60 = 9 %."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Comment savoir en 30 secondes si une action est « chère » ou « pas chère » 🏷️",
+        "script_reel_30s": "0-4s (Hook) : Une action à 500 $ peut être BON MARCHÉ et une action à 5 $ peut être hors de prix. Ne regarde jamais le prix brut !\n4-14s (Outil 1) : Regarde le P/E Ratio : combien d'années de bénéfices tu paies. P/E de 15 = tu paies 15 ans de profits.\n14-24s (Outil 2) : Et si deux entreprises ont des dettes différentes, les pros du CFA utilisent EV/EBITDA pour comparer sur un pied d'égalité.\n24-30s (CTA) : Le prix ne dit rien sans les bénéfices en face. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Action chère ou pas chère ? 🏷️",
+            "texte": "Pourquoi le prix d'une action seul ne veut RIEN dire."
+          },
+          {
+            "slide": 2,
+            "titre": "Le P/E Ratio (PER)",
+            "texte": "Prix / Bénéfice par action : le repère rapide de base."
+          },
+          {
+            "slide": 3,
+            "titre": "Le vrai ratio des pros : EV/EBITDA",
+            "texte": "Prend en compte la dette et le cash pour comparer deux concurrents."
+          },
+          {
+            "slide": 4,
+            "titre": "La formule de Gordon",
+            "texte": "V0 = D1 / (r - g) pour estimer la valeur intrinsèque d'une action à dividendes."
+          }
+        ],
+        "caption_hashtags": "#valorisation #actions #per #bourse #cfa #investissement"
+      }
+    }
+  ],
+  "stats_extraction": {
+    "pptx": 8,
+    "docx": 0,
+    "pdf": 0,
+    "doublons_ignores": 0
+  }
+}

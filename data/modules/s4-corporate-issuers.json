@@ -1,0 +1,609 @@
+{
+  "module_id": "s4-corporate-issuers",
+  "module": "Corporate Issuers",
+  "module_fr": "Émetteurs Corporatifs",
+  "ordre": 4,
+  "icone": "building",
+  "couleur": "#F59E0B",
+  "poids_cfa": "6–9 %",
+  "dossier_source": "S4",
+  "concepts": [
+    {
+      "id": "s4-lm1-governance",
+      "titre": "Gouvernance d'Entreprise & Conflits d'Agence",
+      "sous_titre": "LM 1, 2 & 3 • Actionnaires vs Dirigeants & Facteurs ESG",
+      "niveau": 1,
+      "xp_reward": 50,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S4/1.pptx",
+        "S4/2.pptx",
+        "S4/3.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Conflit Principal–Agent",
+          "definition": "Quand le dirigeant (l'agent) poursuit ses propres intérêts (gros bonus, jet privé) au lieu de ceux des actionnaires (les propriétaires)."
+        },
+        {
+          "terme": "Conseil d'administration (Board)",
+          "definition": "L'équipe élue par les actionnaires pour surveiller le PDG et valider la stratégie."
+        },
+        {
+          "terme": "ESG",
+          "definition": "Environnement, Social, Gouvernance : 3 critères extra-financiers pour repérer les risques cachés d'une entreprise."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Pourquoi le PDG ne veut pas toujours la même chose que toi",
+          "type": "analogie",
+          "explication": "Quand tu achètes une action, tu deviens propriétaire (Principal), mais tu délègues la gestion quotidienne au PDG (Agent).",
+          "etapes": [
+            "Actionnaires vs Dirigeants : un PDG peut vouloir faire grossir la boîte à tout prix pour son prestige (acquisitions chères), même si ça détruit la valeur par action !",
+            "Actionnaires vs Créanciers (obligataires) : les actionnaires aiment le risque (gain illimité), alors que les prêteurs veulent surtout de la sécurité pour être remboursés.",
+            "Solution : administrateurs indépendants, audit indépendant, et bonus du PDG indexé sur la performance long terme."
+          ],
+          "a_retenir": "Une bonne gouvernance (séparation PDG / Président du conseil, administrateurs indépendants) protège directement ton argent d'actionnaire."
+        },
+        {
+          "badge": "Slide 2 • Actions à droit de vote multiple",
+          "titre": "Le piège des actions à double classe (Dual-Class Shares)",
+          "type": "piege",
+          "explication": "Chez plusieurs géants de la Tech (ex: Meta, Alphabet), les fondateurs détiennent des actions spéciales avec 10 droits de vote par action, tandis que le public n'a que 1 vote.",
+          "mini_defi": {
+            "question": "Quel est le risque principal des actions à double classe pour les actionnaires minoritaires ?",
+            "options": [
+              "Les fondateurs gardent le contrôle total même avec une petite part du capital, réduisant le contre-pouvoir.",
+              "Les dividendes deviennent obligatoirement négatifs."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Cela protège la vision long terme du fondateur, mais limite fortement la capacité des autres actionnaires à corriger un mauvais cap."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "La gouvernance aligne les dirigeants avec les propriétaires (actionnaires) et les autres parties prenantes (créanciers, employés, clients) pour réduire les coûts d'agence.",
+        "points_cles": [
+          "Conflit Principal–Agent : intérêt personnel du management vs création de valeur actionnariale.",
+          "Conseil à 1 niveau (One-tier, Amérique du Nord) vs 2 niveaux (Two-tier, ex: Allemagne).",
+          "Séparer PDG (CEO) et Président du Conseil (Chair) renforce le contrôle.",
+          "Actionnaires veulent du potentiel de hausse ; créanciers veulent limiter le risque de défaut."
+        ],
+        "formules_latex": [
+          {
+            "label": "Relation d'agence",
+            "latex": "\\text{Actionnaires (Principal)} \\xrightarrow{\\text{Board}} \\text{Dirigeants (Agent)}"
+          }
+        ],
+        "piege_cfa": "Un conseil « échelonné » (Staggered board, renouvelé par tiers chaque année) protège contre les OPA hostiles mais AFFAIBLIT le pouvoir des actionnaires."
+      },
+      "questions_qcm": [
+        {
+          "id": "s4-lm1-q1",
+          "difficulte": "easy",
+          "enonce": "Quelle pratique renforce le PLUS l'indépendance du conseil d'administration ?",
+          "choix": [
+            "Cumuler les rôles de PDG et de Président du conseil",
+            "Séparer les rôles de PDG et de Président du conseil + majorité d'administrateurs indépendants",
+            "Supprimer le comité d'audit"
+          ],
+          "reponse_index": 1,
+          "explication": "Séparer CEO et Chair évite que le dirigeant ne s'auto-contrôle."
+        },
+        {
+          "id": "s4-lm1-q2",
+          "difficulte": "medium",
+          "enonce": "Pourquoi les détenteurs d'obligations (créanciers) craignent-ils souvent un rachat d'actions massif financé par de la dette ?",
+          "choix": [
+            "Parce que cela réduit la sécurité de leur remboursement en augmentant l'endettement",
+            "Parce que cela diminue toujours le cours de l'action",
+            "Parce que les obligations deviennent des actions gratuites"
+          ],
+          "reponse_index": 0,
+          "explication": "Plus de dette et moins de cash augmentent le risque de défaut : cela profite parfois aux actionnaires mais nuit aux créanciers."
+        },
+        {
+          "id": "s4-lm1-q3",
+          "difficulte": "medium",
+          "enonce": "Un conseil d'administration renouvelé par tiers chaque année (Staggered board) a pour effet principal de :",
+          "choix": [
+            "Faciliter le remplacement rapide des dirigeants par les actionnaires",
+            "Rendre plus difficile une prise de contrôle hostile (et réduire le pouvoir actionnarial)",
+            "Supprimer les droits de vote"
+          ],
+          "reponse_index": 1,
+          "explication": "Comme il faut plusieurs années pour remplacer une majorité d'administrateurs, cela protège le management en place."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Comment les fondateurs de Meta ou Google gardent le contrôle total avec moins de 20 % des actions 👑",
+        "script_reel_30s": "0-4s (Hook) : Tu achètes une action de géant tech, mais tu n'as presque aucun pouvoir de vote. Pourquoi ? Les actions à double classe.\n4-14s (Explication) : Les fondateurs gardent des actions à 10 voix chacune, pendant que le grand public achète des actions à 1 voix (ou zéro !).\n14-24s (Pour / Contre) : Avantage : ils peuvent penser long terme sans pression. Risque : même s'ils font des erreurs, impossible de les remplacer.\n24-30s (CTA) : La gouvernance est le « G » de ESG : vérifie toujours qui contrôle vraiment la boîte. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Qui contrôle vraiment tes actions ? 👑",
+            "texte": "Le secret des actions à double classe (Dual-Class Shares)."
+          },
+          {
+            "slide": 2,
+            "titre": "1 action ≠ 1 vote",
+            "texte": "Certains fondateurs possèdent 10× plus de droits de vote par action."
+          },
+          {
+            "slide": 3,
+            "titre": "Conflit d'agence",
+            "texte": "Un conseil indépendant est là pour défendre TES intérêts face au PDG."
+          },
+          {
+            "slide": 4,
+            "titre": "Check-list rapide",
+            "texte": "Avant d'investir : le PDG détient-il des actions ? Le conseil est-il indépendant ?"
+          }
+        ],
+        "caption_hashtags": "#gouvernance #actions #bourse #cfa #esg #finance"
+      }
+    },
+    {
+      "id": "s4-lm2-working-capital",
+      "titre": "Fonds de Roulement & Cycle de Conversion Cash",
+      "sous_titre": "LM 4 • Cash Conversion Cycle (CCC) & Liquidité",
+      "niveau": 2,
+      "xp_reward": 55,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S4/4.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "CCC (Cash Conversion Cycle)",
+          "definition": "Nombre de jours pendant lesquels le cash d'une entreprise reste bloqué entre le paiement des fournisseurs et l'encaissement des clients."
+        },
+        {
+          "terme": "Current Ratio",
+          "definition": "Actifs court terme / Dettes court terme : vérifie si l'entreprise peut payer ses factures de l'année."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Une entreprise rentable peut faire faillite… faute de cash !",
+          "type": "analogie",
+          "explication": "Imagine que tu vends des meubles : tu paies ton bois aujourd'hui, le meuble reste 40 jours en stock, puis ton client te paie 30 jours après la livraison. Pendant 70 jours, ton cash est bloqué !",
+          "a_retenir": "Plus le Cycle de Conversion Cash (CCC) est COURT (ou même NÉGATIF comme chez Amazon/Costco !), plus l'entreprise génère de trésorerie facilement."
+        },
+        {
+          "badge": "Slide 2 • La formule du CCC",
+          "titre": "Les 3 chronomètres du cash d'une entreprise",
+          "type": "formule",
+          "explication": "Le Cycle de Conversion Cash additionne le temps d'attente et soustrait le délai que tes fournisseurs t'accordent :",
+          "formule": {
+            "label": "Cash Conversion Cycle (en jours)",
+            "latex": "\\text{CCC} = \\text{DOH} + \\text{DSO} - \\text{DPO}",
+            "legende": [
+              {
+                "symbole": "DOH",
+                "sens": "Days of Inventory on Hand : jours où le produit dort en stock"
+              },
+              {
+                "symbole": "DSO",
+                "sens": "Days Sales Outstanding : jours avant que tes clients te paient"
+              },
+              {
+                "symbole": "DPO",
+                "sens": "Days Payable Outstanding : jours avant que TOI tu paies tes fournisseurs"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Un supermarché garde ses produits 20 jours (DOH), encaisse les clients en 2 jours (DSO) et paie ses fournisseurs à 45 jours (DPO). Que vaut son CCC ?",
+            "options": [
+              "-23 jours (il encaisse le cash 23 jours AVANT de payer ses fournisseurs !)",
+              "+67 jours"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! 20 + 2 - 45 = -23 jours ! C'est le modèle génial d'Amazon et Costco : leurs fournisseurs financent leur croissance gratuitement."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "La gestion du fonds de roulement mesure l'efficacité avec laquelle une entreprise transforme ses stocks et ventes en cash réel via le Cash Conversion Cycle (CCC).",
+        "points_cles": [
+          "CCC = DOH + DSO - DPO (plus il est faible ou négatif, meilleure est la trésorerie).",
+          "Current Ratio = Actifs courants / Passifs courants ; Quick Ratio exclut les stocks.",
+          "Sources de liquidité primaires (cash, lignes de crédit) vs secondaires (vente d'actifs, renégociation de dette)."
+        ],
+        "formules_latex": [
+          {
+            "label": "Cash Conversion Cycle",
+            "latex": "\\text{CCC} = \\text{DOH} + \\text{DSO} - \\text{DPO}"
+          },
+          {
+            "label": "Quick Ratio (Liquidité réduite)",
+            "latex": "\\text{Quick Ratio} = \\frac{\\text{Cash} + \\text{Titres CT} + \\text{Créances}}{\\text{Passifs Courants}}"
+          }
+        ],
+        "piege_cfa": "Utiliser une source de liquidité SECONDAIRE (vendre une usine en urgence) est un signal d'alarme financier qui affecte la continuité d'exploitation."
+      },
+      "questions_qcm": [
+        {
+          "id": "s4-lm2-q1",
+          "difficulte": "easy",
+          "enonce": "Une entreprise a DOH = 45 jours, DSO = 30 jours et DPO = 40 jours. Quel est son Cash Conversion Cycle (CCC) ?",
+          "choix": [
+            "35 jours",
+            "115 jours",
+            "55 jours"
+          ],
+          "reponse_index": 0,
+          "explication": "CCC = 45 + 30 - 40 = 35 jours."
+        },
+        {
+          "id": "s4-lm2-q2",
+          "difficulte": "medium",
+          "enonce": "Qu'est-ce qui distingue le Quick Ratio du Current Ratio ?",
+          "choix": [
+            "Le Quick Ratio exclut les stocks (actifs les moins liquides)",
+            "Le Quick Ratio inclut les immeubles",
+            "Le Quick Ratio divise par le chiffre d'affaires"
+          ],
+          "reponse_index": 0,
+          "explication": "Les stocks peuvent être longs à liquider en cas d'urgence : le Quick Ratio ne garde que le cash, les placements CT et les créances clients."
+        },
+        {
+          "id": "s4-lm2-q3",
+          "difficulte": "medium",
+          "enonce": "Comment Amazon parvient-il historiquement à avoir un CCC négatif ?",
+          "choix": [
+            "En encaissant les clients immédiatement et en payant ses fournisseurs bien plus tard (DPO élevé)",
+            "En gardant ses stocks plusieurs années",
+            "En ne vendant qu'à crédit sur 90 jours"
+          ],
+          "reponse_index": 0,
+          "explication": "Un DSO quasi nul + rotation rapide des stocks + DPO élevé donnent DOH + DSO < DPO, donc un CCC négatif."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Le secret caché d'Amazon et Costco pour se financer GRATUITEMENT grâce à leurs fournisseurs 💸",
+        "script_reel_30s": "0-4s (Hook) : Amazon et Costco encaissent ton argent AVANT même d'avoir payé les produits qu'ils te vendent.\n4-14s (Formule) : En finance CFA, on mesure ça avec le Cash Conversion Cycle : jours de stock + jours clients - jours fournisseurs.\n14-24s (Exemple) : Chez Costco, le produit reste 20 jours, tu paies par carte en 2 jours, et ils paient le fournisseur à 45 jours. Résultat : -23 jours !\n24-30s (CTA) : Un CCC négatif = une machine à cash qui s'autofinance. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "La machine à cash d'Amazon 💸",
+            "texte": "Le secret du Cash Conversion Cycle négatif."
+          },
+          {
+            "slide": 2,
+            "titre": "Les 3 compteurs",
+            "texte": "CCC = Jours de stock + Jours encaissement client - Jours paiement fournisseur."
+          },
+          {
+            "slide": 3,
+            "titre": "Pourquoi négatif = génial",
+            "texte": "Tu encaisses le cash AVANT de payer ta facture : zéro besoin de crédit bancaire."
+          },
+          {
+            "slide": 4,
+            "titre": "À vérifier sur tes actions",
+            "texte": "Compare toujours le CCC d'une entreprise à ses concurrents !"
+          }
+        ],
+        "caption_hashtags": "#amazon #cashflow #finance #cfa #analysefinanciere"
+      }
+    },
+    {
+      "id": "s4-lm3-capital-allocation",
+      "titre": "Décisions d'Investissement : VAN (NPV), TRI (IRR) & ROIC",
+      "sous_titre": "LM 5 • Comment choisir un projet rentable (et éviter les pièges)",
+      "niveau": 3,
+      "xp_reward": 60,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S4/5.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "VAN / NPV (Net Present Value)",
+          "definition": "Richesse nette en dollars (valeur d'aujourd'hui) créée par un projet après avoir déduit son coût initial."
+        },
+        {
+          "terme": "TRI / IRR (Internal Rate of Return)",
+          "definition": "Le taux de rendement annuel interne d'un projet (celui qui rend la NPV exactement égale à 0)."
+        },
+        {
+          "terme": "Coût irrécupérable (Sunk Cost)",
+          "definition": "Argent déjà dépensé dans le passé (ex: une étude déjà payée) → on doit TOUJOURS l'ignorer dans la décision !"
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Comment savoir si une nouvelle usine vaut le coup ?",
+          "type": "intuition",
+          "explication": "Une entreprise veut investir 10 M$ aujourd'hui pour encaisser 4 M$/an pendant 4 ans. Bonne ou mauvaise idée ? On ramène tous les cash-flows futurs à AUJOURD'HUI (grâce au taux exigé r) et on soustrait le coût de départ :",
+          "formule": {
+            "label": "Valeur Actuelle Nette (NPV / VAN)",
+            "latex": "\\text{NPV} = \\sum_{t=1}^{N} \\frac{\\text{CF}_t}{(1 + r)^t} - \\text{CF}_0",
+            "legende": [
+              {
+                "symbole": "CF_t",
+                "sens": "Cash-flow net généré à l'année t"
+              },
+              {
+                "symbole": "r",
+                "sens": "Coût du capital (rendement minimum exigé par les investisseurs)"
+              },
+              {
+                "symbole": "CF_0",
+                "sens": "Investissement initial sorti aujourd'hui"
+              }
+            ]
+          },
+          "a_retenir": "Règle d'or absolue : NPV > 0 → ON ACCEPTE (crée de la richesse). NPV < 0 → ON REFUSE !"
+        },
+        {
+          "badge": "Slide 2 • NPV vs IRR (Le duel classique)",
+          "titre": "Quand NPV et IRR ne sont pas d'accord, qui gagne ?",
+          "type": "piege",
+          "explication": "Si deux projets sont mutuellement exclusifs (tu ne peux en choisir qu'UN seul : construire un hôtel OU un immeuble sur le même terrain), il arrive que le projet A ait le meilleur IRR (%) mais que le projet B ait la plus grande NPV ($).",
+          "mini_defi": {
+            "question": "En cas de conflit entre NPV et IRR sur deux projets mutuellement exclusifs, quel critère gagne TOUJOURS au CFA ?",
+            "options": [
+              "La NPV (VAN) — car elle mesure directement les vrais dollars de richesse ajoutés aux actionnaires !",
+              "L'IRR (TRI), car un pourcentage est toujours mieux."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "100 % ! La NPV suppose en plus un réinvestissement réaliste au coût du capital (alors que l'IRR suppose un réinvestissement irréaliste à l'IRR lui-même)."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "La NPV mesure la création de valeur directe en dollars. En cas de conflit entre NPV et IRR, la NPV l'emporte toujours. Les coûts irrécupérables (sunk costs) sont toujours exclus.",
+        "points_cles": [
+          "Accepter tout projet indépendant avec NPV > 0 (ou IRR > coût du capital).",
+          "Projets mutuellement exclusifs en conflit → TOUJOURS choisir la NPV la plus élevée.",
+          "Inclure les coûts d'opportunité et la cannibalisation ; EXCLURE les sunk costs et les frais financiers déjà dans le WACC.",
+          "ROIC = NOPAT / Capital investi moyen : crée de la valeur dès que ROIC > WACC."
+        ],
+        "formules_latex": [
+          {
+            "label": "Net Present Value",
+            "latex": "\\text{NPV} = \\sum_{t=1}^{N} \\frac{\\text{CF}_t}{(1+r)^t} - \\text{CF}_0"
+          },
+          {
+            "label": "ROIC",
+            "latex": "\\text{ROIC} = \\frac{\\text{EBIT}(1 - t)}{\\text{Capital Investi Moyen}}"
+          }
+        ],
+        "piege_cfa": "Ne jamais soustraire les intérêts d'emprunt dans les cash-flows d'un projet si tu actualises déjà au WACC : sinon tu comptes le coût de la dette DEUX fois !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s4-lm3-q1",
+          "difficulte": "easy",
+          "enonce": "Deux projets mutuellement exclusifs s'opposent : Projet A (NPV = 5 M$, IRR = 22 %) et Projet B (NPV = 8 M$, IRR = 17 %). Lequel choisir ?",
+          "choix": [
+            "Projet A car son IRR est plus élevé",
+            "Projet B car sa NPV est plus élevée",
+            "Aucun des deux"
+          ],
+          "reponse_index": 1,
+          "explication": "En cas de conflit entre projets mutuellement exclusifs, la NPV la plus élevée maximise directement la richesse des actionnaires."
+        },
+        {
+          "id": "s4-lm3-q2",
+          "difficulte": "medium",
+          "enonce": "Une entreprise a déjà payé 200 000 $ l'an dernier pour une étude de marché. Comment traiter cette somme dans le calcul de la NPV du projet aujourd'hui ?",
+          "choix": [
+            "L'ajouter au coût initial CF0",
+            "L'ignorer totalement (coût irrécupérable / sunk cost)",
+            "La déduire des flux de la dernière année"
+          ],
+          "reponse_index": 1,
+          "explication": "Un coût déjà engagé et irrécupérable ne change pas selon qu'on accepte ou refuse le projet : il doit être exclu."
+        },
+        {
+          "id": "s4-lm3-q3",
+          "difficulte": "medium",
+          "enonce": "Quand une entreprise crée-t-elle réellement de la valeur économique pour ses investisseurs ?",
+          "choix": [
+            "Lorsque ROIC > WACC",
+            "Lorsque ROIC < WACC",
+            "Dès que le chiffre d'affaires augmente"
+          ],
+          "reponse_index": 0,
+          "explication": "Une croissance ne crée de valeur que si le rendement du capital investi (ROIC) dépasse le coût de ce capital (WACC)."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "L'erreur psychologique qui coûte des millions aux entreprises (et à toi aussi) : les Sunk Costs 🧠",
+        "script_reel_30s": "0-4s (Hook) : Tu gardes une mauvaise action juste parce que tu as déjà perdu 40 % dessus ? C'est le piège des coûts irrécupérables.\n4-14s (Règle CFA) : En finance d'entreprise, l'argent déjà dépensé dans le passé (Sunk Cost) ne doit JAMAIS influencer ta décision d'aujourd'hui.\n14-24s (Application) : Pose-toi une seule question : si j'avais ce cash aujourd'hui, rachèterais-je cette action ? Si non, passe à autre chose.\n24-30s (CTA) : Regarde toujours les cash-flows futurs, jamais le rétroviseur. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Le piège des Sunk Costs 🧠",
+            "texte": "Pourquoi il faut oublier l'argent déjà perdu pour décider mieux."
+          },
+          {
+            "slide": 2,
+            "titre": "Définition simple",
+            "texte": "Un coût irrécupérable est déjà parti, quoi que tu fasses demain."
+          },
+          {
+            "slide": 3,
+            "titre": "Le test magique",
+            "texte": "Si tu avais du cash aujourd'hui, investirais-tu dans ce projet/action ?"
+          },
+          {
+            "slide": 4,
+            "titre": "Règle d'or CFA",
+            "texte": "Seuls les flux futurs (NPV > 0 et ROIC > WACC) comptent."
+          }
+        ],
+        "caption_hashtags": "#finance #sunkcost #biais #cfa #bourse #investissement"
+      }
+    },
+    {
+      "id": "s4-lm4-wacc-leverage",
+      "titre": "Coût du Capital (WACC) & Structure Financière",
+      "sous_titre": "LM 6 + CI4 • Dette vs Actions, Bouclier Fiscal & Modigliani-Miller",
+      "niveau": 4,
+      "xp_reward": 65,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S4/6.pptx",
+        "S4/2023 CI4 LM01-P.pptx",
+        "S4/2023 CI4 LM02-P.pptx",
+        "S4/2023 CI4 LM03-P.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "WACC",
+          "definition": "Coût Moyen Pondéré du Capital : le taux minimum que l'entreprise doit gagner sur ses projets pour satisfaire à la fois ses banques et ses actionnaires."
+        },
+        {
+          "terme": "Bouclier fiscal (Tax Shield)",
+          "definition": "Les intérêts de la dette sont déductibles des impôts, ce qui rend la dette moins chère après impôts : r_d × (1 - t)."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Comment une entreprise finance-t-elle sa croissance ?",
+          "type": "intuition",
+          "explication": "Une entreprise a deux grandes poches pour trouver de l'argent : emprunter (Dette) ou émettre des actions (Capitaux propres / Equity). Chaque source a un coût différent, et la moyenne pondérée s'appelle le WACC !",
+          "formule": {
+            "label": "Coût Moyen Pondéré du Capital (WACC)",
+            "latex": "\\text{WACC} = w_d \\, r_d (1 - t) + w_p \\, r_p + w_e \\, r_e",
+            "legende": [
+              {
+                "symbole": "w_d, w_p, w_e",
+                "sens": "Poids cibles (en valeur de MARCHÉ) de la dette, actions privilégiées et actions ordinaires"
+              },
+              {
+                "symbole": "r_d (1 - t)",
+                "sens": "Coût de la dette APRÈS impôt (grâce au bouclier fiscal !)"
+              },
+              {
+                "symbole": "r_e",
+                "sens": "Coût des fonds propres (souvent estimé par CAPM = Rf + β × ERP)"
+              }
+            ]
+          },
+          "a_retenir": "La dette coûte moins cher que les actions (moins risquée pour le prêteur + déductible d'impôt), mais TROP de dette crée un risque de faillite !"
+        },
+        {
+          "badge": "Slide 2 • Théorie de Modigliani-Miller",
+          "titre": "Le bon équilibre Dette / Equity (Trade-off Theory)",
+          "type": "analogie",
+          "explication": "En 1958, Modigliani & Miller (prix Nobel) ont montré que sans impôts ni faillite, la façon de découper le gâteau (Dette vs Actions) ne change pas sa taille. Dans la vraie vie :",
+          "etapes": [
+            "Avec impôts uniquement : plus de dette augmente la valeur grâce au bouclier fiscal (t × Dette).",
+            "Avec coûts de détresse financière (faillite) : au-delà d'un seuil, trop de dette fait peur → le WACC remonte !",
+            "Structure optimale = le point exact où le WACC est MINIMUM et la valeur de l'entreprise est MAXIMALE."
+          ],
+          "mini_defi": {
+            "question": "Si le taux d'imposition d'une entreprise est de 30 % et son coût de la dette avant impôt est de 10 %, quel est son coût de la dette APRÈS impôt dans le WACC ?",
+            "options": [
+              "7 % (10 % × (1 - 0,30))",
+              "10 % (l'impôt ne change rien)"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Bravo ! Les intérêts réduisent les impôts payés : 10 % × 0,70 = 7 %."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Le WACC combine le coût après impôt de la dette et le coût des capitaux propres selon leurs poids de marché cibles. La structure optimale maximise la valeur de l'entreprise et minimise le WACC.",
+        "points_cles": [
+          "Toujours utiliser les poids de VALEUR DE MARCHÉ (ou cibles), jamais les valeurs comptables !",
+          "Seule la dette bénéficie du bouclier fiscal (1 - t) ; les dividendes ne sont pas déductibles.",
+          "Pecking Order Theory : les dirigeants préfèrent 1) Autofinancement → 2) Dette → 3) Émission d'actions (en dernier recours)."
+        ],
+        "formules_latex": [
+          {
+            "label": "WACC",
+            "latex": "\\text{WACC} = w_d r_d (1 - t) + w_e r_e"
+          },
+          {
+            "label": "Valeur avec impôts (MM II)",
+            "latex": "V_L = V_U + t \\cdot D"
+          }
+        ],
+        "piege_cfa": "Ne jamais appliquer (1 - t) aux actions privilégiées (preferred stock) ni aux actions ordinaires : leurs dividendes ne sont PAS déductibles d'impôts !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s4-lm4-q1",
+          "difficulte": "medium",
+          "enonce": "Poids cibles : 40 % dette (coût avant impôt 6 %), 60 % actions (coût 11 %), impôt 25 %. Quel est le WACC ?",
+          "choix": [
+            "8,40 %",
+            "9,00 %",
+            "7,80 %"
+          ],
+          "reponse_index": 0,
+          "explication": "WACC = 0,40 × 6 % × (1 - 0,25) + 0,60 × 11 % = 1,80 % + 6,60 % = 8,40 %."
+        },
+        {
+          "id": "s4-lm4-q2",
+          "difficulte": "easy",
+          "enonce": "Selon la théorie du financement hiérarchique (Pecking Order), quelle source de financement les dirigeants préfèrent-ils en PREMIER ?",
+          "choix": [
+            "Émettre de nouvelles actions",
+            "Les bénéfices non répartis (autofinancement interne)",
+            "La dette à haut rendement"
+          ],
+          "reponse_index": 1,
+          "explication": "Ordre du Pecking Order : 1) Autofinancement interne, 2) Dette, 3) Nouvelles actions (perçues comme un signal négatif)."
+        },
+        {
+          "id": "s4-lm4-q3",
+          "difficulte": "medium",
+          "enonce": "Au point de structure du capital optimale (Static Trade-off Theory), le WACC est :",
+          "choix": [
+            "À son maximum",
+            "À son minimum",
+            "Égal à zéro"
+          ],
+          "reponse_index": 1,
+          "explication": "Minimiser le WACC revient mathématiquement à maximiser la valeur de marché de l'entreprise."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi même Apple (qui a des milliards en cash) continue d'emprunter de la dette 🏦",
+        "script_reel_30s": "0-4s (Hook) : Apple a des dizaines de milliards en banque, et pourtant ils empruntent encore. Pourquoi ? Le bouclier fiscal.\n4-14s (Explication) : Les intérêts de la dette sont déductibles d'impôts. Si tu empruntes à 5 % avec 25 % d'impôts, ta dette ne te coûte réellement que 3,75 % !\n14-24s (Effet) : C'est beaucoup moins cher que le rendement exigé par les actionnaires. Un peu de dette abaisse donc le coût du capital (WACC) et booste la valeur.\n24-30s (CTA) : Trop de dette tue, mais zéro dette n'est pas toujours optimal. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Pourquoi Apple emprunte quand même 🏦",
+            "texte": "Le secret du WACC et du bouclier fiscal (CFA Level 1)."
+          },
+          {
+            "slide": 2,
+            "titre": "La dette coûte moins cher",
+            "texte": "Intérêts déductibles d'impôts → coût réel = r × (1 - taux d'impôt)."
+          },
+          {
+            "slide": 3,
+            "titre": "Le juste milieu",
+            "texte": "Trop peu de dette = impôts plus hauts. Trop de dette = risque de faillite."
+          },
+          {
+            "slide": 4,
+            "titre": "L'objectif des CFO",
+            "texte": "Trouver le ratio exact qui minimise le WACC."
+          }
+        ],
+        "caption_hashtags": "#apple #wacc #dette #financeentreprise #cfa #bourse"
+      }
+    }
+  ],
+  "stats_extraction": {
+    "pptx": 10,
+    "docx": 0,
+    "pdf": 0,
+    "doublons_ignores": 0
+  }
+}

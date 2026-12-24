@@ -1,0 +1,613 @@
+{
+  "module_id": "s8-portfolio-derivatives-alts",
+  "module": "Portfolio, Derivatives & Alternatives",
+  "module_fr": "Portefeuille, Dérivés & Alternatifs",
+  "ordre": 7,
+  "icone": "pie-chart",
+  "couleur": "#F97316",
+  "poids_cfa": "20–28 %",
+  "dossier_source": "S8",
+  "concepts": [
+    {
+      "id": "s8-lm1-capm-portfolio",
+      "titre": "Gestion de Portefeuille : Diversification, CAPM & SML",
+      "sous_titre": "LM 1 & 2 • Risque systématique vs spécifique & formule CAPM",
+      "niveau": 1,
+      "xp_reward": 60,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S8/1.pptx",
+        "S8/2.pptx",
+        "S8/PF Management 2/1.pptx",
+        "S8/PF Management 2/2.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Risque spécifique (Non-systématique)",
+          "definition": "Risque propre à UNE entreprise (grève, scandale, produit raté) → on peut l'ÉLIMINER gratuitement en diversifiant !"
+        },
+        {
+          "terme": "Risque systématique (de marché)",
+          "definition": "Risque qui touche TOUT le marché (guerre, récession, taux) → impossible à éliminer, mesuré par le Bêta (β)."
+        },
+        {
+          "terme": "CAPM (MEDAF)",
+          "definition": "Le modèle star qui calcule le rendement espéré d'une action uniquement à partir de son Bêta."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Le seul repas gratuit en finance",
+          "titre": "Diversifier élimine la moitié du risque gratuitement !",
+          "type": "intuition",
+          "explication": "Si tu mets 100 % sur une seule action, un simple scandale peut te ruiner. Si tu détiens 30+ actions variées (ou un ETF), les mauvaises surprises des unes sont compensées par les bonnes des autres.",
+          "etapes": [
+            "Risque spécifique → éliminé par la diversification ⇒ le marché ne te RÉCOMPENSE PAS pour le porter !",
+            "Risque systématique (Bêta) → non diversifiable ⇒ c'est le SEUL risque qui est rémunéré par un rendement espéré plus élevé."
+          ],
+          "a_retenir": "Seul le risque systématique (Bêta) mérite une prime de rendement en bourse !"
+        },
+        {
+          "badge": "Slide 2 • La formule la plus célèbre de Wall Street",
+          "titre": "Le CAPM (Capital Asset Pricing Model) décodé",
+          "type": "formule",
+          "explication": "Combien devrais-tu exiger de rendement sur une action compte tenu de son risque de marché ? Voici le CAPM :",
+          "formule": {
+            "label": "Modèle CAPM (Security Market Line — SML)",
+            "latex": "E(R_i) = R_f + \\beta_i \\, \\left[E(R_m) - R_f\\right]",
+            "legende": [
+              {
+                "symbole": "R_f",
+                "sens": "Taux sans risque (ex: obligation d'État à 3 %)"
+              },
+              {
+                "symbole": "β_i",
+                "sens": "Sensibilité de l'action au marché (marché = 1,0)"
+              },
+              {
+                "symbole": "E(R_m) - R_f",
+                "sens": "Prime de risque du marché (surplus des actions par rapport au sans risque, souvent ~5–6 %)"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Taux sans risque Rf = 3 %, rendement du marché E(Rm) = 9 %, Bêta de l'action = 1,5. Quel rendement exige le CAPM ?",
+            "options": [
+              "12 % (3 % + 1,5 × (9 % - 3 %))",
+              "16,5 % (3 % + 1,5 × 9 %)"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Bravo ! Piège évité : on multiplie β par la PRIME (9 % - 3 % = 6 %), jamais par 9 % ! 3 % + 1,5 × 6 % = 12 %."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "La diversification supprime le risque spécifique. Le CAPM fixe le rendement exigé d'un actif en fonction de son seul risque systématique (β). Les titres au-dessus de la SML sont sous-évalués (alpha > 0).",
+        "points_cles": [
+          "Risque total = Risque systématique (β) + Risque spécifique (diversifiable).",
+          "CML (Capital Market Line) utilise σ (risque total) pour les portefeuilles efficients ; SML (CAPM) utilise β pour tout titre individuel.",
+          "Action AU-DESSUS de la SML ⇒ rendement prévu > CAPM ⇒ SOUS-ÉVALUÉE (Acheter !)."
+        ],
+        "formules_latex": [
+          {
+            "label": "CAPM",
+            "latex": "E(R_i) = R_f + \\beta_i (E(R_m) - R_f)"
+          },
+          {
+            "label": "Alpha de Jensen",
+            "latex": "\\alpha = R_p - \\left[R_f + \\beta_p (R_m - R_f)\\right]"
+          }
+        ],
+        "piege_cfa": "Dans un énoncé CAPM, lis bien si on te donne le « rendement du marché » E(Rm) (il faut soustraire Rf !) ou directement la « prime de risque du marché » (déjà égale à E(Rm) - Rf !)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s8-lm1-q1",
+          "difficulte": "easy",
+          "enonce": "Rf = 4 %, prime de risque du marché = 6 %, β = 1,2. Quel est le rendement exigé par le CAPM ?",
+          "choix": [
+            "11,2 %",
+            "6,4 %",
+            "10,0 %"
+          ],
+          "reponse_index": 0,
+          "explication": "La prime de risque (6 %) est déjà E(Rm) - Rf : 4 % + 1,2 × 6 % = 11,2 %."
+        },
+        {
+          "id": "s8-lm1-q2",
+          "difficulte": "medium",
+          "enonce": "Une action a un rendement prévu par ton analyse de 13 %, alors que le CAPM exige 10 %. Elle se situe :",
+          "choix": [
+            "Au-dessus de la SML → sous-évaluée (achat)",
+            "En dessous de la SML → surévaluée (vente)",
+            "Exactement sur la SML"
+          ],
+          "reponse_index": 0,
+          "explication": "Elle offre +3 % d'alpha au-dessus de la SML : elle est sous-évaluée par le marché."
+        },
+        {
+          "id": "s8-lm1-q3",
+          "difficulte": "easy",
+          "enonce": "Quel type de risque peut être quasi totalement éliminé par la diversification ?",
+          "choix": [
+            "Le risque systématique",
+            "Le risque spécifique (non-systématique)",
+            "Le risque d'inflation mondial"
+          ],
+          "reponse_index": 1,
+          "explication": "Le risque propre à chaque entreprise s'annule lorsqu'on combine suffisamment d'actifs peu corrélés."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Le « seul repas gratuit » de toute la finance (prix Nobel d'économie) 🏆",
+        "script_reel_30s": "0-4s (Hook) : En finance, rien n'est gratuit… sauf une chose : la diversification. Voici pourquoi ça a valu un prix Nobel.\n4-14s (Explication) : Chaque action a 2 risques : le risque du marché global, et son risque propre (scandale, concurrent).\n14-24s (Magie) : Quand tu diversifies sur 30+ actions ou un ETF, tu supprimes le risque propre SANS réduire ton rendement moyen espéré.\n24-30s (CTA) : Ne mets jamais tout sur 1 ou 2 actions : diversifie d'abord. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Le seul repas gratuit en bourse 🏆",
+            "texte": "La théorie moderne du portefeuille (CFA Level 1)."
+          },
+          {
+            "slide": 2,
+            "titre": "2 types de risques",
+            "texte": "Risque spécifique (éliminable) vs Risque de marché (Bêta)."
+          },
+          {
+            "slide": 3,
+            "titre": "La formule CAPM",
+            "texte": "Rendement exigé = Sans risque + Bêta × Prime de marché."
+          },
+          {
+            "slide": 4,
+            "titre": "Action sous-évaluée ?",
+            "texte": "Si son rendement attendu dépasse le CAPM → Alpha positif !"
+          }
+        ],
+        "caption_hashtags": "#capm #portefeuille #diversification #cfa #bourse"
+      }
+    },
+    {
+      "id": "s8-lm2-behavioral-biases",
+      "titre": "Finance Comportementale : Tes Biais Cognitifs & Émotionnels",
+      "sous_titre": "PF Management II LM 3 • Pourquoi ton cerveau sabote ton portefeuille",
+      "niveau": 2,
+      "xp_reward": 50,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S8/PF Management 2/3.pptx",
+        "S8/PF Management 2/4.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Biais cognitif",
+          "definition": "Erreur de raisonnement / mémoire (ex: ancrage, confirmation) → on peut la CORRIGER par l'éducation et les données."
+        },
+        {
+          "terme": "Biais émotionnel",
+          "definition": "Réflexe de peur ou d'ego (ex: aversion aux pertes, excès de confiance) → plus dur à corriger, il faut s'y ADAPTER."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Ton pire ennemi en bourse, c'est ton propre cerveau 🧠",
+          "type": "intuition",
+          "explication": "Même avec de super calculs, la plupart des investisseurs sous-performent à cause de 4 biais classiques du CFA :",
+          "etapes": [
+            "Aversion aux pertes (Loss Aversion — émotionnel) : perdre 1 000 $ fait 2× plus mal que gagner 1 000 $ ne fait plaisir → on vend trop vite les gagnants et on garde trop longtemps les perdants !",
+            "Excès de confiance (Overconfidence — émotionnel) : croire qu'on bat le marché → trop de trades, trop de frais, pas assez de diversification.",
+            "Biais de confirmation (cognitif) : ne lire que les vidéos/articles qui confirment qu'on a eu raison d'acheter son action.",
+            "Ancrage (Anchoring — cognitif) : rester bloqué sur son prix d'achat (« j'attends qu'elle remonte à 100 $ pour vendre »)."
+          ],
+          "a_retenir": "Règle CFA : Biais COGNITIF ⇒ on éduque/corrige. Biais ÉMOTIONNEL ⇒ on s'adapte (ex: règles automatiques)."
+        },
+        {
+          "badge": "Slide 2 • Mini-test d'examen",
+          "titre": "Reconnaître le bon biais du premier coup",
+          "type": "piege",
+          "explication": "Le CFA adore donner une petite histoire d'investisseur et demander le nom exact du biais :",
+          "mini_defi": {
+            "question": "Un investisseur garde depuis 3 ans une action en perte de -40 % uniquement parce qu'il refuse de « concrétiser sa perte », tout en vendant vite une action en gain de +15 %. Quel biais subit-il ?",
+            "options": [
+              "Aversion aux pertes (Loss Aversion / Disposition Effect)",
+              "Biais de disponibilité"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Pile dessus ! Vendre les gagnants trop tôt et garder les perdants trop longtemps est l'effet de disposition lié à l'aversion aux pertes."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les biais comportementaux se divisent en biais cognitifs (erreurs de calcul/traitement, corrigibles par l'information) et biais émotionnels (impulsions, auxquels on s'adapte).",
+        "points_cles": [
+          "Biais cognitifs : Conservatisme, Confirmation, Représentativité, Ancrage, Comptabilité mentale, Disponibilité.",
+          "Biais émotionnels : Aversion aux pertes, Excès de confiance, Statu quo, Effet de dotation (Endowment).",
+          "Biais cognitif → Modérer/Corriger. Biais émotionnel → S'adapter."
+        ],
+        "formules_latex": [
+          {
+            "label": "Asymétrie psychologique (Kahneman)",
+            "latex": "|\\text{Douleur d'une perte}| \\approx 2 \\times |\\text{Plaisir d'un gain}|"
+          }
+        ],
+        "piege_cfa": "La comptabilité mentale (Mental Accounting : traiter l'argent d'un bonus différemment de son salaire alors que 1 $ = 1 $) est un biais COGNITIF, pas émotionnel."
+      },
+      "questions_qcm": [
+        {
+          "id": "s8-lm2-q1",
+          "difficulte": "easy",
+          "enonce": "Un investisseur refuse de vendre l'action héritée de son grand-père alors qu'elle ne correspond plus à son profil, uniquement par attachement. De quel biais s'agit-il ?",
+          "choix": [
+            "Effet de dotation (Endowment bias)",
+            "Biais de confirmation",
+            "Biais d'ancrage"
+          ],
+          "reponse_index": 0,
+          "explication": "L'effet de dotation (émotionnel) consiste à accorder plus de valeur à un actif simplement parce qu'on le possède déjà."
+        },
+        {
+          "id": "s8-lm2-q2",
+          "difficulte": "medium",
+          "enonce": "Quelle est la recommandation CFA face à un biais ÉMOTIONNEL chez un client fortuné ?",
+          "choix": [
+            "Adapter le portefeuille pour qu'il puisse tenir son plan dans la durée",
+            "Ignorer totalement ses inquiétudes",
+            "Doubler son levier"
+          ],
+          "reponse_index": 0,
+          "explication": "Les biais émotionnels sont difficiles à supprimer : il vaut mieux adapter l'allocation pour éviter qu'il panique."
+        },
+        {
+          "id": "s8-lm2-q3",
+          "difficulte": "easy",
+          "enonce": "Ne chercher que des articles positifs sur une action qu'on vient d'acheter illustre :",
+          "choix": [
+            "Le biais de confirmation",
+            "L'aversion aux pertes",
+            "Le biais du statu quo"
+          ],
+          "reponse_index": 0,
+          "explication": "Le biais de confirmation pousse à privilégier les preuves qui valident notre opinion initiale."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi ton cerveau te fait vendre tes meilleures actions et garder tes pires 😵‍💫",
+        "script_reel_30s": "0-4s (Hook) : Tu vends vite quand c'est vert et tu bloques quand c'est rouge ? Ton cerveau te joue un tour documenté par un prix Nobel.\n4-14s (Explication) : C'est l'aversion aux pertes : perdre 100 $ fait 2 fois plus mal que gagner 100 $ ne fait plaisir.\n14-24s (Conséquence) : Du coup tu coupes tes fleurs et tu arroses tes mauvaises herbes.\n24-30s (CTA) : La solution ? Automatiser ton DCA et définir tes règles à froid. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "4 biais qui ruinent tes gains 🧠",
+            "texte": "La finance comportementale du CFA Level 1."
+          },
+          {
+            "slide": 2,
+            "titre": "1. Aversion aux pertes",
+            "texte": "Une perte fait 2× plus mal qu'un gain de même taille."
+          },
+          {
+            "slide": 3,
+            "titre": "2. Biais de confirmation",
+            "texte": "Tu ne lis que ce qui va dans ton sens."
+          },
+          {
+            "slide": 4,
+            "titre": "3. Ancrage & Excès de confiance",
+            "texte": "Oublie ton prix d'achat et automatise tes investissements."
+          }
+        ],
+        "caption_hashtags": "#psychologie #bourse #biais #cfa #financecomportementale"
+      }
+    },
+    {
+      "id": "s8-lm3-derivatives-options",
+      "titre": "Produits Dérivés : Forwards, Options & Parité Put-Call",
+      "sous_titre": "Derivatives LM 1 à 10 • Call, Put, Arbitrage & Put-Call Parity",
+      "niveau": 3,
+      "xp_reward": 70,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S8/Deriatives/1.pptx",
+        "S8/Deriatives/2.pptx",
+        "S8/Deriatives/8.pptx",
+        "S8/Deriatives/9.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Forward / Future",
+          "definition": "Engagement FERME (obligation des deux côtés) d'acheter/vendre un actif à un prix fixé aujourd'hui pour une date future."
+        },
+        {
+          "terme": "Option CALL",
+          "definition": "Le DROIT (pas l'obligation !) d'ACHETER un actif à un prix fixé d'avance (Strike X). Tu gagnes si le prix MONTE."
+        },
+        {
+          "terme": "Option PUT",
+          "definition": "Le DROIT (pas l'obligation !) de VENDRE un actif à un prix fixé (Strike X). Fonctionne comme une assurance contre la BAISSE."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "Forward vs Option : Obligation vs Assurance",
+          "type": "analogie",
+          "explication": "Un produit dérivé tire sa valeur d'un actif sous-jacent (action, pétrole, taux). Il existe 2 grandes familles :",
+          "etapes": [
+            "Engagement ferme (Forward, Future, Swap) : les DEUX parties sont obligées d'exécuter le contrat à l'échéance (gain/perte symétrique, gratuit à signer au départ).",
+            "Droit conditionnel (Option Call / Put) : l'acheteur paie une PRIME (comme une assurance) pour avoir le CHOIX d'exercer uniquement si ça l'arrange !"
+          ],
+          "a_retenir": "Acheteur d'option = risque limité à la prime payée. Vendeur d'option = encaisse la prime mais subit l'obligation !"
+        },
+        {
+          "badge": "Slide 2 • La formule la plus testée en Dérivés",
+          "titre": "La Parité Put-Call (Put-Call Parity) décodée",
+          "type": "formule",
+          "explication": "Sur des options européennes de même sous-jacent, même Strike X et même échéance T, deux portefeuilles donnent EXACTEMENT le même résultat final — ils doivent donc avoir exactement le même prix aujourd'hui :",
+          "formule": {
+            "label": "Parité Put-Call (Fiduciary Call = Protective Put)",
+            "latex": "c_0 + \\frac{X}{(1 + r)^T} = p_0 + S_0",
+            "legende": [
+              {
+                "symbole": "c_0",
+                "sens": "Prix du Call aujourd'hui"
+              },
+              {
+                "symbole": "X / (1+r)^T",
+                "sens": "Valeur présente du prix d'exercice X (une obligation sans risque)"
+              },
+              {
+                "symbole": "p_0",
+                "sens": "Prix du Put aujourd'hui"
+              },
+              {
+                "symbole": "S_0",
+                "sens": "Prix actuel de l'action sous-jacente"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Si une action vaut S0 = 100 $, le Put vaut p0 = 4 $, et la valeur présente du Strike vaut 98 $, combien doit valoir le Call c0 (sans arbitrage) ?",
+            "options": [
+              "6 $ (car 6 + 98 = 4 + 100 = 104 $)",
+              "2 $"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Impeccable ! c0 = p0 + S0 - PV(X) = 4 + 100 - 98 = 6 $. Un classique incontournable du CFA L1 !"
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les dérivés servent à couvrir un risque (hedging) ou spéculer. La Parité Put-Call relie le prix d'un Call, d'un Put, de l'action et d'une obligation sans risque via le principe de non-arbitrage.",
+        "points_cles": [
+          "Forward = de gré à gré (OTC, risque de contrepartie) ; Future = standardisé en bourse (chambre de compensation, appels de marge quotidiens).",
+          "Payoff à l'échéance : Call = max(0, ST - X) ; Put = max(0, X - ST).",
+          "Put-Call Parity (options européennes) : c + PV(X) = p + S.",
+          "La valeur d'un Forward à l'initiation (t=0) est toujours ZÉRO (c'est le prix F0 qui est fixé)."
+        ],
+        "formules_latex": [
+          {
+            "label": "Parité Put-Call",
+            "latex": "c_0 + \\frac{X}{(1+r)^T} = p_0 + S_0"
+          },
+          {
+            "label": "Payoff Call / Put à l'échéance",
+            "latex": "c_T = \\max(0, S_T - X), \\quad p_T = \\max(0, X - S_T)"
+          }
+        ],
+        "piege_cfa": "Ne confonds jamais le PRIX d'un Forward (fixé à t=0 pour toute la durée) et sa VALEUR (égale à 0 à l'initiation, puis évolue avec le marché)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s8-lm3-q1",
+          "difficulte": "medium",
+          "enonce": "S0 = 50 $, PV(X) = 48 $, Call c0 = 5 $. Selon la Parité Put-Call (options européennes), quel doit être le prix du Put p0 ?",
+          "choix": [
+            "3 $",
+            "7 $",
+            "2 $"
+          ],
+          "reponse_index": 0,
+          "explication": "p0 = c0 + PV(X) - S0 = 5 + 48 - 50 = 3 $."
+        },
+        {
+          "id": "s8-lm3-q2",
+          "difficulte": "easy",
+          "enonce": "Quelle est la valeur d'un contrat Forward au moment exact de sa signature (t = 0) ?",
+          "choix": [
+            "Égale au prix Spot S0",
+            "Zéro (0 $)",
+            "Égale au Strike X"
+          ],
+          "reponse_index": 1,
+          "explication": "Aucun argent ne change de main à la signature d'un Forward : sa valeur initiale est nulle."
+        },
+        {
+          "id": "s8-lm3-q3",
+          "difficulte": "easy",
+          "enonce": "Tu achètes une option PUT avec Strike X = 100 $ en payant une prime de 5 $. À l'échéance, l'action vaut 85 $. Quel est ton profit net ?",
+          "choix": [
+            "+15 $",
+            "+10 $",
+            "-5 $"
+          ],
+          "reponse_index": 1,
+          "explication": "Payoff = max(0, 100 - 85) = 15 $. Moins la prime de 5 $ payée au départ → profit net = +10 $."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Les Options (Call & Put) expliquées en 30 secondes comme une assurance auto 🚗",
+        "script_reel_30s": "0-4s (Hook) : Les options en bourse font peur, mais tu connais déjà le principe : c'est une assurance !\n4-14s (Put) : Un PUT, c'est une assurance anti-krach : tu paies une petite prime pour avoir le droit de vendre ton action à un prix garanti si elle s'effondre.\n14-24s (Call) : Un CALL, c'est un ticket de réservation : tu paies une prime pour avoir le droit d'acheter moins cher si l'action explose.\n24-30s (CTA) : L'acheteur limite sa perte à la prime, mais le vendeur prend le gros risque. Enregistre ce Reel !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Call & Put expliqués simple 🚗",
+            "texte": "Les options démystifiées en 4 slides (CFA Level 1)."
+          },
+          {
+            "slide": 2,
+            "titre": "Option CALL = Pari haussier",
+            "texte": "Droit d'ACHETER à un prix fixé (Strike)."
+          },
+          {
+            "slide": 3,
+            "titre": "Option PUT = Assurance baisse",
+            "texte": "Droit de VENDRE à un prix fixé (Strike)."
+          },
+          {
+            "slide": 4,
+            "titre": "La formule secrète",
+            "texte": "Put-Call Parity : Call + Cash(X) = Put + Action."
+          }
+        ],
+        "caption_hashtags": "#options #call #put #derives #cfa #bourse"
+      }
+    },
+    {
+      "id": "s8-lm4-alternatives",
+      "titre": "Investissements Alternatifs : Private Equity, Hedge Funds & Crypto",
+      "sous_titre": "Alternative Investments LM 1 à 7 • Frais 2 & 20, High-Water Mark & Immobilier",
+      "niveau": 4,
+      "xp_reward": 55,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S8/PF Management/1.pptx",
+        "S8/PF Management/2.pptx",
+        "S8/PF Management/3.pptx",
+        "S8/PF Management/6.pptx",
+        "S8/PF Management/7.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "GP / LP",
+          "definition": "General Partner (le gérant qui pilote le fonds) vs Limited Partners (les investisseurs qui apportent le capital, responsabilité limitée)."
+        },
+        {
+          "terme": "Frais « 2 and 20 »",
+          "definition": "Structure classique des Hedge Funds / Private Equity : 2 % de frais de gestion fixes + 20 % des profits réalisés."
+        },
+        {
+          "terme": "High-Water Mark",
+          "definition": "Protection pour l'investisseur : le gérant ne touche ses 20 % de bonus que s'il dépasse son PLUS HAUT niveau historique précédent !"
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Au-delà des actions/obligations",
+          "titre": "C'est quoi les Investissements Alternatifs ?",
+          "type": "intuition",
+          "explication": "Tout ce qui sort des actions et obligations cotées classiques : Private Equity (entreprises non cotées / Venture Capital), Immobilier (REITs), Matières premières, Hedge Funds et Actifs numériques (Crypto).",
+          "etapes": [
+            "Avantages : forte diversification (faible corrélation avec la bourse), protection potentielle contre l'inflation (immobilier, matières premières).",
+            "Inconvénients : faible liquidité (capital bloqué plusieurs années), frais élevés (« 2 & 20 »), valorisations moins transparentes."
+          ],
+          "a_retenir": "La « Courbe en J » (J-Curve) en Private Equity : les rendements sont souvent négatifs au début (frais + investissements) avant de décoller lors des reventes !"
+        },
+        {
+          "badge": "Slide 2 • Le piège de calcul favori",
+          "titre": "Hurdle Rate & High-Water Mark (Hedge Funds)",
+          "type": "exemple",
+          "explication": "Pour éviter de payer 20 % de bonus sur de la performance médiocre ou sur un simple rattrapage après une perte, les investisseurs exigent deux garde-fous :",
+          "etapes": [
+            "Hurdle Rate (seuil de déclenchement, ex: 8 %) : le gérant ne prend ses 20 % que s'il dépasse 8 % de rendement.",
+            "High-Water Mark (HWM) : si ton fonds passe de 100 M$ à 80 M$ l'an 1, puis remonte à 95 M$ l'an 2, le gérant touche ZÉRO bonus l'an 2 car il n'a pas encore dépassé son record de 100 M$ !"
+          ],
+          "mini_defi": {
+            "question": "Un Hedge Fund démarre à 100 M$, chute à 85 M$ l'année 1, puis remonte à 98 M$ l'année 2. Avec un High-Water Mark, le gérant touche-t-il des frais de performance (20 %) l'année 2 ?",
+            "options": [
+              "Non (0 $), car 98 M$ reste sous le record précédent de 100 M$.",
+              "Oui, sur les +13 M$ de rebond."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Le High-Water Mark t'évite de payer deux fois des frais de performance pour la même hausse."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Les actifs alternatifs (Private Equity, Immobilier, Hedge Funds, Matières premières, Digital Assets) offrent diversification mais moins de liquidité et des frais complexes (2 & 20, Hurdle Rate, High-Water Mark).",
+        "points_cles": [
+          "GP gère le fonds ; LP apporte le capital (responsabilité limitée à sa mise).",
+          "Frais 2 & 20 : 2 % gestion annuelle + 20 % surperformance (protégée par Hurdle Rate & High-Water Mark).",
+          "Private Equity : effet « Courbe en J » (pertes initiales dues aux frais avant les sorties profitables).",
+          "Clause Clawback : oblige le GP à rendre un trop-perçu de bonus si les derniers deals du fonds perdent de l'argent."
+        ],
+        "formules_latex": [
+          {
+            "label": "Frais totaux Hedge Fund (sans hurdle)",
+            "latex": "\\text{Frais} = 2\\% \\cdot \\text{AUM} + 20\\% \\cdot \\max(0, \\text{Gain net})"
+          }
+        ],
+        "piege_cfa": "En Private Equity, les frais de gestion (2 %) se calculent sur le capital ENGAGÉ (Committed Capital), pas seulement sur le capital déjà investi !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s8-lm4-q1",
+          "difficulte": "easy",
+          "enonce": "À quoi sert un « High-Water Mark » dans un Hedge Fund ?",
+          "choix": [
+            "Empêcher le gérant de toucher un bonus tant qu'il n'a pas effacé les pertes précédentes",
+            "Garantir un rendement minimum de 10 %",
+            "Supprimer les frais de gestion fixes de 2 %"
+          ],
+          "reponse_index": 0,
+          "explication": "Le High-Water Mark garantit que l'investisseur ne paie pas de commission de performance sur un simple rebond après perte."
+        },
+        {
+          "id": "s8-lm4-q2",
+          "difficulte": "medium",
+          "enonce": "En Private Equity, sur quelle base sont généralement calculés les frais de gestion annuels de 2 % ?",
+          "choix": [
+            "Sur le capital engagé (Committed Capital)",
+            "Uniquement sur les profits distribués",
+            "Sur la valeur liquidative quotidienne"
+          ],
+          "reponse_index": 0,
+          "explication": "Contrairement aux Hedge Funds (AUM), les fonds de Private Equity facturent leurs frais de gestion sur le capital engagé total."
+        },
+        {
+          "id": "s8-lm4-q3",
+          "difficulte": "easy",
+          "enonce": "Que décrit la « Courbe en J » (J-Curve) typique d'un fonds de Private Equity ?",
+          "choix": [
+            "Des rendements négatifs les premières années suivis de forts gains lors des reventes",
+            "Une baisse continue jusqu'à zéro",
+            "Un rendement constant chaque trimestre"
+          ],
+          "reponse_index": 0,
+          "explication": "Au début, les frais et les investissements pèsent sur le TRI avant que les sorties (IPO/reventes) fassent décoller la courbe."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Comment les gérants de Hedge Funds gagnent des millions grâce à la règle du « 2 et 20 » 💰",
+        "script_reel_30s": "0-4s (Hook) : Tu te demandes comment les patrons de Hedge Funds deviennent milliardaires ? C'est la formule du « 2 et 20 ».\n4-14s (Explication) : Ils prennent 2 % de frais fixes chaque année sur l'argent géré — quoi qu'il arrive — PLUS 20 % des profits générés.\n14-24s (Protection) : Heureusement, les pros ajoutent un High-Water Mark : si le fonds perd de l'argent, zéro bonus tant que le record précédent n'est pas battu.\n24-30s (CTA) : En finance, les frais composés mangent vite ton rendement. Regarde toujours la structure de frais ! Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "La règle du « 2 et 20 » 💰",
+            "texte": "Comment fonctionnent les frais des Hedge Funds et du Private Equity."
+          },
+          {
+            "slide": 2,
+            "titre": "2 % fixes + 20 % des gains",
+            "texte": "Frais élevés censés rémunérer un talent rare (Alpha)."
+          },
+          {
+            "slide": 3,
+            "titre": "Le garde-fou : High-Water Mark",
+            "texte": "Pas de bonus sur un simple rattrapage après une chute."
+          },
+          {
+            "slide": 4,
+            "titre": "Pour ton portefeuille",
+            "texte": "Compare toujours les frais : 0,05 % sur un ETF vs 2 % en gestion active !"
+          }
+        ],
+        "caption_hashtags": "#hedgefund #privateequity #alternatifs #cfa #finance"
+      }
+    }
+  ],
+  "stats_extraction": {
+    "pptx": 23,
+    "docx": 0,
+    "pdf": 0,
+    "doublons_ignores": 0
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "module_id": "s7-fixed-income",
+  "module": "Fixed Income",
+  "module_fr": "Revenu Fixe & Obligations",
+  "ordre": 6,
+  "icone": "landmark",
+  "couleur": "#06B6D4",
+  "poids_cfa": "11–14 %",
+  "dossier_source": "S7",
+  "concepts": [
+    {
+      "id": "s7-lm1-bond-basics",
+      "titre": "Anatomie d'une Obligation & Prix vs Taux",
+      "sous_titre": "LM 1 à 6 • Coupon, Nominal, Par/Premium/Discount & YTM",
+      "niveau": 1,
+      "xp_reward": 55,
+      "duree_estimee_min": 4,
+      "source_files": [
+        "S7/1.pptx",
+        "S7/2.pptx",
+        "S7/6.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Obligation (Bond)",
+          "definition": "Un prêt que TU fais à un État ou une entreprise : ils te versent des intérêts réguliers (coupons) et te remboursent ton capital (nominal) à l'échéance."
+        },
+        {
+          "terme": "Coupon",
+          "definition": "L'intérêt fixe versé chaque année ou semestre (ex: 5 % sur 1 000 $ = 50 $/an)."
+        },
+        {
+          "terme": "YTM (Yield to Maturity)",
+          "definition": "Le rendement annuel réel que tu obtiens si tu achètes l'obligation aujourd'hui et la gardes jusqu'au bout."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "La balançoire magique : quand les taux montent, les prix BAISSENT !",
+          "type": "analogie",
+          "explication": "C'est LA règle n°1 du marché obligataire qui surprend tous les débutants : le prix d'une obligation et les taux d'intérêt bougent TOUJOURS en sens inverse !",
+          "analogie": "Tu détiens une vieille obligation qui paie 3 % de coupon. Demain, les taux grimpent et les nouvelles obligations paient 6 %. Plus personne ne veut acheter ta vieille obligation à 100 $ : tu es obligé de baisser son prix (ex: à 85 $) pour la revendre !",
+          "a_retenir": "Taux ↑ ⇒ Prix obligation ↓. Taux ↓ ⇒ Prix obligation ↑."
+        },
+        {
+          "badge": "Slide 2 • Pair, Prime ou Décote ?",
+          "titre": "Lire le prix d'une obligation en 3 secondes",
+          "type": "exemple",
+          "explication": "Compare simplement le taux de coupon de ton obligation au rendement actuel du marché (YTM) :",
+          "etapes": [
+            "Coupon = YTM → Prix = 100 % du nominal (au PAIR / Par).",
+            "Coupon > YTM → ton obligation paie mieux que le marché → elle se vend PLUS cher que 100 % (à PRIME / Premium).",
+            "Coupon < YTM → ton obligation paie moins bien → elle se vend MOINS cher que 100 % (à DÉCOTE / Discount)."
+          ],
+          "mini_defi": {
+            "question": "Une obligation paie un coupon de 4 %, alors que les taux du marché (YTM) pour le même risque sont à 6 %. Se négocie-t-elle au-dessus ou en dessous de sa valeur nominale ?",
+            "options": [
+              "En dessous (à décote / Discount), car son coupon de 4 % est moins attractif que 6 %.",
+              "Au-dessus (à prime / Premium)."
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Coupon (4 %) < YTM (6 %) ⇒ prix < nominal (Discount)."
+          }
+        },
+        {
+          "badge": "Slide 3 • La formule de valorisation",
+          "titre": "Comment calcule-t-on le prix exact d'une obligation ?",
+          "type": "formule",
+          "explication": "C'est simplement la somme actualisée de tous ses futurs coupons + le remboursement final (Nominal FV) :",
+          "formule": {
+            "label": "Prix d'une obligation à taux fixe",
+            "latex": "P = \\sum_{t=1}^{N} \\frac{\\text{Coupon}}{(1 + r)^t} + \\frac{\\text{FV}}{(1 + r)^N}",
+            "legende": [
+              {
+                "symbole": "Coupon",
+                "sens": "Intérêt versé à chaque période"
+              },
+              {
+                "symbole": "FV",
+                "sens": "Valeur nominale remboursée à la fin (souvent 100 ou 1 000 $)"
+              },
+              {
+                "symbole": "r",
+                "sens": "Taux de rendement du marché (YTM par période)"
+              }
+            ]
+          },
+          "a_retenir": "À l'approche de l'échéance, le prix de toute obligation (sans défaut) revient progressivement vers 100 % du nominal (« Pull to Par »)."
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Une obligation est un titre de dette dont le prix varie en sens inverse des taux d'intérêt. Son prix égale la valeur actualisée de ses coupons et de son principal.",
+        "points_cles": [
+          "Relation inverse : Taux ↑ ⇒ Prix ↓ (et inversement).",
+          "Coupon > YTM → Premium ; Coupon = YTM → Par ; Coupon < YTM → Discount.",
+          "Full Price (Dirty) = Flat Price (Clean) + Intérêts courus (Accrued Interest).",
+          "Obligation Callable (rachetable par l'émetteur) vaut MOINS cher qu'une obligation normale ; Putable vaut PLUS cher."
+        ],
+        "formules_latex": [
+          {
+            "label": "Prix d'une obligation",
+            "latex": "P = \\sum_{t=1}^{N} \\frac{C}{(1+r)^t} + \\frac{\\text{FV}}{(1+r)^N}"
+          }
+        ],
+        "piege_cfa": "Sur les marchés, le prix affiché est le Flat Price (Clean), mais ce que tu PAIE réellement à l'acheteur est le Full Price (Clean + intérêts courus depuis le dernier coupon)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s7-lm1-q1",
+          "difficulte": "easy",
+          "enonce": "Une obligation a un coupon de 7 % et un rendement à l'échéance (YTM) de 5 %. Comment se négocie-t-elle ?",
+          "choix": [
+            "À prime (au-dessus du pair)",
+            "Au pair",
+            "À décote (en dessous du pair)"
+          ],
+          "reponse_index": 0,
+          "explication": "Comme Coupon (7 %) > YTM (5 %), l'obligation est plus généreuse que le marché et se vend donc au-dessus du pair (Premium)."
+        },
+        {
+          "id": "s7-lm1-q2",
+          "difficulte": "medium",
+          "enonce": "Si la Banque Centrale remonte brutalement les taux d'intérêt, que se passe-t-il pour le prix des obligations existantes à taux fixe ?",
+          "choix": [
+            "Leur prix augmente",
+            "Leur prix baisse",
+            "Leur prix ne bouge pas"
+          ],
+          "reponse_index": 1,
+          "explication": "Relation inverse fondamentale : hausse des taux = actualisation plus forte = baisse du prix des obligations existantes."
+        },
+        {
+          "id": "s7-lm1-q3",
+          "difficulte": "medium",
+          "enonce": "Par rapport à une obligation classique identique, une obligation « Callable » (rachetable par l'émetteur avant l'échéance) offre généralement :",
+          "choix": [
+            "Un rendement (YTM) plus élevé et un prix plus bas",
+            "Un prix plus élevé et un rendement plus bas",
+            "Exactement le même prix"
+          ],
+          "reponse_index": 0,
+          "explication": "L'option de rachat avantage l'émetteur (qui rappellera la dette si les taux baissent) : l'investisseur exige donc un prix plus bas (rendement plus élevé)."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Pourquoi les obligations « sans risque » ont chuté de 20 % quand les taux ont monté 📉",
+        "script_reel_30s": "0-4s (Hook) : Beaucoup ont cru que les obligations étaient sans risque… jusqu'à voir leur ETF obligataire chuter quand les taux ont grimpé.\n4-14s (Explication) : Imagine une obligation qui paie 2 %. Si demain les taux passent à 5 %, personne ne veut racheter ton vieux 2 % au prix fort.\n14-24s (Règle) : Tu dois brader son prix pour que son rendement rejoigne 5 %. C'est la balançoire : Taux ↑ = Prix ↓ !\n24-30s (CTA) : L'inverse est aussi vrai quand les taux baissent. Enregistre ce Reel pour comprendre les obligations !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "La balançoire des obligations ⚖️",
+            "texte": "Pourquoi le prix d'une obligation baisse quand les taux montent."
+          },
+          {
+            "slide": 2,
+            "titre": "L'exemple simple",
+            "texte": "Ton obligation paie 2 %, le marché paie 5 % → ton prix doit baisser."
+          },
+          {
+            "slide": 3,
+            "titre": "Pair, Prime, Décote",
+            "texte": "Coupon > Taux → Prime. Coupon < Taux → Décote."
+          },
+          {
+            "slide": 4,
+            "titre": "À retenir",
+            "texte": "Si tu gardes jusqu'à l'échéance sans défaut, tu récupères toujours 100 % du nominal."
+          }
+        ],
+        "caption_hashtags": "#obligations #fixedincome #taux #cfa #finance #bourse"
+      }
+    },
+    {
+      "id": "s7-lm2-duration-convexity",
+      "titre": "Risque de Taux : Duration & Convexité",
+      "sous_titre": "LM 10, 11 & 12 • Mesurer la sensibilité d'une obligation aux taux",
+      "niveau": 2,
+      "xp_reward": 65,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S7/10.pptx",
+        "S7/11.pptx",
+        "S7/12.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Duration Modifiée (ModDur)",
+          "definition": "Le % approximatif dont le prix d'une obligation bouge lorsque les taux varient de 1 %."
+        },
+        {
+          "terme": "Convexité (Convexity)",
+          "definition": "La courbure « bonus » qui fait que ton obligation monte un peu PLUS que prévu quand les taux baissent, et baisse un peu MOINS que prévu quand les taux montent !"
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • L'intuition",
+          "titre": "La Duration : le thermomètre de sensibilité aux taux",
+          "type": "intuition",
+          "explication": "Si une obligation a une Duration Modifiée de 8, cela veut dire tout simplement : « si les taux montent de +1 %, son prix va chuter d'environ -8 % » (et si les taux baissent de -1 %, son prix grimpe de +8 % !).",
+          "etapes": [
+            "Plus l'échéance est LONGUE (ex: 30 ans vs 2 ans) → plus la Duration est grande (très sensible !).",
+            "Plus le coupon est FAIBLE (ex: zéro-coupon) → plus la Duration est grande (tu attends tout ton argent à la toute fin).",
+            "Plus le YTM de départ est BAS → plus la Duration est grande."
+          ],
+          "a_retenir": "Règle simple : échéance longue + petit coupon = grosse Duration = gros mouvements de prix !"
+        },
+        {
+          "badge": "Slide 2 • La formule star du CFA",
+          "titre": "Estimer la variation de prix avec Duration + Convexité",
+          "type": "formule",
+          "explication": "Pour les petits mouvements de taux, la Duration suffit. Pour les gros mouvements, on ajoute la Convexité (toujours positive pour une obligation classique) :",
+          "formule": {
+            "label": "Variation approximative du prix obligataire",
+            "latex": "\\%\\Delta P \\approx -\\text{ModDur} \\cdot \\Delta y + \\frac{1}{2} \\cdot \\text{Convexity} \\cdot (\\Delta y)^2",
+            "legende": [
+              {
+                "symbole": "ModDur",
+                "sens": "Duration Modifiée (sensibilité linéaire, avec signe MOINS devant !)"
+              },
+              {
+                "symbole": "Δy",
+                "sens": "Variation du taux en décimal (ex: +1 % → +0,01 ; -0,5 % → -0,005)"
+              },
+              {
+                "symbole": "Convexity",
+                "sens": "Effet de courbure : toujours un BONUS positif pour une obligation sans option"
+              }
+            ]
+          },
+          "mini_defi": {
+            "question": "Une obligation a ModDur = 6 et Convexity = 50. Si les taux montent de +1 % (Δy = +0,01), quel est son %ΔP approximatif ?",
+            "options": [
+              "-5,75 % (-6 % + 0,5 × 50 × 0,0001 = -6 % + 0,25 %)",
+              "+6,25 %"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Magnifique ! La duration donne -6 %, et la convexité amortit la chute de +0,25 % → -5,75 % !"
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "La Duration Modifiée mesure la sensibilité linéaire d'une obligation aux variations de taux ; la Convexité corrige la courbure et joue en faveur de l'investisseur sur les obligations classiques.",
+        "points_cles": [
+          "Duration plus élevée si : maturité ↑, coupon ↓, YTM ↓.",
+          "Macaulay Duration d'une obligation zéro-coupon = exactement sa maturité !",
+          "Convexité positive : le prix monte PLUS quand les taux baissent qu'il ne baisse quand les taux montent.",
+          "Une obligation Callable peut avoir une convexité NÉGATIVE quand les taux baissent (prix plafonné au call price)."
+        ],
+        "formules_latex": [
+          {
+            "label": "Effet Duration + Convexité",
+            "latex": "\\%\\Delta P \\approx -\\text{ModDur} \\cdot \\Delta y + \\frac{1}{2}\\text{Conv}(\\Delta y)^2"
+          },
+          {
+            "label": "Lien ModDur & MacDur",
+            "latex": "\\text{ModDur} = \\frac{\\text{MacDur}}{1 + y/m}"
+          }
+        ],
+        "piege_cfa": "Ne jamais oublier le facteur 1/2 devant Convexity × (Δy)² et bien convertir Δy en décimal (1 % = 0,01) !"
+      },
+      "questions_qcm": [
+        {
+          "id": "s7-lm2-q1",
+          "difficulte": "medium",
+          "enonce": "Parmi ces 3 obligations de même maturité (10 ans), laquelle a la Duration la plus ÉLEVÉE ?",
+          "choix": [
+            "Obligation zéro-coupon (0 %)",
+            "Obligation à coupon 4 %",
+            "Obligation à coupon 8 %"
+          ],
+          "reponse_index": 0,
+          "explication": "Plus le coupon est faible, plus la totalité des cash-flows est reçue tard : la zéro-coupon a donc toujours la plus haute duration."
+        },
+        {
+          "id": "s7-lm2-q2",
+          "difficulte": "medium",
+          "enonce": "Une obligation a ModDur = 7 et Convexity = 60. Les taux baissent de 1 % (Δy = -0,01). Quelle est la variation de prix estimée ?",
+          "choix": [
+            "+7,30 %",
+            "+6,70 %",
+            "-7,30 %"
+          ],
+          "reponse_index": 0,
+          "explication": "%ΔP = -7 × (-0,01) + 0,5 × 60 × (-0,01)² = +7 % + 0,30 % = +7,30 %."
+        },
+        {
+          "id": "s7-lm2-q3",
+          "difficulte": "hard",
+          "enonce": "Quelle obligation peut présenter une convexité NÉGATIVE lorsque les taux d'intérêt baissent fortement ?",
+          "choix": [
+            "Une obligation d'État zéro-coupon",
+            "Une obligation Callable (rachetable par l'émetteur)",
+            "Une obligation Putable"
+          ],
+          "reponse_index": 1,
+          "explication": "Quand les taux baissent, l'émetteur risque de racheter l'obligation au prix de rappel : son potentiel de hausse est plafonné (convexité négative)."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Comment les gérants obligataires savent EXACTEMENT combien ils vont gagner si la Fed baisse les taux 🎯",
+        "script_reel_30s": "0-4s (Hook) : La Fed baisse les taux de 1 % : comment savoir si ton ETF obligataire va faire +2 % ou +15 % ? Regarde la Duration.\n4-14s (Règle) : C'est ultra simple : une Duration de 10 veut dire qu'une baisse de taux de 1 % fait monter ton obligation d'environ +10 % !\n14-24s (Nuance) : Les obligations courtes (2 ans) bougent peu. Les obligations longues (20–30 ans) sont des fusées sensibles aux taux.\n24-30s (CTA) : Avant d'acheter un ETF obligataire, vérifie toujours sa Duration. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "La Duration expliquée en 30 sec 🎯",
+            "texte": "Le chiffre clé pour choisir un ETF obligataire."
+          },
+          {
+            "slide": 2,
+            "titre": "La règle magique",
+            "texte": "Variation du prix ≈ -Duration × Variation des taux."
+          },
+          {
+            "slide": 3,
+            "titre": "Courte vs Longue Duration",
+            "texte": "Duration 2 = défensif. Duration 15 = fort pari sur la baisse des taux."
+          },
+          {
+            "slide": 4,
+            "titre": "Bonus : la Convexité",
+            "texte": "Sur une obligation classique, elle joue toujours en ta faveur !"
+          }
+        ],
+        "caption_hashtags": "#obligations #duration #taux #cfa #etf #finance"
+      }
+    },
+    {
+      "id": "s7-lm3-credit-securitization",
+      "titre": "Risque de Crédit, Spreads & Titrisation (ABS / MBS)",
+      "sous_titre": "LM 14 à 19 • Investment Grade vs High Yield, ABS & Risque de prépaiement",
+      "niveau": 3,
+      "xp_reward": 60,
+      "duree_estimee_min": 5,
+      "source_files": [
+        "S7/14.pptx",
+        "S7/16.pptx",
+        "S7/17.pptx",
+        "S7/18.pptx",
+        "S7/19.pptx",
+        "S7/Produits structurés.pptx"
+      ],
+      "lexique": [
+        {
+          "terme": "Spread de crédit",
+          "definition": "Le supplément de rendement exigé au-dessus d'une obligation d'État sans risque pour compenser le risque que l'entreprise fasse défaut."
+        },
+        {
+          "terme": "Investment Grade vs High Yield",
+          "definition": "Investment Grade = notes solides (AAA à BBB-). High Yield (« Junk Bonds ») = notes BB+ et moins (plus risquées, coupons plus gros)."
+        },
+        {
+          "terme": "Titrisation (ABS / MBS)",
+          "definition": "Regrouper des milliers de prêts (auto = ABS, hypothèques = MBS) dans une entité séparée (SPE) pour les découper en tranches de risque."
+        }
+      ],
+      "lecon_slides": [
+        {
+          "badge": "Slide 1 • Le risque de défaut",
+          "titre": "Comment calcule-t-on la perte attendue sur une dette ?",
+          "type": "formule",
+          "explication": "Si une entreprise fait faillite, tu ne perds pas forcément 100 % : tu récupères souvent une partie (Taux de recouvrement). Le risque de crédit se résume en 1 multiplication :",
+          "formule": {
+            "label": "Perte attendue (Expected Loss)",
+            "latex": "\\text{Expected Loss} = \\text{POD} \\times \\text{LGD} = \\text{POD} \\times (1 - \\text{Recovery Rate})",
+            "legende": [
+              {
+                "symbole": "POD",
+                "sens": "Probabilité de défaut (ex: 2 % de chances de faillite)"
+              },
+              {
+                "symbole": "LGD",
+                "sens": "Loss Given Default = % perdu SI défaut (= 1 - taux de recouvrement)"
+              }
+            ]
+          },
+          "a_retenir": "Les obligations garanties (Senior Secured) ont le taux de recouvrement le plus élevé, et les dettes subordonnées le plus faible."
+        },
+        {
+          "badge": "Slide 2 • Titrisation & Risque de prépaiement",
+          "titre": "MBS (Hypothèques) : Contraction vs Extension Risk",
+          "type": "piege",
+          "explication": "Dans un MBS (panier de prêts immobiliers), les propriétaires ont le droit de rembourser leur prêt plus tôt s'ils refinancent. Ça crée deux risques symétriques pour l'investisseur :",
+          "etapes": [
+            "Si les taux BAISSENT → tout le monde refinance vite → tu récupères ton cash trop tôt et dois le replacer à taux bas = Risque de CONTRACTION.",
+            "Si les taux MONTENT → personne ne refinance → ton argent reste coincé longtemps à un vieux taux faible = Risque d'EXTENSION."
+          ],
+          "mini_defi": {
+            "question": "Quand les taux hypothécaires chutent fortement, quel risque frappe les détenteurs de MBS ?",
+            "options": [
+              "Risque de contraction (remboursements anticipés plus rapides que prévu)",
+              "Risque d'extension"
+            ],
+            "bonne_reponse": 0,
+            "feedback": "Exact ! Taux ↓ ⇒ refinancements ↑ ⇒ durée de vie qui se contracte (Contraction Risk)."
+          }
+        }
+      ],
+      "fiche_technique": {
+        "resume": "Le risque de crédit combine probabilité de défaut (POD) et perte en cas de défaut (LGD). La titrisation (ABS/MBS) isole un pool de créances via une SPE pour créer des tranches senior/subordonnées.",
+        "points_cles": [
+          "Investment Grade : ≥ BBB- (S&P) / Baa3 (Moody's). High Yield : ≤ BB+ / Ba1.",
+          "Spread ≈ POD × LGD (en première approximation annuelle).",
+          "SPE (Special Purpose Entity) : « bankruptcy-remote » (protégée si la banque d'origine fait faillite).",
+          "MBS : taux ↓ ⇒ Contraction risk ; taux ↑ ⇒ Extension risk."
+        ],
+        "formules_latex": [
+          {
+            "label": "Perte attendue (Crédit)",
+            "latex": "\\text{EL} = \\text{POD} \\times (1 - \\text{RR})"
+          }
+        ],
+        "piege_cfa": "En cas de faillite de la banque qui a créé le MBS/ABS, les créanciers de la banque ne peuvent PAS saisir les actifs de la SPE (« bankruptcy-remote »)."
+      },
+      "questions_qcm": [
+        {
+          "id": "s7-lm3-q1",
+          "difficulte": "easy",
+          "enonce": "Une obligation a une probabilité de défaut (POD) de 3 % et un taux de recouvrement estimé de 40 %. Quelle est la perte attendue (Expected Loss) ?",
+          "choix": [
+            "1,20 %",
+            "1,80 %",
+            "3,00 %"
+          ],
+          "reponse_index": 1,
+          "explication": "LGD = 1 - 0,40 = 60 %. Expected Loss = 3 % × 60 % = 1,80 %."
+        },
+        {
+          "id": "s7-lm3-q2",
+          "difficulte": "easy",
+          "enonce": "À partir de quelle note S&P une obligation passe-t-elle dans la catégorie High Yield (« Junk Bond ») ?",
+          "choix": [
+            "AAA",
+            "BBB-",
+            "BB+ et en dessous"
+          ],
+          "reponse_index": 2,
+          "explication": "BBB- est la dernière marche Investment Grade ; BB+ et moins sont classés High Yield."
+        },
+        {
+          "id": "s7-lm3-q3",
+          "difficulte": "medium",
+          "enonce": "Quel est le rôle principal d'une SPE (Special Purpose Entity) dans une titrisation ABS/MBS ?",
+          "choix": [
+            "Isoler légalement les créances pour les protéger d'une faillite de la banque d'origine",
+            "Garantir un rendement sans risque par l'État",
+            "Éviter de payer des coupons"
+          ],
+          "reponse_index": 0,
+          "explication": "La SPE est juridiquement indépendante (bankruptcy-remote), ce qui permet aux tranches seniors d'obtenir une meilleure note de crédit que la banque elle-même."
+        }
+      ],
+      "angle_instagram": {
+        "hook_2s": "Les « Junk Bonds » expliqués en 30 secondes (et pourquoi certains les adorent) 💣",
+        "script_reel_30s": "0-4s (Hook) : On les appelle les « obligations pourries » (Junk Bonds), mais elles paient souvent 7 à 9 % par an. C'est quoi le piège ?\n4-14s (Explication) : Les agences notent les entreprises de AAA (ultra solide) à D (faillite). Sous BBB-, on passe en High Yield.\n14-24s (Compromis) : L'entreprise est plus endettée, donc elle t'offre un « spread de crédit » bien plus gros pour compenser le risque de défaut.\n24-30s (CTA) : Plus le taux promis est élevé, plus tu dois vérifier la solidité de l'emprunteur. Enregistre !",
+        "slides_carrousel": [
+          {
+            "slide": 1,
+            "titre": "Investment Grade vs Junk Bonds 💣",
+            "texte": "Décoder les notes de crédit (AAA à D) comme au CFA."
+          },
+          {
+            "slide": 2,
+            "titre": "La frontière magique : BBB-",
+            "texte": "Au-dessus = solide (Investment Grade). En dessous = High Yield."
+          },
+          {
+            "slide": 3,
+            "titre": "Le Spread de Crédit",
+            "texte": "Le bonus de rendement qui rémunère le risque de faillite."
+          },
+          {
+            "slide": 4,
+            "titre": "Attention aux récessions",
+            "texte": "En crise, les spreads High Yield s'écartent fortement et les prix chutent."
+          }
+        ],
+        "caption_hashtags": "#credit #junkbonds #obligations #cfa #finance"
+      }
+    }
+  ],
+  "stats_extraction": {
+    "pptx": 20,
+    "docx": 0,
+    "pdf": 0,
+    "doublons_ignores": 0
+  }
+}
