@@ -40,8 +40,8 @@ OUTPUT_DIR = ROOT / "output"
 FPS = 30
 WIDTH = 1080
 HEIGHT = 1920
-VOICE = "fr-FR-RemyMultilingualNeural"
-VOICE_RATE = "+12%"
+VOICE = "fr-CA-AntoineNeural"
+VOICE_RATE = "+10%"
 SCENE_GAP_SEC = 0.22
 FINAL_TAIL_SEC = 0.65
 SAMPLE_RATE = 48000
@@ -351,6 +351,11 @@ async def render_reel(reel_spec: dict[str, Any], browser_page: Any) -> Path:
                         dly = find_word_time(words, rw.get("trigger_word", ""), fallback=0.35 + ri * 0.75)
                         rw["delay"] = dly
                         sfx_events.append((scene_start + dly, "pop"))
+                elif vis.get("type") == "timeline":
+                    for ti, item in enumerate(vis.get("items", [])):
+                        dly = find_word_time(words, item.get("trigger_word", ""), fallback=0.35 + ti * 0.75)
+                        item["delay"] = dly
+                        sfx_events.append((scene_start + dly, "pop"))
 
             scene["start"] = scene_start
             scene["end"] = scene_end
@@ -436,10 +441,18 @@ async def render_reel(reel_spec: dict[str, Any], browser_page: Any) -> Path:
 
 
 async def async_main() -> None:
-    parser = argparse.ArgumentParser(description="Générateur Reels CFA Quest — Système Surligneur")
-    parser.add_argument("--config", default=str(ROOT / "scripts_pilot.json"), help="Fichier JSON des storyboards")
+    global VOICE, VOICE_RATE, OUTPUT_DIR
+    parser = argparse.ArgumentParser(description="Générateur Reels — Système Surligneur")
+    parser.add_argument("--config", default=str(ROOT / "scripts_launch.json"), help="Fichier JSON des storyboards")
     parser.add_argument("--only", default=None, help="Générer uniquement un Reel spécifique par ID")
+    parser.add_argument("--voice", default=VOICE, help="Voix edge-tts (ex: fr-CA-AntoineNeural)")
+    parser.add_argument("--rate", default=VOICE_RATE, help="Débit vocal (ex: +10%)")
+    parser.add_argument("--out-dir", default=str(OUTPUT_DIR), help="Dossier de sortie")
     args = parser.parse_args()
+
+    VOICE = args.voice
+    VOICE_RATE = args.rate
+    OUTPUT_DIR = Path(args.out_dir)
 
     reels = json.loads(Path(args.config).read_text(encoding="utf-8"))
     if args.only:

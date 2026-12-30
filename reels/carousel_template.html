@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1350, initial-scale=1.0" />
+<title>Système Surligneur — Carrousel 4:5</title>
+<style>
+  :root {
+    --navy: #101426;
+    --cream: #F5F4EE;
+    --royal: #2537D8;
+    --yellow: #FDE047;
+    --white: #FFFFFF;
+    --ink: #101426;
+    --body-dark: #2B314A;
+    --muted-cream: #6E748C;
+    --muted-navy: #8C95B5;
+    --muted-royal: #B8C3FF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #slide {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    padding: 76px 84px 72px 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .theme-navy { background: var(--navy); color: var(--white); }
+  .theme-cream { background: var(--cream); color: var(--ink); }
+  .theme-royal { background: var(--royal); color: var(--white); }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.022;
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 6px 6px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 25px;
+    font-weight: 600;
+    z-index: 2;
+  }
+  .theme-navy .header { color: var(--muted-navy); }
+  .theme-cream .header { color: var(--muted-cream); }
+  .theme-royal .header { color: var(--muted-royal); }
+
+  .kicker {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .counter {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 44px;
+    z-index: 2;
+  }
+
+  .headline {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 84px;
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.034em;
+  }
+  .headline.size-xl { font-size: 94px; line-height: 1.05; }
+  .headline.size-md { font-size: 74px; line-height: 1.1; }
+
+  /* Full-block highlight (navy & royal) */
+  .hl-block {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 2px 16px 6px 16px;
+    border-radius: 6px;
+    margin: 2px -4px;
+  }
+
+  /* Half-height Stabilo highlight (cream) */
+  .hl-marker {
+    position: relative;
+    display: inline-block;
+    padding: 0 5px;
+    margin: 0 -2px;
+    z-index: 1;
+  }
+  .hl-marker::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 3px;
+    height: 44%;
+    background: var(--yellow);
+    border-radius: 3px;
+    z-index: -1;
+  }
+
+  .subcopy {
+    font-size: 38px;
+    line-height: 1.42;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    max-width: 880px;
+  }
+  .theme-navy .subcopy { color: #D8DDF0; }
+  .theme-cream .subcopy { color: var(--body-dark); }
+  .theme-royal .subcopy { color: #E4E8FF; }
+
+  .subcopy-bold {
+    font-size: 36px;
+    line-height: 1.38;
+    font-weight: 700;
+    color: var(--white);
+    margin-top: -16px;
+  }
+
+  /* Pure white editorial cards on cream (exact match to photo-1 & photo-2) */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 36px 40px;
+    box-shadow: 0 4px 20px rgba(16, 20, 38, 0.045);
+  }
+  .theme-navy .card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+  .theme-royal .card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: none;
+  }
+  .card-title {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--royal);
+    margin-bottom: 12px;
+    letter-spacing: -0.015em;
+  }
+  .theme-navy .card-title,
+  .theme-royal .card-title {
+    color: var(--yellow);
+  }
+  .card-body {
+    font-size: 34px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--body-dark);
+  }
+  .theme-navy .card-body,
+  .theme-royal .card-body {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* Inline small Stabilo marker inside card body (exact match to "sans impôt" in photo-1 slide 6) */
+  .hl-inline {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 0 4px;
+    z-index: 1;
+  }
+  .hl-inline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 42%;
+    background: var(--yellow);
+    border-radius: 2px;
+    z-index: -1;
+  }
+
+  /* Stat grid for numbers slide */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 36px 34px;
+    box-shadow: 0 4px 20px rgba(16, 20, 38, 0.045);
+  }
+  .stat-num {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 62px;
+    font-weight: 800;
+    color: var(--royal);
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+  }
+  .stat-label {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--body-dark);
+    line-height: 1.3;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+  }
+  .source {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .theme-navy .source { color: var(--yellow); opacity: 0.9; }
+  .theme-cream .source { color: var(--royal); opacity: 0.9; }
+  .theme-royal .source { color: var(--yellow); opacity: 0.95; }
+
+  .footnote {
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .theme-navy .footnote { color: var(--muted-navy); }
+  .theme-cream .footnote { color: var(--muted-cream); }
+  .theme-royal .footnote { color: var(--muted-royal); }
+</style>
+</head>
+<body>
+<div id="slide" class="theme-navy">
+  <div class="grain"></div>
+</div>
+<script>
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function fmtHeadline(txt, theme) {
+    const isCream = theme === 'cream';
+    return txt.replace(/\[\[(.*?)\]\]/g, (_, inner) => {
+      const t = inner.trim();
+      const chunks = t.length <= 18 ? [t] : t.split(/\s+/);
+      return chunks.map(c => isCream
+        ? `<span class="hl-marker">${esc(c)}</span>`
+        : `<span class="hl-block">${esc(c)}</span>`
+      ).join(' ');
+    }).replace(/\n/g, '<br/>');
+  }
+  function fmtInline(txt) {
+    return txt.replace(/\[\[(.*?)\]\]/g, (_, inner) => `<span class="hl-inline">${esc(inner)}</span>`)
+              .replace(/\n/g, '<br/>');
+  }
+
+  window.renderSlide = function(slide, idx, total) {
+    const root = document.getElementById('slide');
+    root.className = `theme-${slide.theme}`;
+
+    let bodyHtml = '';
+    if (slide.subcopy) {
+      bodyHtml += `<div class="subcopy">${fmtInline(slide.subcopy)}</div>`;
+    }
+    if (slide.subcopy_bold) {
+      bodyHtml += `<div class="subcopy-bold">${esc(slide.subcopy_bold)}</div>`;
+    }
+    if (slide.cards && slide.cards.length) {
+      bodyHtml += `<div class="cards">${slide.cards.map(c => `
+        <div class="card">
+          ${c.title ? `<div class="card-title">${esc(c.title)}</div>` : ''}
+          <div class="card-body">${fmtInline(c.body)}</div>
+        </div>
+      `).join('')}</div>`;
+    }
+    if (slide.stats && slide.stats.length) {
+      bodyHtml += `<div class="stats-grid">${slide.stats.map(st => `
+        <div class="stat-card">
+          <div class="stat-num">${esc(st.num)}</div>
+          <div class="stat-label">${esc(st.label)}</div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    const sizeCls = slide.headline_size === 'xl' ? 'size-xl' : (slide.headline_size === 'md' ? 'size-md' : '');
+    const footerHtml = `
+      <div class="footer">
+        ${slide.source ? `<div class="source">${esc(slide.source)}</div>` : ''}
+        ${slide.footnote ? `<div class="footnote">${esc(slide.footnote)}</div>` : ''}
+      </div>
+    `;
+
+    root.innerHTML = `
+      <div class="grain"></div>
+      <div class="header">
+        <div class="kicker">${esc(slide.kicker || '')}</div>
+        <div class="counter">${idx + 1}/${total}</div>
+      </div>
+      <div class="main">
+        <div class="headline ${sizeCls}">${fmtHeadline(slide.headline, slide.theme)}</div>
+        ${bodyHtml}
+      </div>
+      ${footerHtml}
+    `;
+  };
+</script>
+</body>
+</html>

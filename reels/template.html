@@ -616,20 +616,106 @@
     transform: scale(1.05);
   }
 
-  /* Editorial subtle footer */
-  .footer-note {
+  /* Storytelling timeline (L'histoire du jour) */
+  .timeline-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+  }
+  .tl-item {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 26px;
+    padding: 26px 34px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    box-shadow: 0 4px 18px rgba(16, 20, 38, 0.05);
+  }
+  .theme-navy .tl-item {
+    background: var(--navy-card);
+    color: var(--white);
+    border: 1.5px solid var(--navy-border);
+    box-shadow: none;
+  }
+  .theme-royal .tl-item {
+    background: var(--royal-card);
+    color: var(--white);
+    border: 1.5px solid var(--royal-border);
+    box-shadow: none;
+  }
+  .tl-item.danger {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .tl-date {
+    flex-shrink: 0;
+    min-width: 152px;
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 12px;
+    text-align: center;
+    background: rgba(37, 55, 216, 0.10);
+    color: var(--royal);
+    font-variant-numeric: tabular-nums;
+  }
+  .theme-navy .tl-date,
+  .theme-royal .tl-date,
+  .tl-item.danger .tl-date {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .tl-text-title {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1.18;
+    margin-bottom: 6px;
+  }
+  .tl-text-body {
+    font-size: 27px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--body-dark);
+  }
+  .theme-navy .tl-text-body,
+  .theme-royal .tl-text-body,
+  .tl-item.danger .tl-text-body {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  /* Source & AMF compliant editorial footer */
+  .footer-stack {
     position: absolute;
     left: 84px;
-    right: 120px;
-    bottom: 275px;
-    font-size: 21px;
-    font-weight: 500;
-    letter-spacing: 0.005em;
+    right: 110px;
+    bottom: 248px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     z-index: 35;
   }
-  .theme-navy .footer-note { color: var(--muted-navy); opacity: 0.78; }
-  .theme-cream .footer-note { color: var(--muted-cream); opacity: 0.85; }
-  .theme-royal .footer-note { color: var(--muted-royal); opacity: 0.85; }
+  .source-line {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .theme-navy .source-line { color: var(--yellow); opacity: 0.9; }
+  .theme-cream .source-line { color: var(--royal); opacity: 0.92; }
+  .theme-royal .source-line { color: var(--yellow); opacity: 0.95; }
+
+  .footer-note {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.005em;
+  }
+  .theme-navy .footer-note { color: var(--muted-navy); opacity: 0.82; }
+  .theme-cream .footer-note { color: var(--muted-cream); opacity: 0.88; }
+  .theme-royal .footer-note { color: var(--muted-royal); opacity: 0.88; }
 </style>
 </head>
 <body>
@@ -775,12 +861,28 @@
       `;
     }
 
+    if (visual.type === 'timeline') {
+      return `
+        <div class="timeline-stack">
+          ${visual.items.map((item, i) => `
+            <div class="tl-item ${item.danger ? 'danger' : ''} anim-item" data-delay="${item.delay ?? (0.3 + i * 0.7)}">
+              <div class="tl-date">${escapeHtml(item.date)}</div>
+              <div>
+                <div class="tl-text-title">${escapeHtml(item.title)}</div>
+                ${item.body ? `<div class="tl-text-body">${escapeHtml(item.body)}</div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     if (visual.type === 'cta') {
       return `
         <div style="display:flex; flex-direction:column; gap:26px;">
           ${visual.formula ? `
             <div class="callout-box anim-item" data-delay="0.25">
-              <div class="callout-tag">${escapeHtml(visual.formula_tag || 'Formule clé CFA')}</div>
+              <div class="callout-tag">${escapeHtml(visual.formula_tag || 'À retenir')}</div>
               <div class="callout-big" style="font-size:44px;">${escapeHtml(visual.formula)}</div>
             </div>
           ` : ''}
@@ -803,6 +905,10 @@
     `).join('');
 
     const sizeClass = scene.headline_size === 'xl' ? 'size-xl' : (scene.headline_size === 'md' ? 'size-md' : '');
+    const isLast = sceneIdx === totalScenes - 1;
+    const defaultFooter = isLast
+      ? "Contenu éducatif seulement, pas un conseil financier. Consulte un professionnel inscrit à l'AMF."
+      : "Contenu éducatif seulement · Pas un conseil financier.";
 
     return `
       <div class="scene-root theme-${scene.theme}">
@@ -824,7 +930,10 @@
           ${renderVisualHtml(scene.visual)}
         </div>
 
-        <div class="footer-note">${escapeHtml(scene.footer || 'Contenu éducatif CFA Level 1 · @cfa.quest')}</div>
+        <div class="footer-stack">
+          ${scene.source ? `<div class="source-line">${escapeHtml(scene.source)}</div>` : ''}
+          <div class="footer-note">${escapeHtml(scene.footer || defaultFooter)}</div>
+        </div>
       </div>
     `;
   }

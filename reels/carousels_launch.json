@@ -1,0 +1,195 @@
+[
+  {
+    "id": "j1_carrousel1_celiapp",
+    "day": "Jour 1 · Carrousel",
+    "series": "SURLIGNÉ · #01",
+    "title": "Le CELIAPP expliqué en 7 slides",
+    "hashtags": "#celiapp #reer #celi #rap #financespersonnelles #quebec #canada",
+    "slides": [
+      {
+        "theme": "navy",
+        "kicker": "SURLIGNÉ · #01",
+        "headline_size": "xl",
+        "headline": "Le CELIAPP : le compte le plus [[puissant]] au Canada",
+        "footnote": "Expliqué en 7 slides"
+      },
+      {
+        "theme": "cream",
+        "kicker": "C'est quoi ?",
+        "headline_size": "md",
+        "headline": "Un compte enregistré pour acheter ta [[première propriété]] au Canada.",
+        "cards": [
+          {
+            "body": "Tu combines le meilleur du REER et du CELI dans un seul compte."
+          }
+        ],
+        "source": "Source : Agence du revenu du Canada (ARC)"
+      },
+      {
+        "theme": "cream",
+        "kicker": "L'avantage",
+        "headline_size": "md",
+        "headline": "Le [[double]] avantage fiscal",
+        "cards": [
+          {
+            "title": "1. À l'entrée, comme un REER",
+            "body": "Tes cotisations réduisent ton revenu imposable."
+          },
+          {
+            "title": "2. À la sortie, comme un CELI",
+            "body": "Tes gains et ton retrait pour l'achat admissible sont [[100 % libres d'impôt]]."
+          }
+        ],
+        "source": "Source : Agence du revenu du Canada (ARC)"
+      },
+      {
+        "theme": "cream",
+        "kicker": "Les chiffres",
+        "headline_size": "md",
+        "headline": "Combien tu peux [[cotiser]] ?",
+        "stats": [
+          {
+            "num": "8 000 $",
+            "label": "Par année (dès l'ouverture du compte)"
+          },
+          {
+            "num": "40 000 $",
+            "label": "Plafond à vie par personne"
+          }
+        ],
+        "cards": [
+          {
+            "body": "Droits inutilisés reportables jusqu'à [[8 000 $]] l'année suivante, uniquement si le compte est déjà ouvert."
+          }
+        ],
+        "source": "Source : ARC · Plafonds officiels 2026"
+      },
+      {
+        "theme": "royal",
+        "kicker": "Le combo",
+        "headline_size": "xl",
+        "headline": "Tu peux le combiner avec le [[RAP]] !",
+        "subcopy": "En cumulant ton CELIAPP et le RAP de ton REER, tu maximises ta mise de fonds tout en réduisant tes impôts.",
+        "source": "Source : ARC · Plafond RAP relevé à 60 000 $ en 2024",
+        "footnote": "À retenir : le retrait RAP (jusqu'à 60 000 $) se rembourse à ton REER sur 15 ans. Le retrait CELIAPP, non."
+      },
+      {
+        "theme": "cream",
+        "kicker": "La question",
+        "headline_size": "md",
+        "headline": "« Et si finalement je n'achète jamais ? »",
+        "cards": [
+          {
+            "body": "Aucun piège : tu peux transférer tout l'argent (et tes gains) directement dans ton REER, [[sans impôt]] au transfert et sans réduire ton espace REER."
+          }
+        ],
+        "footnote": "L'argent sera imposable quand tu le retireras de ton REER (ou FERR)."
+      },
+      {
+        "theme": "navy",
+        "kicker": "SURLIGNÉ · #01",
+        "headline_size": "xl",
+        "headline": "Ouvre-le avant le [[31 décembre]]",
+        "subcopy": "pour activer tes droits de cotisation de cette année.",
+        "subcopy_bold": "Enregistre ce post pour ne rien oublier.",
+        "footnote": "Contenu éducatif seulement, pas un conseil financier. Consulte un professionnel inscrit à l'AMF et vérifie ton admissibilité."
+      }
+    ]
+  },
+  {
+    "id": "j2_carrousel2_reer_enveloppe",
+    "day": "Jour 2 · Carrousel",
+    "series": "SURLIGNÉ · #02",
+    "title": "Le REER n'est pas un placement, c'est une enveloppe",
+    "hashtags": "#reer #celi #celiapp #quebec #investissementlongterme #educationfinanciere",
+    "slides": [
+      {
+        "theme": "navy",
+        "kicker": "SURLIGNÉ · #02",
+        "headline_size": "xl",
+        "headline": "Le REER n'est [[pas un placement]].",
+        "subcopy": "C'est l'erreur n°1 qui coûte des milliers de dollars aux débutants.",
+        "footnote": "Expliqué en 7 slides"
+      },
+      {
+        "theme": "cream",
+        "kicker": "L'image simple",
+        "headline_size": "md",
+        "headline": "Un REER, un CELI ou un CELIAPP, c'est une [[boîte fiscale]].",
+        "cards": [
+          {
+            "body": "La boîte décide seulement de la façon dont l'impôt s'applique. Elle ne fait [[aucun rendement]] toute seule."
+          }
+        ],
+        "source": "Source : Autorité des marchés financiers (AMF) — Éducation financière"
+      },
+      {
+        "theme": "cream",
+        "kicker": "Le piège classique",
+        "headline_size": "md",
+        "headline": "Laisser son argent en [[encaisse]] dans le compte.",
+        "cards": [
+          {
+            "title": "Ce que beaucoup font sans le savoir",
+            "body": "Ils transfèrent 5 000 $ dans leur REER ou leur CELI… et oublient l'étape 2 : choisir un placement à l'intérieur."
+          },
+          {
+            "title": "Le résultat",
+            "body": "L'argent dort à ~0 % pendant des années et perd du pouvoir d'achat face à l'inflation."
+          }
+        ]
+      },
+      {
+        "theme": "cream",
+        "kicker": "Ce qu'on peut mettre dedans",
+        "headline_size": "md",
+        "headline": "Les grands types de [[placements admissibles]]",
+        "cards": [
+          {
+            "title": "1. Risque faible · Court terme",
+            "body": "Comptes épargne à intérêt élevé, CPG (certificats de placement garanti)."
+          },
+          {
+            "title": "2. Croissance · Long terme",
+            "body": "FNB (ETF) diversifiés, fonds communs, obligations ou actions selon ton profil et ton horizon."
+          }
+        ],
+        "source": "Source : Agence du revenu du Canada (ARC) — Placements admissibles"
+      },
+      {
+        "theme": "royal",
+        "kicker": "La règle des 2 étapes",
+        "headline_size": "xl",
+        "headline": "Étape 1 : la [[boîte]].\nÉtape 2 : le [[contenu]].",
+        "subcopy": "Ouvrir le compte n'est que la moitié du chemin. C'est le placement à l'intérieur qui détermine le risque et le rendement potentiel.",
+        "footnote": "À retenir : le bon contenu dépend toujours de ton horizon de temps et de ta tolérance au risque."
+      },
+      {
+        "theme": "cream",
+        "kicker": "Rappel des plafonds ARC",
+        "headline_size": "md",
+        "headline": "Les [[plafonds officiels]] à connaître",
+        "stats": [
+          {
+            "num": "33 810 $",
+            "label": "Plafond REER 2026 (ou 18 % du revenu gagné)"
+          },
+          {
+            "num": "7 500 $",
+            "label": "Nouveau plafond CELI dès le 1er janv. 2027"
+          }
+        ],
+        "source": "Source : Agence du revenu du Canada (ARC), déc. 2026"
+      },
+      {
+        "theme": "navy",
+        "kicker": "SURLIGNÉ · #02",
+        "headline_size": "xl",
+        "headline": "Vérifie que ton argent [[travaille vraiment]]",
+        "subcopy": "et ne dort pas simplement en cash dans ton compte enregistré.",
+        "subcopy_bold": "Enregistre ce post pour ta check-list de début d'année.",
+        "footnote": "Contenu éducatif seulement, pas un conseil financier. Consulte un professionnel inscrit à l'AMF."
+      }
+    ]
+  }
+]
