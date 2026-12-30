@@ -6,3 +6,4 @@ tsconfig.tsbuildinfo
 data/extracted/
 CFA-Cours HEC/
 .env*.local
+reels/output/*.mp4

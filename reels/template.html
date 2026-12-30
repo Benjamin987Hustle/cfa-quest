@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Système Surligneur — Reels Renderer</title>
+<style>
+  :root {
+    --navy: #101426;
+    --navy-card: rgba(255, 255, 255, 0.08);
+    --navy-border: rgba(255, 255, 255, 0.14);
+    --cream: #F5F4EE;
+    --royal: #2537D8;
+    --royal-card: rgba(255, 255, 255, 0.12);
+    --royal-border: rgba(255, 255, 255, 0.22);
+    --yellow: #FDE047;
+    --white: #FFFFFF;
+    --ink: #101426;
+    --body-dark: #2B314A;
+    --muted-cream: #6E748C;
+    --muted-navy: #8C95B5;
+    --muted-royal: #B8C3FF;
+    --red: #EF4444;
+    --green: #10B981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    background: var(--navy);
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+
+  /* Subtle organic paper/grain texture overlay */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 6px 6px;
+    z-index: 50;
+  }
+
+  .scene-root {
+    position: absolute;
+    inset: 0;
+    padding: 118px 92px 320px 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Theme backgrounds */
+  .theme-navy {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .theme-cream {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .theme-royal {
+    background: var(--royal);
+    color: var(--white);
+  }
+
+  /* Segmented top progress bar (inside top safe zone) */
+  .progress-track {
+    position: absolute;
+    top: 84px;
+    left: 84px;
+    right: 84px;
+    height: 6px;
+    display: flex;
+    gap: 10px;
+    z-index: 40;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 100%;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .theme-cream .progress-seg {
+    background: rgba(16, 20, 38, 0.11);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--yellow);
+  }
+  .theme-cream .progress-fill {
+    background: var(--royal);
+  }
+
+  /* Header meta row matching Système Surligneur */
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 26px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .theme-navy .header-row { color: var(--muted-navy); }
+  .theme-cream .header-row { color: var(--muted-cream); }
+  .theme-royal .header-row { color: var(--muted-royal); }
+
+  .kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 23px;
+  }
+  .kicker-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: inline-block;
+  }
+  .theme-cream .kicker-dot {
+    background: var(--royal);
+  }
+
+  .slide-counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 25px;
+    opacity: 0.85;
+  }
+
+  /* Center editorial body */
+  .content-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 44px;
+    padding-right: 28px; /* Extra breathing room on right for IG icons */
+    margin-top: -40px;
+  }
+
+  .headline {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    line-height: 1.09;
+    letter-spacing: -0.032em;
+    word-break: normal;
+  }
+  .headline.size-xl {
+    font-size: 88px;
+    line-height: 1.07;
+  }
+  .headline.size-md {
+    font-size: 72px;
+    line-height: 1.11;
+  }
+
+  /* Signature Système Surligneur highlights */
+  .hl {
+    position: relative;
+    display: inline;
+    z-index: 1;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Full-block highlight on navy & royal (exact match to "puissant", "RAP", "31 décembre") */
+  .hl-block {
+    position: relative;
+    display: inline-block;
+    padding: 2px 14px 5px 14px;
+    margin: 0 -4px;
+    z-index: 1;
+    vertical-align: baseline;
+  }
+  .hl-block-bg {
+    position: absolute;
+    inset: 3px 0px 1px 0px;
+    background: var(--yellow);
+    border-radius: 6px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: -1;
+  }
+  .hl-block-text {
+    position: relative;
+    z-index: 2;
+    color: inherit;
+  }
+
+  /* Half-height Stabilo highlight on cream (exact match to "première propriété", "double", "sans impôt") */
+  .hl-marker {
+    position: relative;
+    display: inline-block;
+    padding: 0 5px;
+    margin: 0 -3px;
+    z-index: 1;
+  }
+  .hl-marker-bg {
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 2px;
+    height: 44%;
+    background: var(--yellow);
+    border-radius: 3px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: -1;
+  }
+
+  .subcopy {
+    font-size: 36px;
+    line-height: 1.42;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    max-width: 860px;
+  }
+  .theme-navy .subcopy { color: #D4DAEC; }
+  .theme-cream .subcopy { color: var(--body-dark); }
+  .theme-royal .subcopy { color: #E4E8FF; }
+
+  /* Editorial white cards (exact match to photo-2 slide 2 & 3) */
+  .cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .ed-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 28px;
+    padding: 32px 36px;
+    box-shadow: 0 4px 20px rgba(16, 20, 38, 0.05);
+  }
+  .theme-navy .ed-card {
+    background: var(--navy-card);
+    color: var(--white);
+    border: 1.5px solid var(--navy-border);
+    box-shadow: none;
+  }
+  .theme-royal .ed-card {
+    background: var(--royal-card);
+    color: var(--white);
+    border: 1.5px solid var(--royal-border);
+    box-shadow: none;
+  }
+
+  .ed-card-title {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--royal);
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+  }
+  .theme-navy .ed-card-title,
+  .theme-royal .ed-card-title {
+    color: var(--yellow);
+  }
+
+  .ed-card-body {
+    font-size: 31px;
+    line-height: 1.38;
+    font-weight: 500;
+    color: var(--body-dark);
+  }
+  .theme-navy .ed-card-body,
+  .theme-royal .ed-card-body {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* Metric steps visual (for S2: 100$ -> 150$ -> 75$) */
+  .steps-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .step-card {
+    background: var(--white);
+    border-radius: 26px;
+    padding: 26px 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 4px 18px rgba(16, 20, 38, 0.05);
+  }
+  .step-card.highlight-row {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .step-tag {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--royal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .step-card.highlight-row .step-tag {
+    color: var(--yellow);
+  }
+  .step-desc {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--body-dark);
+  }
+  .step-card.highlight-row .step-desc {
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .step-val {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .val-pos { color: #059669; }
+  .val-neg { color: #DC2626; }
+  .val-yellow {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 6px 18px;
+    border-radius: 12px;
+  }
+
+  /* Pain table (S2 Scene 4) */
+  .table-card {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 20px 34px;
+    box-shadow: 0 4px 20px rgba(16, 20, 38, 0.05);
+    display: flex;
+    flex-direction: column;
+  }
+  .table-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 12px;
+    border-bottom: 1.5px solid rgba(16, 20, 38, 0.08);
+    font-size: 34px;
+    font-weight: 700;
+  }
+  .table-row:last-child {
+    border-bottom: none;
+  }
+  .table-row.featured {
+    background: rgba(253, 224, 71, 0.28);
+    border-radius: 18px;
+    margin: 6px -14px;
+    padding: 26px 26px;
+    border-bottom: none;
+  }
+  .t-loss {
+    color: #DC2626;
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-arrow {
+    color: var(--muted-cream);
+    font-size: 30px;
+    font-weight: 500;
+  }
+  .t-gain {
+    color: var(--ink);
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    font-variant-numeric: tabular-nums;
+  }
+  .table-row.featured .t-gain {
+    background: var(--yellow);
+    padding: 4px 16px;
+    border-radius: 10px;
+  }
+
+  /* Equation flow (S4 Scene 3 Costco) */
+  .eq-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .eq-pill {
+    background: var(--white);
+    border-radius: 26px;
+    padding: 26px 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 18px rgba(16, 20, 38, 0.05);
+  }
+  .eq-pill.result {
+    background: var(--navy);
+    color: var(--white);
+    padding: 32px 36px;
+    margin-top: 6px;
+  }
+  .eq-label {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .eq-sub {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--muted-cream);
+    margin-top: 4px;
+  }
+  .eq-pill.result .eq-label { color: var(--white); font-size: 32px; }
+  .eq-pill.result .eq-sub { color: var(--muted-navy); }
+  .eq-num {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .eq-num.blue { color: var(--royal); }
+  .eq-num.red { color: #DC2626; }
+  .eq-num.yellow-badge {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 8px 22px;
+    border-radius: 14px;
+    font-size: 48px;
+  }
+
+  /* Big stat callout on Navy / Royal */
+  .callout-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 28px;
+    padding: 34px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .callout-tag {
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--yellow);
+  }
+  .callout-big {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 58px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .callout-desc {
+    font-size: 29px;
+    line-height: 1.38;
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+  }
+
+  /* Formula compare box (S2 Scene 3) */
+  .compare-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cmp-box {
+    border-radius: 26px;
+    padding: 28px 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .cmp-box.bad {
+    background: rgba(16, 20, 38, 0.25);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .cmp-box.good {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgba(16, 20, 38, 0.22);
+  }
+  .cmp-k {
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.78;
+  }
+  .cmp-box.good .cmp-k { color: var(--royal); opacity: 1; }
+  .cmp-v {
+    font-size: 31px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .cmp-badge {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 8px 18px;
+    border-radius: 12px;
+  }
+  .cmp-box.bad .cmp-badge {
+    background: rgba(239, 68, 68, 0.22);
+    color: #FCA5A5;
+  }
+  .cmp-box.good .cmp-badge {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  /* CTA Pill on last slide */
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    align-self: flex-start;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    padding: 22px 36px;
+    border-radius: 18px;
+    letter-spacing: -0.015em;
+    box-shadow: 0 10px 28px rgba(253, 224, 71, 0.22);
+  }
+
+  /* Synchronized Subtitles Strip (positioned safely above IG caption area) */
+  #captions-layer {
+    position: absolute;
+    left: 72px;
+    right: 72px;
+    bottom: 350px;
+    display: flex;
+    justify-content: center;
+    z-index: 45;
+    pointer-events: none;
+  }
+
+  .caption-box {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 11px;
+    padding: 18px 28px;
+    border-radius: 22px;
+    background: rgba(16, 20, 38, 0.88);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+    max-width: 900px;
+  }
+  .theme-navy .caption-box {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .theme-royal .caption-box {
+    background: rgba(16, 20, 38, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .cap-word {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.82);
+    padding: 3px 8px;
+    border-radius: 8px;
+    transition: none;
+  }
+  .cap-word.spoken {
+    color: #FFFFFF;
+  }
+  .cap-word.active {
+    background: var(--yellow);
+    color: var(--ink);
+    transform: scale(1.05);
+  }
+
+  /* Editorial subtle footer */
+  .footer-note {
+    position: absolute;
+    left: 84px;
+    right: 120px;
+    bottom: 275px;
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    z-index: 35;
+  }
+  .theme-navy .footer-note { color: var(--muted-navy); opacity: 0.78; }
+  .theme-cream .footer-note { color: var(--muted-cream); opacity: 0.85; }
+  .theme-royal .footer-note { color: var(--muted-royal); opacity: 0.85; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <div id="scene-container"></div>
+  <div id="captions-layer"></div>
+</div>
+
+<script>
+  let REEL_DATA = null;
+  let lastSceneIdx = -1;
+
+  function clamp01(x) {
+    return Math.max(0, Math.min(1, x));
+  }
+  function easeOutCubic(x) {
+    x = clamp01(x);
+    return 1 - Math.pow(1 - x, 3);
+  }
+  function easeOutExpo(x) {
+    x = clamp01(x);
+    return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  }
+  function easeOutBack(x) {
+    x = clamp01(x);
+    const c1 = 1.35;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  // Parse headline with [[highlighted text]] markers
+  function renderHeadlineHtml(text, theme) {
+    const isCream = theme === 'cream';
+    let hlGroup = 0;
+    return text.replace(/\[\[(.*?)\]\]/g, (_, inner) => {
+      const group = hlGroup++;
+      const trimmed = inner.trim();
+      // Keep short phrases (<= 17 chars) as one seamless continuous highlighter stroke (exact match to "31 décembre" / "première propriété")
+      const chunks = trimmed.length <= 17 ? [trimmed] : trimmed.split(/\s+/);
+      return chunks.map((chunk, wi) => {
+        if (isCream) {
+          return `<span class="hl-marker" data-hl-group="${group}" data-hl-word="${wi}"><span class="hl-marker-bg"></span><span class="hl-marker-text">${escapeHtml(chunk)}</span></span>`;
+        } else {
+          return `<span class="hl-block" data-hl-group="${group}" data-hl-word="${wi}"><span class="hl-block-bg"></span><span class="hl-block-text">${escapeHtml(chunk)}</span></span>`;
+        }
+      }).join(' ');
+    }).replace(/\n/g, '<br/>');
+  }
+
+  function renderVisualHtml(visual) {
+    if (!visual) return '';
+
+    if (visual.type === 'callout') {
+      return `
+        <div class="callout-box anim-item" data-delay="${visual.delay ?? 0.35}">
+          <div class="callout-tag">${escapeHtml(visual.tag)}</div>
+          <div class="callout-big">${escapeHtml(visual.big)}</div>
+          ${visual.desc ? `<div class="callout-desc">${escapeHtml(visual.desc)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    if (visual.type === 'cards') {
+      return `
+        <div class="cards-stack">
+          ${visual.items.map((item, i) => `
+            <div class="ed-card anim-item" data-delay="${item.delay ?? (0.35 + i * 0.65)}">
+              <div class="ed-card-title">${escapeHtml(item.title)}</div>
+              <div class="ed-card-body">${escapeHtml(item.body)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (visual.type === 'metric_steps') {
+      return `
+        <div class="steps-visual">
+          ${visual.steps.map((s, i) => `
+            <div class="step-card ${s.highlight ? 'highlight-row' : ''} anim-item" data-delay="${s.delay ?? (0.3 + i * 0.8)}">
+              <div class="step-left">
+                <div class="step-tag">${escapeHtml(s.tag)}</div>
+                <div class="step-desc">${escapeHtml(s.desc)}</div>
+              </div>
+              <div class="step-val ${s.valClass || ''}">${escapeHtml(s.val)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (visual.type === 'formula_compare') {
+      return `
+        <div class="compare-stack">
+          ${visual.rows.map((r, i) => `
+            <div class="cmp-box ${r.kind} anim-item" data-delay="${r.delay ?? (0.35 + i * 0.8)}">
+              <div>
+                <div class="cmp-k">${escapeHtml(r.k)}</div>
+                <div class="cmp-v">${escapeHtml(r.v)}</div>
+              </div>
+              <div class="cmp-badge">${escapeHtml(r.badge)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (visual.type === 'pain_table') {
+      return `
+        <div class="table-card anim-item" data-delay="0.25">
+          ${visual.rows.map((r, i) => `
+            <div class="table-row ${r.featured ? 'featured' : ''} anim-item" data-delay="${r.delay ?? (0.4 + i * 0.45)}">
+              <span class="t-loss">${escapeHtml(r.loss)}</span>
+              <span class="t-arrow">${escapeHtml(r.mid || 'demande')}</span>
+              <span class="t-gain">${escapeHtml(r.gain)}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (visual.type === 'equation_flow') {
+      return `
+        <div class="eq-grid">
+          ${visual.rows.map((r, i) => `
+            <div class="eq-pill ${r.result ? 'result' : ''} anim-item" data-delay="${r.delay ?? (0.3 + i * 0.65)}">
+              <div>
+                <div class="eq-label">${escapeHtml(r.label)}</div>
+                ${r.sub ? `<div class="eq-sub">${escapeHtml(r.sub)}</div>` : ''}
+              </div>
+              <div class="eq-num ${r.numClass || ''}">${escapeHtml(r.num)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (visual.type === 'cta') {
+      return `
+        <div style="display:flex; flex-direction:column; gap:26px;">
+          ${visual.formula ? `
+            <div class="callout-box anim-item" data-delay="0.25">
+              <div class="callout-tag">${escapeHtml(visual.formula_tag || 'Formule clé CFA')}</div>
+              <div class="callout-big" style="font-size:44px;">${escapeHtml(visual.formula)}</div>
+            </div>
+          ` : ''}
+          <div class="cta-pill anim-item" data-delay="0.55">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#101426" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>${escapeHtml(visual.button_text || 'Enregistre ce Reel')}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    return '';
+  }
+
+  function buildSceneDom(scene, sceneIdx, totalScenes) {
+    const segsHtml = Array.from({ length: totalScenes }, (_, i) => `
+      <div class="progress-seg">
+        <div class="progress-fill" data-seg-idx="${i}"></div>
+      </div>
+    `).join('');
+
+    const sizeClass = scene.headline_size === 'xl' ? 'size-xl' : (scene.headline_size === 'md' ? 'size-md' : '');
+
+    return `
+      <div class="scene-root theme-${scene.theme}">
+        <div class="progress-track">${segsHtml}</div>
+
+        <div class="header-row">
+          <div class="kicker-pill">
+            <span class="kicker-dot"></span>
+            <span>${escapeHtml(scene.kicker)}</span>
+          </div>
+          <div class="slide-counter">${sceneIdx + 1}/${totalScenes}</div>
+        </div>
+
+        <div class="content-body">
+          <div class="headline ${sizeClass}" id="scene-headline">
+            ${renderHeadlineHtml(scene.headline, scene.theme)}
+          </div>
+          ${scene.subcopy ? `<div class="subcopy anim-item" data-delay="0.25">${escapeHtml(scene.subcopy)}</div>` : ''}
+          ${renderVisualHtml(scene.visual)}
+        </div>
+
+        <div class="footer-note">${escapeHtml(scene.footer || 'Contenu éducatif CFA Level 1 · @cfa.quest')}</div>
+      </div>
+    `;
+  }
+
+  window.initReel = function(data) {
+    REEL_DATA = data;
+    lastSceneIdx = -1;
+    window.setTime(0);
+  };
+
+  window.setTime = function(t) {
+    if (!REEL_DATA) return;
+    const scenes = REEL_DATA.scenes;
+    const totalScenes = scenes.length;
+
+    // Find current scene
+    let sceneIdx = scenes.length - 1;
+    for (let i = 0; i < scenes.length; i++) {
+      if (t >= scenes[i].start && t < scenes[i].end) {
+        sceneIdx = i;
+        break;
+      }
+    }
+    const scene = scenes[sceneIdx];
+    const localT = Math.max(0, t - scene.start);
+    const sceneDur = Math.max(0.01, scene.end - scene.start);
+
+    const container = document.getElementById('scene-container');
+    if (sceneIdx !== lastSceneIdx) {
+      container.innerHTML = buildSceneDom(scene, sceneIdx, totalScenes);
+      lastSceneIdx = sceneIdx;
+    }
+
+    // Apply theme class to stage too (for captions styling)
+    const stage = document.getElementById('stage');
+    stage.className = `theme-${scene.theme}`;
+
+    // Update progress bars
+    const segFills = container.querySelectorAll('.progress-fill');
+    segFills.forEach((el, i) => {
+      if (i < sceneIdx) {
+        el.style.width = '100%';
+      } else if (i === sceneIdx) {
+        el.style.width = `${clamp01(localT / sceneDur) * 100}%`;
+      } else {
+        el.style.width = '0%';
+      }
+    });
+
+    // Headline entrance
+    const headlineEl = document.getElementById('scene-headline');
+    if (headlineEl) {
+      const p = easeOutCubic(localT / 0.34);
+      headlineEl.style.opacity = String(p);
+      headlineEl.style.transform = `translateY(${(1 - p) * 28}px)`;
+    }
+
+    // Highlight animations synced to exact spoken word timestamps (or fallback)
+    const hlStarts = scene.highlight_times || [];
+    const blockHls = container.querySelectorAll('.hl-block');
+    blockHls.forEach((el) => {
+      const grp = parseInt(el.getAttribute('data-hl-group') || '0', 10);
+      const wordIdx = parseInt(el.getAttribute('data-hl-word') || '0', 10);
+      const baseStart = hlStarts[grp] !== undefined ? hlStarts[grp] : (0.45 + grp * 0.6);
+      const startAt = baseStart + wordIdx * 0.085;
+      const p = easeOutExpo((localT - startAt) / 0.32);
+      const bg = el.querySelector('.hl-block-bg');
+      const txt = el.querySelector('.hl-block-text');
+      if (bg) bg.style.transform = `scaleX(${p})`;
+      if (txt) {
+        txt.style.color = p > 0.32 ? '#101426' : '#FFFFFF';
+      }
+    });
+
+    const markerHls = container.querySelectorAll('.hl-marker');
+    markerHls.forEach((el) => {
+      const grp = parseInt(el.getAttribute('data-hl-group') || '0', 10);
+      const wordIdx = parseInt(el.getAttribute('data-hl-word') || '0', 10);
+      const baseStart = hlStarts[grp] !== undefined ? hlStarts[grp] : (0.45 + grp * 0.6);
+      const startAt = baseStart + wordIdx * 0.085;
+      const p = easeOutExpo((localT - startAt) / 0.34);
+      const bg = el.querySelector('.hl-marker-bg');
+      if (bg) bg.style.transform = `scaleX(${p})`;
+    });
+
+    // Staggered animated items (cards, steps, table rows, CTA)
+    const animItems = container.querySelectorAll('.anim-item');
+    animItems.forEach((el) => {
+      const delay = parseFloat(el.getAttribute('data-delay') || '0.3');
+      const p = easeOutCubic((localT - delay) / 0.42);
+      el.style.opacity = String(p);
+      el.style.transform = `translateY(${(1 - p) * 32}px) scale(${0.97 + 0.03 * p})`;
+    });
+
+    // Render synchronized dynamic caption group
+    const capLayer = document.getElementById('captions-layer');
+    const groups = scene.caption_groups || [];
+    let activeGroup = null;
+    for (let g of groups) {
+      if (localT >= g.start - 0.05 && localT <= g.end + 0.12) {
+        activeGroup = g;
+        break;
+      }
+    }
+    if (!activeGroup && groups.length > 0 && localT < groups[0].start) {
+      // slight lead-in for first caption
+      if (groups[0].start - localT < 0.25) activeGroup = groups[0];
+    }
+
+    if (activeGroup) {
+      const gp = easeOutBack((localT - (activeGroup.start - 0.06)) / 0.22);
+      const op = clamp01((localT - (activeGroup.start - 0.06)) / 0.12);
+      const wordsHtml = activeGroup.words.map((w) => {
+        const isActive = localT >= w.start - 0.02 && localT <= w.end + 0.06;
+        const isSpoken = localT > w.end + 0.06;
+        const cls = isActive ? 'active' : (isSpoken ? 'spoken' : '');
+        return `<span class="cap-word ${cls}">${escapeHtml(w.text)}</span>`;
+      }).join('');
+      capLayer.innerHTML = `<div class="caption-box" style="opacity:${op}; transform:translateY(${(1 - clamp01(gp)) * 12}px);">${wordsHtml}</div>`;
+    } else {
+      capLayer.innerHTML = '';
+    }
+  };
+</script>
+</body>
+</html>

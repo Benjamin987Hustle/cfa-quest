@@ -1,0 +1,349 @@
+[
+  {
+    "id": "reel_01_s2_plus50_moins50",
+    "module": "S2 · Méthodes Quantitatives",
+    "title": "+50 % puis -50 % ≠ 0 %",
+    "hashtags": "#bourse #finance #investissement #cfa #volatilite #gestiondurisque",
+    "scenes": [
+      {
+        "theme": "navy",
+        "kicker": "CFA LEVEL 1 · S2",
+        "headline_size": "xl",
+        "headline": "+50 % puis -50 %, tu n'es [[PAS à 0 %]]…",
+        "subcopy": "L'illusion mathématique qui piège 90 % des investisseurs débutants.",
+        "narration": "Plus cinquante pour cent cette année, moins cinquante pour cent l'an prochain : tu penses être revenu à zéro ? Faux, tu as perdu vingt-cinq pour cent !",
+        "highlight_triggers": ["zéro"],
+        "visual": {
+          "type": "callout",
+          "tag": "Résultat réel",
+          "big": "-25 % sur ton capital",
+          "desc": "Et voici pourquoi en 20 secondes.",
+          "trigger_word": "perdu"
+        }
+      },
+      {
+        "theme": "cream",
+        "kicker": "La preuve sur 100 $",
+        "headline_size": "md",
+        "headline": "Fais le calcul sur [[100 $]] en bourse.",
+        "narration": "Mets cent dollars en bourse. Plus cinquante pour cent, tu montes à cent cinquante dollars. Ensuite, moins cinquante pour cent de cent cinquante dollars : tu tombes à soixante-quinze dollars. Tu as perdu vingt-cinq dollars.",
+        "highlight_triggers": ["cent"],
+        "visual": {
+          "type": "metric_steps",
+          "steps": [
+            {
+              "tag": "1. Année 1 · +50 %",
+              "desc": "100 $ × 1,50",
+              "val": "150 $",
+              "valClass": "val-pos",
+              "trigger_word": "montes"
+            },
+            {
+              "tag": "2. Année 2 · -50 %",
+              "desc": "150 $ × 0,50",
+              "val": "75 $",
+              "valClass": "val-neg",
+              "trigger_word": "tombes"
+            },
+            {
+              "tag": "Bilan réel",
+              "desc": "Tu pars de 100 $, il te reste 75 $",
+              "val": "-25 %",
+              "valClass": "val-yellow",
+              "highlight": true,
+              "trigger_word": "perdu"
+            }
+          ]
+        }
+      },
+      {
+        "theme": "royal",
+        "kicker": "Le concept CFA",
+        "headline_size": "md",
+        "headline": "Utilise la [[moyenne géométrique]]",
+        "subcopy": "C'est elle qui mesure ton vrai rendement composé dans le temps.",
+        "narration": "C'est pour ça qu'en finance on ne regarde jamais la moyenne arithmétique, mais la moyenne géométrique.",
+        "highlight_triggers": ["géométrique"],
+        "visual": {
+          "type": "formula_compare",
+          "rows": [
+            {
+              "kind": "bad",
+              "k": "Moyenne arithmétique (piège)",
+              "v": "(+50 % − 50 %) ÷ 2",
+              "badge": "0 %",
+              "trigger_word": "arithmétique"
+            },
+            {
+              "kind": "good",
+              "k": "Moyenne géométrique (réelle)",
+              "v": "√(1,50 × 0,50) − 1",
+              "badge": "-13,4 % / an",
+              "trigger_word": "géométrique"
+            }
+          ]
+        }
+      },
+      {
+        "theme": "cream",
+        "kicker": "L'asymétrie des pertes",
+        "headline_size": "md",
+        "headline": "Après -50 %, il faut [[+100 %]] pour revenir à zéro.",
+        "narration": "Et retiens ceci : après une baisse de cinquante pour cent, il faut plus cent pour cent juste pour revenir à zéro !",
+        "highlight_triggers": ["cent"],
+        "visual": {
+          "type": "pain_table",
+          "rows": [
+            { "loss": "-20 %", "mid": "demande", "gain": "+25 %", "delay": 0.35 },
+            { "loss": "-50 %", "mid": "demande", "gain": "+100 %", "featured": true, "trigger_word": "cinquante" },
+            { "loss": "-80 %", "mid": "demande", "gain": "+400 %", "trigger_word": "zéro" }
+          ]
+        }
+      },
+      {
+        "theme": "navy",
+        "kicker": "CFA QUEST · S2",
+        "headline_size": "xl",
+        "headline": "Gérer les pertes vaut plus que [[le jackpot]].",
+        "subcopy": "Protéger ton capital contre les grosses chutes est la vraie règle d'or.",
+        "narration": "Gérer les pertes compte plus que chasser les coups de chance. Enregistre ce Reel pour tes révisions !",
+        "highlight_triggers": ["chasser"],
+        "visual": {
+          "type": "cta",
+          "button_text": "Enregistre ce Reel · Module S2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "reel_02_s4_amazon_costco_ccc",
+    "module": "S4 · Émetteurs Corporatifs",
+    "title": "Le secret cash d'Amazon & Costco",
+    "hashtags": "#amazon #cashflow #finance #cfa #analysefinanciere",
+    "scenes": [
+      {
+        "theme": "navy",
+        "kicker": "CFA LEVEL 1 · S4",
+        "headline_size": "xl",
+        "headline": "Comment Amazon et Costco se financent [[GRATUITEMENT]]",
+        "subcopy": "Ils encaissent ton argent avant même de payer leurs fournisseurs.",
+        "narration": "Amazon et Costco encaissent ton argent avant même d'avoir payé les produits qu'ils te vendent.",
+        "highlight_triggers": ["avant"],
+        "visual": {
+          "type": "callout",
+          "tag": "Le secret comptable",
+          "big": "Cash Conversion Cycle < 0",
+          "desc": "Zéro besoin de crédit bancaire pour tourner.",
+          "trigger_word": "payé"
+        }
+      },
+      {
+        "theme": "cream",
+        "kicker": "La formule CFA",
+        "headline_size": "md",
+        "headline": "Le [[Cash Conversion Cycle]] en 3 compteurs.",
+        "narration": "En finance CFA, on mesure ça avec le Cash Conversion Cycle : jours de stock, plus jours clients, moins jours fournisseurs.",
+        "highlight_triggers": ["Cash"],
+        "visual": {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. Jours de stock (DOH)",
+              "body": "Combien de jours le produit reste en rayon avant d'être vendu.",
+              "trigger_word": "stock"
+            },
+            {
+              "title": "2. + Jours clients (DSO)",
+              "body": "Combien de jours avant d'encaisser l'argent du client.",
+              "trigger_word": "clients"
+            },
+            {
+              "title": "3. − Jours fournisseurs (DPO)",
+              "body": "Combien de jours avant de payer la facture du fournisseur.",
+              "trigger_word": "fournisseurs"
+            }
+          ]
+        }
+      },
+      {
+        "theme": "cream",
+        "kicker": "Exemple concret · Costco",
+        "headline_size": "md",
+        "headline": "Chez Costco, le calcul tombe à [[-23 jours]].",
+        "narration": "Chez Costco, le produit reste vingt jours, tu paies par carte en deux jours, et ils paient le fournisseur à quarante-cinq jours. Résultat : moins vingt-trois jours !",
+        "highlight_triggers": ["vingt-trois"],
+        "visual": {
+          "type": "equation_flow",
+          "rows": [
+            {
+              "label": "Jours de stock (DOH)",
+              "sub": "Rotation ultra-rapide en entrepôt",
+              "num": "+20 j",
+              "numClass": "blue",
+              "trigger_word": "vingt"
+            },
+            {
+              "label": "Paiement client (DSO)",
+              "sub": "Tu paies immédiatement par carte",
+              "num": "+2 j",
+              "numClass": "blue",
+              "trigger_word": "deux"
+            },
+            {
+              "label": "Paiement fournisseur (DPO)",
+              "sub": "Délai négocié avec les fournisseurs",
+              "num": "−45 j",
+              "numClass": "red",
+              "trigger_word": "quarante-cinq"
+            },
+            {
+              "label": "Cash Conversion Cycle",
+              "sub": "20 + 2 − 45 jours de trésorerie gratuite",
+              "num": "−23 j",
+              "numClass": "yellow-badge",
+              "result": true,
+              "trigger_word": "Résultat"
+            }
+          ]
+        }
+      },
+      {
+        "theme": "royal",
+        "kicker": "Pourquoi c'est puissant",
+        "headline_size": "xl",
+        "headline": "Un CCC [[négatif]] = une machine à cash.",
+        "subcopy": "L'entreprise utilise l'argent déjà encaissé pendant 23 jours avant de régler sa facture.",
+        "narration": "Un CCC négatif, c'est une machine à cash qui s'autofinance grâce aux fournisseurs.",
+        "highlight_triggers": ["négatif"],
+        "visual": {
+          "type": "callout",
+          "tag": "Réflexe d'analyste",
+          "big": "Compare toujours aux concurrents",
+          "desc": "Plus le CCC est faible ou négatif, plus la trésorerie est solide.",
+          "trigger_word": "autofinance"
+        }
+      },
+      {
+        "theme": "navy",
+        "kicker": "CFA QUEST · S4",
+        "headline_size": "xl",
+        "headline": "Retiens la formule : [[DOH + DSO − DPO]]",
+        "subcopy": "Un classique absolu du module Corporate Issuers au CFA Level 1.",
+        "narration": "Enregistre ce Reel pour ne plus jamais oublier cette formule CFA !",
+        "highlight_triggers": ["formule"],
+        "visual": {
+          "type": "cta",
+          "button_text": "Enregistre ce Reel · Module S4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "reel_03_s8_options_call_put",
+    "module": "S8 · Produits Dérivés",
+    "title": "Options Call & Put = Assurance Auto",
+    "hashtags": "#options #call #put #derives #cfa #bourse",
+    "scenes": [
+      {
+        "theme": "navy",
+        "kicker": "CFA LEVEL 1 · S8",
+        "headline_size": "xl",
+        "headline": "Les Options expliquées comme une [[assurance auto]].",
+        "subcopy": "Call et Put démystifiés en 30 secondes chrono.",
+        "narration": "Les options en bourse font peur, mais tu connais déjà le principe : c'est une assurance !",
+        "highlight_triggers": ["assurance"],
+        "visual": {
+          "type": "callout",
+          "tag": "Le principe clé",
+          "big": "Tu paies une prime pour un droit",
+          "desc": "Jamais une obligation pour l'acheteur.",
+          "trigger_word": "principe"
+        }
+      },
+      {
+        "theme": "cream",
+        "kicker": "1. L'option PUT",
+        "headline_size": "md",
+        "headline": "Un PUT, c'est ton [[assurance anti-krach]].",
+        "narration": "Un Put, c'est une assurance anti-krach : tu paies une petite prime pour avoir le droit de vendre ton action à un prix garanti si elle s'effondre.",
+        "highlight_triggers": ["assurance"],
+        "visual": {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. Tu paies une petite prime",
+              "body": "Exactement comme une prime d'assurance pour couvrir un risque.",
+              "trigger_word": "prime"
+            },
+            {
+              "title": "2. Droit de VENDRE au Strike (X)",
+              "body": "Si l'action chute sous le prix garanti, ton Put compense la baisse.",
+              "trigger_word": "vendre"
+            }
+          ]
+        }
+      },
+      {
+        "theme": "royal",
+        "kicker": "2. L'option CALL",
+        "headline_size": "md",
+        "headline": "Un CALL, c'est un [[ticket de réservation]].",
+        "narration": "Un Call, c'est un ticket de réservation : tu paies une prime pour avoir le droit d'acheter moins cher si l'action explose.",
+        "highlight_triggers": ["réservation"],
+        "visual": {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. Droit d'ACHETER au prix fixé",
+              "body": "Tu verrouilles ton prix d'entrée (Strike) dès aujourd'hui.",
+              "trigger_word": "droit"
+            },
+            {
+              "title": "2. Gain si l'action explose",
+              "body": "Si le cours monte fort, tu achètes en dessous du prix du marché.",
+              "trigger_word": "explose"
+            }
+          ]
+        }
+      },
+      {
+        "theme": "cream",
+        "kicker": "Acheteur vs Vendeur",
+        "headline_size": "md",
+        "headline": "L'acheteur [[limite sa perte]] à la prime.",
+        "narration": "L'acheteur limite sa perte à la prime, mais le vendeur prend le gros risque.",
+        "highlight_triggers": ["limite"],
+        "visual": {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Acheteur d'option (Long)",
+              "body": "Perte maximale = la prime payée. Il exerce seulement si c'est rentable.",
+              "trigger_word": "prime"
+            },
+            {
+              "title": "Vendeur d'option (Short)",
+              "body": "Encaisse la prime, mais subit l'obligation et le gros risque.",
+              "trigger_word": "vendeur"
+            }
+          ]
+        }
+      },
+      {
+        "theme": "navy",
+        "kicker": "CFA QUEST · S8",
+        "headline_size": "xl",
+        "headline": "CALL = acheter.\n[[PUT = vendre.]]",
+        "subcopy": "Retiens aussi la parité Put-Call pour l'examen CFA Level 1.",
+        "narration": "Call pour acheter, Put pour vendre. Enregistre ce Reel pour ton CFA !",
+        "highlight_triggers": ["Put"],
+        "visual": {
+          "type": "cta",
+          "formula_tag": "Parité Put-Call (CFA L1)",
+          "formula": "c₀ + PV(X) = p₀ + S₀",
+          "button_text": "Enregistre ce Reel · Module S8"
+        }
+      }
+    ]
+  }
+]
