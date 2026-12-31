@@ -716,7 +716,41 @@
   .theme-navy .footer-note { color: var(--muted-navy); opacity: 0.82; }
   .theme-cream .footer-note { color: var(--muted-cream); opacity: 0.88; }
   .theme-royal .footer-note { color: var(--muted-royal); opacity: 0.88; }
+  /* Dedicated 30fps animated SVG motion theatre */
+  .content-body.motion-mode {
+    justify-content: flex-start;
+    gap: 26px;
+    padding-right: 0;
+    margin-top: 26px;
+  }
+  .content-body.motion-mode .headline {
+    font-size: 64px;
+    line-height: 1.09;
+    padding-right: 36px;
+  }
+  .content-body.motion-mode .headline.size-xl {
+    font-size: 68px;
+    line-height: 1.07;
+  }
+  .motion-stage {
+    width: 900px;
+    height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -4px;
+  }
+  .motion-cta-row {
+    display: flex;
+    justify-content: center;
+    margin-top: -12px;
+  }
+  .motion-cta-row .cta-pill {
+    padding: 18px 32px;
+    font-size: 28px;
+  }
 </style>
+<script src="./motion_scenes.js"></script>
 </head>
 <body>
 <div id="stage">
@@ -910,6 +944,8 @@
       ? "Contenu éducatif seulement, pas un conseil financier. Consulte un professionnel inscrit à l'AMF."
       : "Contenu éducatif seulement · Pas un conseil financier.";
 
+    const isMotion = Boolean(scene.motion);
+
     return `
       <div class="scene-root theme-${scene.theme}">
         <div class="progress-track">${segsHtml}</div>
@@ -922,12 +958,14 @@
           <div class="slide-counter">${sceneIdx + 1}/${totalScenes}</div>
         </div>
 
-        <div class="content-body">
+        <div class="content-body ${isMotion ? 'motion-mode' : ''}">
           <div class="headline ${sizeClass}" id="scene-headline">
             ${renderHeadlineHtml(scene.headline, scene.theme)}
           </div>
-          ${scene.subcopy ? `<div class="subcopy anim-item" data-delay="0.25">${escapeHtml(scene.subcopy)}</div>` : ''}
-          ${renderVisualHtml(scene.visual)}
+          ${isMotion
+            ? `<div class="motion-stage" id="motion-stage"></div>${scene.cta_label ? `<div class="motion-cta-row anim-item" data-delay="0.45"><div class="cta-pill"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101426" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>${escapeHtml(scene.cta_label)}</span></div></div>` : ''}`
+            : `${scene.subcopy ? `<div class="subcopy anim-item" data-delay="0.25">${escapeHtml(scene.subcopy)}</div>` : ''}${renderVisualHtml(scene.visual)}`
+          }
         </div>
 
         <div class="footer-stack">
@@ -1034,19 +1072,33 @@
       el.style.transform = `translateY(${(1 - p) * 32}px) scale(${0.97 + 0.03 * p})`;
     });
 
-    // Render synchronized dynamic caption group
+    // Render synchronized dynamic caption group & compute live lip-sync isSpeaking boolean
     const capLayer = document.getElementById('captions-layer');
     const groups = scene.caption_groups || [];
     let activeGroup = null;
+    let isSpeaking = false;
     for (let g of groups) {
       if (localT >= g.start - 0.05 && localT <= g.end + 0.12) {
         activeGroup = g;
+        for (let w of g.words) {
+          if (localT >= w.start - 0.03 && localT <= w.end + 0.05) {
+            isSpeaking = true;
+            break;
+          }
+        }
         break;
       }
     }
     if (!activeGroup && groups.length > 0 && localT < groups[0].start) {
-      // slight lead-in for first caption
       if (groups[0].start - localT < 0.25) activeGroup = groups[0];
+    }
+
+    // Update 30fps animated SVG motion scene (characters lip-synced to voiceover!)
+    if (scene.motion && window.renderMotionScene) {
+      const mStage = document.getElementById('motion-stage');
+      if (mStage) {
+        mStage.innerHTML = window.renderMotionScene(scene.motion, localT, sceneDur, isSpeaking);
+      }
     }
 
     if (activeGroup) {
