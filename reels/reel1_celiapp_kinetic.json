@@ -1,0 +1,64 @@
+{
+  "id": "j1_reel1_celiapp",
+  "title": "Économise +1 000 $ avec cette astuce (CELIAPP)",
+  "voice": "fr-CA-AntoineNeural",
+  "rate": "+16%",
+  "beats": [
+    {
+      "visual": "hook_ding",
+      "bg": "navy",
+      "hide_captions": true,
+      "sfx": [{"at": 0.44, "kind": "ding"}],
+      "source": "Source : Agence du revenu du Canada (ARC), 2026",
+      "narration": "Économise plus de mille dollars avec cette astuce !"
+    },
+    {
+      "visual": "reveal_celiapp",
+      "bg": "cream",
+      "sfx": [{"at": 0.0, "kind": "whoosh"}, {"at": 0.55, "kind": "pop"}],
+      "source": "Source : Agence du revenu du Canada (ARC), 2026",
+      "narration": "Si tu vises une première propriété au Canada, tu peux ouvrir un CELIAPP : jusqu'à huit mille dollars par année, quarante mille à vie."
+    },
+    {
+      "visual": "tax_slice",
+      "bg": "royal",
+      "sfx": [{"at": 0.0, "kind": "whoosh"}, {"at": 0.55, "kind": "slice"}, {"at": 1.10, "kind": "ding_soft"}],
+      "source": "Source : ARC · Déduction du revenu imposable (comme un REER)",
+      "narration": "Tout ce que tu déposes réduit ton revenu imposable, comme un REER. Résultat : facilement mille à trois mille dollars d'impôt en moins selon ton salaire."
+    },
+    {
+      "visual": "money_plant",
+      "bg": "cream",
+      "sfx": [{"at": 0.0, "kind": "whoosh"}, {"at": 0.85, "kind": "pop"}],
+      "source": "Source : Agence du revenu du Canada (ARC)",
+      "narration": "À l'intérieur, tes placements grandissent à zéro pour cent d'impôt."
+    },
+    {
+      "visual": "house_key",
+      "bg": "navy",
+      "sfx": [{"at": 0.0, "kind": "whoosh"}, {"at": 0.95, "kind": "ding_soft"}],
+      "source": "Source : ARC · Retrait admissible 100 % libre d'impôt",
+      "narration": "Et le jour où tu achètes, tu retires tout — capital et gains — sans payer une cenne d'impôt."
+    },
+    {
+      "visual": "rap_magnet",
+      "bg": "royal",
+      "sfx": [{"at": 0.0, "kind": "whoosh"}, {"at": 0.55, "kind": "pop"}],
+      "source": "Source : ARC · Plafond RAP relevé à 60 000 $ (2024)",
+      "narration": "En plus, tu peux le combiner avec le RAP de ton REER jusqu'à soixante mille dollars. Le RAP se rembourse, le CELIAPP jamais."
+    },
+    {
+      "visual": "plane_transfer",
+      "bg": "cream",
+      "sfx": [{"at": 0.0, "kind": "whoosh"}, {"at": 1.15, "kind": "pop"}],
+      "source": "Source : Agence du revenu du Canada (ARC)",
+      "narration": "Et si tu n'achètes jamais ? Aucun piège : tu transfères tout dans ton REER, sans impôt au transfert."
+    },
+    {
+      "visual": "calendar_unlock",
+      "bg": "navy",
+      "sfx": [{"at": 0.0, "kind": "whoosh"}, {"at": 0.40, "kind": "ding_soft"}],
+      "narration": "Mais attention : tes huit mille dollars de droits ne démarrent que si le compte est ouvert avant le trente-et-un décembre. Enregistre ce Reel !"
+    }
+  ]
+}

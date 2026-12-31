@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Kinetic Motion Reel — Système Surligneur</title>
+<style>
+  :root {
+    --navy: #0D1122;
+    --navy-2: #161D3A;
+    --cream: #F5F4EE;
+    --royal: #2537D8;
+    --yellow: #FDE047;
+    --white: #FFFFFF;
+    --ink: #0D1122;
+    --green: #10B981;
+    --red: #EF4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    background: var(--navy);
+  }
+  #canvas {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  .bg-navy { background: radial-gradient(circle at 50% 38%, #1A234A 0%, #0D1122 72%); color: var(--white); }
+  .bg-cream { background: radial-gradient(circle at 50% 36%, #FFFFFF 0%, #F2F0E6 75%); color: var(--ink); }
+  .bg-royal { background: radial-gradient(circle at 50% 36%, #364BF0 0%, #1D2CB8 76%); color: var(--white); }
+
+  /* Subtle animated film grain */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 5px 5px;
+    z-index: 40;
+  }
+
+  /* Full-screen camera wrapper for dynamic zoom/punch transitions */
+  #camera {
+    position: absolute;
+    inset: 0;
+    transform-origin: 540px 840px;
+    z-index: 10;
+  }
+
+  #svg-layer {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* Flash overlay for ultra-punchy hook & cuts */
+  #flash-layer {
+    position: absolute;
+    inset: 0;
+    background: var(--yellow);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 35;
+  }
+
+  /* Clean modern kinetic captions (floating, zero heavy card) */
+  #captions {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    bottom: 350px;
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .cap-strip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+    max-width: 920px;
+    padding: 14px 24px;
+    border-radius: 22px;
+    background: rgba(13, 17, 34, 0.82);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  }
+  .bg-navy .cap-strip {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+  }
+  .cap-w {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: rgba(255, 255, 255, 0.78);
+    padding: 2px 9px;
+    border-radius: 10px;
+  }
+  .cap-w.done { color: #FFFFFF; }
+  .cap-w.now {
+    background: var(--yellow);
+    color: var(--ink);
+    transform: scale(1.08);
+  }
+
+  /* Discreet 1-line AMF legal note safely above IG caption bar */
+  #legal {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 278px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 600;
+    opacity: 0.62;
+    z-index: 25;
+  }
+</style>
+<script src="./kinetic_scenes.js"></script>
+</head>
+<body>
+<div id="canvas" class="bg-navy">
+  <div id="camera">
+    <div id="svg-layer"></div>
+  </div>
+  <div id="flash-layer"></div>
+  <div id="captions"></div>
+  <div id="legal">Contenu éducatif seulement · Pas un conseil financier (Source : ARC 2026)</div>
+  <div class="grain"></div>
+</div>
+
+<script>
+  let REEL = null;
+
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function easeOutCubic(x) { x = clamp01(x); return 1 - Math.pow(1 - x, 3); }
+  function easeOutBack(x) {
+    x = clamp01(x);
+    const c1 = 1.5, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  window.initKineticReel = function(data) {
+    REEL = data;
+    window.setTime(0);
+  };
+
+  window.setTime = function(t) {
+    if (!REEL) return;
+    const beats = REEL.beats;
+    let bIdx = beats.length - 1;
+    for (let i = 0; i < beats.length; i++) {
+      if (t >= beats[i].start && t < beats[i].end) {
+        bIdx = i;
+        break;
+      }
+    }
+    const beat = beats[bIdx];
+    const localT = Math.max(0, t - beat.start);
+    const dur = Math.max(0.01, beat.end - beat.start);
+
+    const canvas = document.getElementById('canvas');
+    canvas.className = `bg-${beat.bg || 'navy'}`;
+
+    // Dynamic camera energy: snappy pop-in on every beat cut + subtle continuous push-in (never static!)
+    const cam = document.getElementById('camera');
+    let camScale = 1;
+    if (bIdx === 0) {
+      // Ultra-flashy hook punch at t=0 and at the DING! moment (0.42s)
+      const intro = easeOutBack(localT / 0.24);
+      const dingBump = Math.exp(-Math.pow((localT - 0.45) / 0.14, 2)) * 0.045;
+      camScale = 0.94 + 0.06 * Math.min(1.04, intro) + dingBump + (localT / dur) * 0.03;
+    } else {
+      const cutZoom = easeOutCubic(localT / 0.22);
+      camScale = 1.045 - 0.045 * cutZoom + (localT / dur) * 0.025;
+    }
+    cam.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    // Flash pulse on DING! (beat 0 at 0.45s) + tiny subtle flash on high-impact cuts
+    const flash = document.getElementById('flash-layer');
+    let flashOp = 0;
+    if (bIdx === 0) {
+      const d = localT - 0.44;
+      if (d >= 0 && d < 0.26) {
+        flashOp = (1 - d / 0.26) * 0.34;
+      }
+    } else if (localT < 0.09) {
+      flashOp = (1 - localT / 0.09) * 0.10;
+    }
+    flash.style.opacity = flashOp.toFixed(3);
+
+    // Render bespoke full-canvas 1080x1920 SVG animation for this beat
+    const svgLayer = document.getElementById('svg-layer');
+    if (window.renderKineticBeat) {
+      svgLayer.innerHTML = window.renderKineticBeat(beat.visual, localT, dur, t);
+    }
+
+    // Legal text adapts cleanly on final beat
+    const legal = document.getElementById('legal');
+    legal.textContent = bIdx === beats.length - 1
+      ? "Contenu éducatif seulement, pas un conseil financier. Consulte un professionnel inscrit à l'AMF."
+      : (beat.source || "Contenu éducatif seulement · Pas un conseil financier (Source : ARC 2026)");
+
+    // Dynamic kinetic captions (hide during ultra-flashy beat 0 where big title IS the hook!)
+    const capEl = document.getElementById('captions');
+    if (beat.hide_captions) {
+      capEl.innerHTML = '';
+      return;
+    }
+    const groups = beat.caption_groups || [];
+    let grp = null;
+    for (let g of groups) {
+      if (localT >= g.start - 0.05 && localT <= g.end + 0.12) {
+        grp = g;
+        break;
+      }
+    }
+    if (grp) {
+      const op = clamp01((localT - (grp.start - 0.05)) / 0.10);
+      const pop = easeOutBack((localT - (grp.start - 0.05)) / 0.18);
+      const html = grp.words.map(w => {
+        const isNow = localT >= w.start - 0.02 && localT <= w.end + 0.05;
+        const isDone = localT > w.end + 0.05;
+        const cls = isNow ? 'now' : (isDone ? 'done' : '');
+        return `<span class="cap-w ${cls}">${esc(w.text)}</span>`;
+      }).join('');
+      capEl.innerHTML = `<div class="cap-strip" style="opacity:${op}; transform:translateY(${(1 - clamp01(pop)) * 10}px);">${html}</div>`;
+    } else {
+      capEl.innerHTML = '';
+    }
+  };
+</script>
+</body>
+</html>
