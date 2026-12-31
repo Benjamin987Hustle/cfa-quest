@@ -3,46 +3,46 @@
     "id": "j1_reel1_celiapp",
     "day": "Jour 1 · Reel 1",
     "series": "REER · CELI · CELIAPP · #01",
-    "title": "Le CELIAPP : le compte le plus puissant au Canada",
+    "title": "8 000 $ d'espace fiscal perdus chaque 31 décembre",
     "hashtags": "#celiapp #reer #celi #financespersonnelles #quebec #canada #investissement",
     "scenes": [
       {
         "theme": "navy",
         "kicker": "REER · CELI · CELIAPP · #01",
-        "headline_size": "xl",
-        "headline": "Le CELIAPP : le compte le plus [[puissant]] au Canada.",
-        "subcopy": "Si tu n'es pas encore propriétaire, tu dois connaître cette règle fiscale.",
+        "headline_size": "md",
+        "headline": "8 000 $ d'espace fiscal [[perdus chaque année]] si tu fais cette erreur.",
+        "subcopy": "Le piège du CELIAPP que la majorité des locataires au Québec ignorent.",
         "source": "Source : Agence du revenu du Canada (ARC), 2026",
-        "narration": "Le CELIAPP est probablement le compte enregistré le plus puissant au Canada si tu vises une première propriété.",
-        "highlight_triggers": ["puissant"],
+        "narration": "Si tu es locataire au Québec et que tu n'as pas encore ouvert ce compte, tu perds huit mille dollars d'espace fiscal chaque trente-et-un décembre.",
+        "highlight_triggers": ["perds"],
         "visual": {
           "type": "callout",
-          "tag": "Lancé en 2023 au Canada",
-          "big": "8 000 $ / an · 40 000 $ à vie",
-          "desc": "Plafonds fixés par l'Agence du revenu du Canada.",
-          "trigger_word": "Canada"
+          "tag": "Règle officielle ARC",
+          "big": "0 $ accumulé si le compte est fermé",
+          "desc": "Contrairement au CELI, tes droits ne commencent jamais tout seuls à 18 ans.",
+          "trigger_word": "huit"
         }
       },
       {
         "theme": "cream",
-        "kicker": "Le double avantage fiscal",
+        "kicker": "Pourquoi c'est unique",
         "headline_size": "md",
-        "headline": "Il combine le meilleur du [[REER et du CELI]].",
+        "headline": "Le CELIAPP combine le [[REER et le CELI]].",
         "source": "Source : Agence du revenu du Canada (ARC)",
-        "narration": "Pourquoi ? Parce qu'il combine deux avantages fiscaux uniques. À l'entrée, tes cotisations réduisent ton revenu imposable, comme un REER. Et à la sortie, tes gains et ton retrait admissible sont cent pour cent libres d'impôt, comme un CELI.",
-        "highlight_triggers": ["REER"],
+        "narration": "Ça s'appelle le CELIAPP, et son mécanisme est unique au Canada : déduction d'impôt à l'entrée comme un REER, et retrait admissible cent pour cent libre d'impôt comme un CELI.",
+        "highlight_triggers": ["CELIAPP"],
         "visual": {
           "type": "cards",
           "items": [
             {
               "title": "1. À l'entrée, comme un REER",
-              "body": "Tes cotisations réduisent ton impôt dès l'année où tu déduis.",
+              "body": "Tes cotisations réduisent ton revenu imposable (jusqu'à 8 000 $/an, 40 000 $ à vie).",
               "trigger_word": "entrée"
             },
             {
               "title": "2. À la sortie, comme un CELI",
-              "body": "Tes gains et ton retrait admissible sont 100 % libres d'impôt.",
-              "trigger_word": "sortie"
+              "body": "Tes gains et ton retrait pour ta première propriété sont 100 % libres d'impôt.",
+              "trigger_word": "libre"
             }
           ]
         }
@@ -51,17 +51,17 @@
         "theme": "royal",
         "kicker": "Le combo méconnu",
         "headline_size": "md",
-        "headline": "Tu peux le combiner avec le [[RAP]] !",
-        "subcopy": "En cumulant ton CELIAPP et le RAP de ton REER, tu peux maximiser ta mise de fonds.",
+        "headline": "Cumulable avec le [[RAP]] jusqu'à 60 000 $.",
+        "subcopy": "Tu peux additionner ton CELIAPP et le RAP de ton REER pour une même propriété.",
         "source": "Source : ARC · Plafond RAP relevé à 60 000 $ (2024)",
-        "narration": "Encore mieux : tu peux le combiner avec le RAP de ton REER, qui permet de retirer jusqu'à soixante mille dollars par personne pour acheter. Le RAP se rembourse à ton REER, le CELIAPP non.",
+        "narration": "En plus, tu peux le cumuler avec le RAP de ton REER, qui monte à soixante mille dollars par personne. La différence : le RAP se rembourse sur quinze ans, le CELIAPP jamais.",
         "highlight_triggers": ["RAP"],
         "visual": {
           "type": "callout",
           "tag": "Différence clé à retenir",
           "big": "RAP : remboursable · CELIAPP : non",
-          "desc": "Le retrait RAP se rembourse sur 15 ans dans ton REER.",
-          "trigger_word": "rembourse"
+          "desc": "Deux outils complémentaires pour bâtir une mise de fonds.",
+          "trigger_word": "différence"
         }
       },
       {
@@ -70,27 +70,27 @@
         "headline_size": "md",
         "headline": "Aucun piège : transfert [[sans impôt]] vers ton REER.",
         "source": "Source : Agence du revenu du Canada (ARC)",
-        "narration": "Et si finalement tu n'achètes jamais ? Aucun piège : tu peux transférer tout l'argent et tes gains directement dans ton REER, sans impôt au transfert et sans réduire ton espace REER.",
+        "narration": "Et si finalement tu n'achètes jamais ? Aucun piège : tu transfères tout dans ton REER, sans impôt au transfert et sans toucher à tes droits REER.",
         "highlight_triggers": ["impôt"],
         "visual": {
           "type": "cards",
           "items": [
             {
               "title": "Transfert direct CELIAPP → REER",
-              "body": "Tes droits de cotisation REER restent intacts. L'impôt s'applique seulement au retrait futur du REER.",
-              "trigger_word": "transférer"
+              "body": "Tes droits de cotisation REER restent intacts. L'impôt s'applique seulement au retrait futur.",
+              "trigger_word": "transfères"
             }
           ]
         }
       },
       {
         "theme": "navy",
-        "kicker": "À retenir avant fin d'année",
+        "kicker": "Le réflexe avant le 31 décembre",
         "headline_size": "xl",
-        "headline": "Ouvre-le avant le [[31 décembre]] pour activer tes droits.",
-        "subcopy": "Les droits de 8 000 $ ne s'accumulent qu'à partir de l'année où le compte est ouvert.",
-        "narration": "Point clé à retenir : tes droits de huit mille dollars ne commencent à s'accumuler qu'une fois le compte ouvert. Enregistre ce Reel pour ne rien oublier.",
-        "highlight_triggers": ["droits"],
+        "headline": "Même avec 1 $, ouvrir le compte [[active tes 8 000 $]].",
+        "subcopy": "Tes droits inutilisés de l'année se reportent seulement si le compte existe.",
+        "narration": "Même si tu n'as rien à déposer aujourd'hui, ouvrir le compte active tes droits de l'année. Enregistre ce Reel avant d'oublier.",
+        "highlight_triggers": ["active"],
         "visual": {
           "type": "cta",
           "button_text": "Enregistre · REER · CELI · CELIAPP #01"
@@ -102,46 +102,46 @@
     "id": "j1_reel2_enron_60s",
     "day": "Jour 1 · Reel 2",
     "series": "L'HISTOIRE DU JOUR · #01",
-    "title": "Enron : la 7e entreprise US disparue en semaines",
+    "title": "70 milliards $ effacés en 48 jours : Enron",
     "hashtags": "#histoiredefinance #enron #bourse #investissementlongterme #educationfinanciere #quebec",
     "scenes": [
       {
         "theme": "navy",
         "kicker": "L'HISTOIRE DU JOUR · #01",
-        "headline_size": "xl",
-        "headline": "Comment la 7e entreprise américaine s'est [[évaporée]].",
-        "subcopy": "En 2001, Enron valait 70 milliards de dollars. En quelques semaines, tout a disparu.",
+        "headline_size": "md",
+        "headline": "70 milliards $ [[effacés en 48 jours]] sous les yeux de Wall Street.",
+        "subcopy": "L'entreprise élue « la plus innovante » 6 ans de suite a ruiné 20 000 employés.",
         "source": "Source : Fortune 500 & SEC (2001)",
-        "narration": "En 2001, Enron était la septième plus grande entreprise américaine. Quelques semaines plus tard, elle faisait faillite et soixante-dix milliards de dollars partaient en fumée.",
-        "highlight_triggers": ["faillite"],
+        "narration": "Imagine mettre toute ta retraite dans l'entreprise la plus admirée d'Amérique… et la voir tomber de quatre-vingt-dix dollars à presque zéro en quarante-huit jours.",
+        "highlight_triggers": ["tomber"],
         "visual": {
           "type": "callout",
-          "tag": "Le plus gros scandale comptable de son époque",
-          "big": "De 90 $ à moins de 1 $",
-          "desc": "Plus de 20 000 employés ont perdu leur emploi et leur retraite.",
-          "trigger_word": "soixante-dix"
+          "tag": "Scandale Enron · 2001",
+          "big": "90 $ → moins de 1 $ l'action",
+          "desc": "Même les analystes recommandaient encore d'acheter quelques semaines avant la faillite.",
+          "trigger_word": "quatre-vingt-dix"
         }
       },
       {
         "theme": "cream",
-        "kicker": "Comment ça a commencé",
+        "kicker": "Comment ils ont piégé tout le monde",
         "headline_size": "md",
-        "headline": "L'entreprise « la plus [[innovante]] » 6 ans de suite.",
-        "source": "Source : Fortune Magazine (1996–2001)",
-        "narration": "Avant la chute, Wall Street adorait Enron. Le magazine Fortune l'avait nommée entreprise la plus innovante d'Amérique six années de suite. Mais derrière les profits records se cachait une illusion.",
-        "highlight_triggers": ["innovante"],
+        "headline": "Des profits records… bâtis sur une [[illusion comptable]].",
+        "source": "Source : Fortune Magazine & SEC (2001)",
+        "narration": "Enron était la septième plus grande entreprise américaine. Mais derrière les résultats parfaits, ils comptaient des profits futurs imaginaires et cachaient des milliards de dettes dans des sociétés écrans.",
+        "highlight_triggers": ["imaginaires"],
         "visual": {
           "type": "cards",
           "items": [
             {
               "title": "1. Profits futurs comptés trop tôt",
-              "body": "Enron enregistrait aujourd'hui des profits estimés sur des contrats longs de 10 à 20 ans.",
+              "body": "Des revenus estimés sur 10 à 20 ans inscrits comme des profits immédiats.",
               "trigger_word": "profits"
             },
             {
               "title": "2. Dettes cachées hors bilan",
-              "body": "Des centaines de sociétés écrans absorbaient les pertes pour embellir les résultats officiels.",
-              "trigger_word": "illusion"
+              "body": "Des centaines d'entités écrans absorbaient les pertes pour embellir les chiffres.",
+              "trigger_word": "dettes"
             }
           ]
         }
@@ -150,10 +150,10 @@
         "theme": "cream",
         "kicker": "L'effondrement express",
         "headline_size": "md",
-        "headline": "De géant de Wall Street à [[zéro]] en 48 jours.",
+        "headline": "De géant intouchable à la [[faillite]] en 6 semaines.",
         "source": "Source : Archives SEC (oct.–déc. 2001)",
-        "narration": "En octobre 2001, Enron avoue une perte surprise de six cent millions. La SEC ouvre une enquête, la confiance s'effondre, et le deux décembre 2001, Enron dépose son bilan.",
-        "highlight_triggers": ["effondre"],
+        "narration": "En octobre 2001, Enron avoue une perte surprise de six cents millions. La SEC ouvre une enquête, la panique explose, et le deux décembre, le géant dépose son bilan.",
+        "highlight_triggers": ["panique"],
         "visual": {
           "type": "timeline",
           "items": [
@@ -166,7 +166,7 @@
             {
               "date": "OCT. 2001",
               "title": "Perte surprise & enquête SEC",
-              "body": "L'entreprise révise ses profits passés à la baisse.",
+              "body": "Révision brutale des profits des années précédentes.",
               "trigger_word": "enquête"
             },
             {
@@ -184,14 +184,14 @@
         "kicker": "La leçon pour ton portefeuille",
         "headline_size": "md",
         "headline": "Même un géant « [[incoulable]] » peut tomber à zéro.",
-        "subcopy": "Beaucoup d'employés d'Enron avaient mis toute leur retraite dans une seule action.",
-        "narration": "La vraie leçon pour nous aujourd'hui ? Même une entreprise admirée par tout Wall Street peut s'écrouler. C'est exactement pour ça que la diversification sur le long terme existe.",
-        "highlight_triggers": ["écrouler"],
+        "subcopy": "Des milliers d'employés avaient concentré toute leur épargne dans une seule action.",
+        "narration": "La vraie leçon pour ton portefeuille ? Même une entreprise applaudie par tout Wall Street peut disparaître. C'est exactement pour ça que la diversification sur le long terme existe.",
+        "highlight_triggers": ["disparaître"],
         "visual": {
           "type": "callout",
           "tag": "Le réflexe long terme",
           "big": "Ne jamais tout miser sur un seul titre",
-          "desc": "Diversifier réduit le risque qu'une seule faillite détruise ton épargne.",
+          "desc": "Diversifier empêche qu'une seule faillite détruise des années d'épargne.",
           "trigger_word": "diversification"
         }
       },
@@ -200,8 +200,8 @@
         "kicker": "L'HISTOIRE DU JOUR · #01",
         "headline_size": "xl",
         "headline": "En finance, la [[diversification]] est ton filet de sécurité.",
-        "subcopy": "Demain : l'histoire du krach de 2008 et pourquoi vendre en panique coûte double.",
-        "narration": "Enregistre cette histoire et abonne-toi pour ne pas manquer l'épisode de demain sur le krach de 2008.",
+        "subcopy": "Demain : en 2008, tu vois −57 % sur ton compte… tu vends ou tu tiens ?",
+        "narration": "Enregistre cette histoire et abonne-toi pour l'épisode de demain sur le krach de 2008.",
         "highlight_triggers": ["histoire"],
         "visual": {
           "type": "cta",
@@ -214,33 +214,33 @@
     "id": "j2_reel1_ordre_comptes",
     "day": "Jour 2 · Reel 1",
     "series": "REER · CELI · CELIAPP · #02",
-    "title": "CELIAPP, CELI ou REER : comprendre les 3 enveloppes",
+    "title": "Mettre ton argent dans le mauvais compte te coûte des milliers",
     "hashtags": "#reer #celi #celiapp #quebec #financespersonnelles #impots #canada",
     "scenes": [
       {
         "theme": "navy",
         "kicker": "REER · CELI · CELIAPP · #02",
-        "headline_size": "xl",
-        "headline": "CELIAPP, CELI ou REER : comment [[choisir l'ordre]] ?",
-        "subcopy": "3 enveloppes fiscales canadiennes, 3 rôles très différents.",
+        "headline_size": "md",
+        "headline": "Mettre ton argent dans [[le mauvais compte]] te coûte des milliers.",
+        "subcopy": "Même montant épargné, mêmes placements… mais une facture d'impôt totalement différente.",
         "source": "Source : Agence du revenu du Canada (ARC), déc. 2026",
-        "narration": "CELIAPP, CELI ou REER : beaucoup de Québécois mélangent les trois comptes. Voici la logique fiscale de chaque enveloppe en trente secondes.",
-        "highlight_triggers": ["trois"],
+        "narration": "Même montant épargné, mêmes placements… mais utiliser la mauvaise enveloppe fiscale au Québec peut te coûter des milliers de dollars en impôt.",
+        "highlight_triggers": ["mauvaise"],
         "visual": {
           "type": "callout",
           "tag": "Plafonds officiels ARC",
-          "big": "CELIAPP 8 000 $ · CELI 7 500 $ (2027)",
-          "desc": "Le plafond annuel du CELI passe de 7 000 $ en 2026 à 7 500 $ dès 2027.",
-          "trigger_word": "enveloppe"
+          "big": "CELI : 7 500 $ dès 2027",
+          "desc": "+ 8 000 $ CELIAPP et jusqu'à 33 810 $ REER (2026).",
+          "trigger_word": "impôt"
         }
       },
       {
         "theme": "cream",
-        "kicker": "Cas 1 · Projet première maison",
+        "kicker": "Repère 1 · Projet première maison",
         "headline_size": "md",
-        "headline": "Tu veux acheter ? Regarde d'abord le [[CELIAPP]].",
+        "headline": "Tu vises une première propriété ? Regarde le [[CELIAPP]].",
         "source": "Source : ARC (2026)",
-        "narration": "Premier repère : si tu es admissible à une première propriété, le CELIAPP donne un double avantage fiscal. Déduction d'impôt à l'entrée et retrait libre d'impôt à l'achat, jusqu'à huit mille dollars par année.",
+        "narration": "Premier repère : si tu es admissible à une première propriété, le CELIAPP donne un double avantage fiscal. Déduction à l'entrée et retrait libre d'impôt à l'achat, jusqu'à huit mille dollars par année.",
         "highlight_triggers": ["CELIAPP"],
         "visual": {
           "type": "cards",
@@ -255,11 +255,11 @@
       },
       {
         "theme": "cream",
-        "kicker": "Cas 2 · Flexibilité & revenu modéré",
+        "kicker": "Repère 2 · Flexibilité & revenu modéré",
         "headline_size": "md",
-        "headline": "Le [[CELI]] : croissance et retraits libres d'impôt.",
+        "headline": "Le [[CELI]] : zéro impôt sur tes gains et tes retraits.",
         "source": "Source : ARC · 7 000 $ (2026) / 7 500 $ (2027)",
-        "narration": "Deuxième repère : le CELI. Pas de déduction aujourd'hui, mais zéro impôt sur tes gains, retraits possibles en tout temps sans pénalité, et tes droits retirés reviennent l'année suivante.",
+        "narration": "Deuxième repère : le CELI. Pas de déduction aujourd'hui, mais zéro impôt sur tes gains, retraits possibles en tout temps, et tes droits reviennent l'année suivante.",
         "highlight_triggers": ["CELI"],
         "visual": {
           "type": "cards",
@@ -279,11 +279,11 @@
       },
       {
         "theme": "royal",
-        "kicker": "Cas 3 · Revenu élevé ou employeur",
+        "kicker": "Repère 3 · Revenu élevé ou employeur",
         "headline_size": "md",
-        "headline": "Le [[REER]] : réduire ton impôt aujourd'hui.",
+        "headline": "Le [[REER]] : reporter ton impôt à la retraite.",
         "source": "Source : ARC · 18 % du revenu, max 33 810 $ (2026)",
-        "narration": "Troisième repère : le REER. Il devient particulièrement puissant quand ton taux d'impôt est plus élevé aujourd'hui qu'à la retraite, ou si ton employeur égalise tes cotisations.",
+        "narration": "Troisième repère : le REER. Il devient surtout intéressant quand ton taux d'impôt est plus élevé aujourd'hui qu'à la retraite, ou si ton employeur égalise tes cotisations.",
         "highlight_triggers": ["REER"],
         "visual": {
           "type": "callout",
@@ -299,8 +299,8 @@
         "headline_size": "xl",
         "headline": "1 projet précis = [[1 enveloppe]] adaptée.",
         "subcopy": "Vérifie toujours tes droits exacts dans Mon dossier de l'ARC avant de cotiser.",
-        "narration": "Chaque situation est unique : vérifie tes droits dans ton dossier de l'ARC et enregistre ce Reel pour la saison REER.",
-        "highlight_triggers": ["situation"],
+        "narration": "Vérifie toujours tes droits dans ton dossier de l'ARC et enregistre ce Reel pour la saison REER.",
+        "highlight_triggers": ["droits"],
         "visual": {
           "type": "cta",
           "button_text": "Enregistre · REER · CELI · CELIAPP #02"
@@ -312,40 +312,40 @@
     "id": "j2_reel2_krach_2008",
     "day": "Jour 2 · Reel 2",
     "series": "L'HISTOIRE DU JOUR · #02",
-    "title": "Krach de 2008 : pourquoi vendre en panique coûte double",
+    "title": "En 2008, ton portefeuille perd −57 %. Tu vends ou tu tiens ?",
     "hashtags": "#krach2008 #histoiredefinance #bourse #investissementlongterme #etf #quebec",
     "scenes": [
       {
         "theme": "navy",
         "kicker": "L'HISTOIRE DU JOUR · #02",
-        "headline_size": "xl",
-        "headline": "Krach de 2008 : ceux qui ont vendu ont perdu [[deux fois]].",
-        "subcopy": "Voici ce que montrent les vrais chiffres historiques du S&P 500.",
+        "headline_size": "md",
+        "headline": "En 2008, ton portefeuille perd [[−57 %]]. Tu vends ou tu tiens ?",
+        "subcopy": "La décision qui a séparé ceux qui ont tout perdu de ceux qui ont quadruplé.",
         "source": "Source : S&P Dow Jones Indices (2007–2019)",
-        "narration": "Pendant le krach de 2008, la bourse américaine a chuté de cinquante-sept pour cent. Pourtant, ceux qui ont vendu en panique ont souvent subi une double perte.",
-        "highlight_triggers": ["double"],
+        "narration": "Imagine ouvrir ton compte en 2008 et voir cent mille dollars fondre à quarante-trois mille. Qu'est-ce que tu fais : tu vends tout… ou tu ne touches à rien ?",
+        "highlight_triggers": ["fondre"],
         "visual": {
           "type": "callout",
-          "tag": "S&P 500 · Oct. 2007 à Mars 2009",
-          "big": "−57 % en 17 mois",
-          "desc": "De 1 565 points en octobre 2007 à 676 points en mars 2009.",
-          "trigger_word": "cinquante-sept"
+          "tag": "S&P 500 · Oct. 2007 → Mars 2009",
+          "big": "100 000 $ → 43 000 $",
+          "desc": "De 1 565 points en octobre 2007 à 676 points en mars 2009 (−57 %).",
+          "trigger_word": "cent"
         }
       },
       {
         "theme": "cream",
-        "kicker": "La double erreur",
+        "kicker": "Le piège de la panique",
         "headline_size": "md",
-        "headline": "Pourquoi la panique fait perdre [[à l'aller et au retour]].",
+        "headline": "Ceux qui ont vendu ont perdu [[deux fois]].",
         "source": "Source : S&P Dow Jones Indices",
-        "narration": "Première perte : en vendant dans le creux de 2009, une baisse temporaire sur papier devient une perte définitive. Deuxième perte : les plus gros rebonds arrivent presque toujours quand tout le monde a encore peur.",
+        "narration": "Première perte : en vendant dans le creux de 2009, une baisse temporaire devient définitive. Deuxième perte : les plus gros rebonds arrivent presque toujours quand tout le monde a encore peur.",
         "highlight_triggers": ["définitive"],
         "visual": {
           "type": "cards",
           "items": [
             {
               "title": "1. Tu verrouilles la baisse",
-              "body": "Vendre après −50 % transforme une chute temporaire en perte réelle permanente.",
+              "body": "Vendre après −57 % transforme une chute sur papier en perte réelle permanente.",
               "trigger_word": "creux"
             },
             {

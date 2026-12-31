@@ -41,9 +41,9 @@ FPS = 30
 WIDTH = 1080
 HEIGHT = 1920
 VOICE = "fr-CA-AntoineNeural"
-VOICE_RATE = "+10%"
-SCENE_GAP_SEC = 0.22
-FINAL_TAIL_SEC = 0.65
+VOICE_RATE = "+13%"
+SCENE_GAP_SEC = 0.16
+FINAL_TAIL_SEC = 0.55
 SAMPLE_RATE = 48000
 
 
@@ -311,12 +311,16 @@ async def render_reel(reel_spec: dict[str, Any], browser_page: Any) -> Path:
             hl_times: list[float] = []
             triggers = scene.get("highlight_triggers", [])
             for h_i, trig in enumerate(triggers):
-                t_hl = find_word_time(words, trig, fallback=0.45 + h_i * 0.5)
+                t_hl = find_word_time(words, trig, fallback=0.30 + h_i * 0.45)
+                if idx == 0 and h_i == 0:
+                    # Hook scene: yellow highlight must hit fast (< 0.75s) for scroll-stop impact
+                    t_hl = min(t_hl, 0.75)
                 hl_times.append(t_hl)
                 sfx_events.append((scene_start + t_hl, "marker"))
             if not hl_times:
-                hl_times = [0.45]
-                sfx_events.append((scene_start + 0.45, "marker"))
+                t_def = 0.25 if idx == 0 else 0.40
+                hl_times = [t_def]
+                sfx_events.append((scene_start + t_def, "marker"))
 
             # Resolve visual component item trigger times
             vis = scene.get("visual")

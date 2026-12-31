@@ -983,12 +983,18 @@
       }
     });
 
-    // Headline entrance
+    // Headline entrance — Scene 0 is immediately opaque on Frame 0 for instant scroll-stop & clean Reels cover
     const headlineEl = document.getElementById('scene-headline');
     if (headlineEl) {
-      const p = easeOutCubic(localT / 0.34);
-      headlineEl.style.opacity = String(p);
-      headlineEl.style.transform = `translateY(${(1 - p) * 28}px)`;
+      if (sceneIdx === 0) {
+        const snap = easeOutCubic(localT / 0.20);
+        headlineEl.style.opacity = '1';
+        headlineEl.style.transform = `scale(${1.035 - 0.035 * snap})`;
+      } else {
+        const p = easeOutCubic(localT / 0.24);
+        headlineEl.style.opacity = String(p);
+        headlineEl.style.transform = `translateY(${(1 - p) * 22}px)`;
+      }
     }
 
     // Highlight animations synced to exact spoken word timestamps (or fallback)
@@ -997,14 +1003,14 @@
     blockHls.forEach((el) => {
       const grp = parseInt(el.getAttribute('data-hl-group') || '0', 10);
       const wordIdx = parseInt(el.getAttribute('data-hl-word') || '0', 10);
-      const baseStart = hlStarts[grp] !== undefined ? hlStarts[grp] : (0.45 + grp * 0.6);
-      const startAt = baseStart + wordIdx * 0.085;
-      const p = easeOutExpo((localT - startAt) / 0.32);
+      const baseStart = hlStarts[grp] !== undefined ? hlStarts[grp] : (sceneIdx === 0 ? 0.22 : 0.35 + grp * 0.5);
+      const startAt = baseStart + wordIdx * 0.075;
+      const p = easeOutExpo((localT - startAt) / 0.28);
       const bg = el.querySelector('.hl-block-bg');
       const txt = el.querySelector('.hl-block-text');
       if (bg) bg.style.transform = `scaleX(${p})`;
       if (txt) {
-        txt.style.color = p > 0.32 ? '#101426' : '#FFFFFF';
+        txt.style.color = p > 0.30 ? '#101426' : '#FFFFFF';
       }
     });
 
@@ -1012,9 +1018,9 @@
     markerHls.forEach((el) => {
       const grp = parseInt(el.getAttribute('data-hl-group') || '0', 10);
       const wordIdx = parseInt(el.getAttribute('data-hl-word') || '0', 10);
-      const baseStart = hlStarts[grp] !== undefined ? hlStarts[grp] : (0.45 + grp * 0.6);
-      const startAt = baseStart + wordIdx * 0.085;
-      const p = easeOutExpo((localT - startAt) / 0.34);
+      const baseStart = hlStarts[grp] !== undefined ? hlStarts[grp] : (sceneIdx === 0 ? 0.22 : 0.35 + grp * 0.5);
+      const startAt = baseStart + wordIdx * 0.075;
+      const p = easeOutExpo((localT - startAt) / 0.30);
       const bg = el.querySelector('.hl-marker-bg');
       if (bg) bg.style.transform = `scaleX(${p})`;
     });
